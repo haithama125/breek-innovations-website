@@ -342,11 +342,8 @@ export function BusinessFlow() {
     >
       <div className="relative mx-auto max-w-[1440px] px-6 py-20 text-white">
         <div className="mx-auto mb-10 max-w-[720px] text-center">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#9FD0AE]">
-            How we fit
-          </p>
           <h2
-            className="m-0 mt-4 font-display font-bold"
+            className="m-0 font-display font-bold"
             style={{
               fontSize: "clamp(32px, 4vw, 52px)",
               lineHeight: 1.04,

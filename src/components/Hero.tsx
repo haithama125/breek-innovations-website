@@ -17,17 +17,6 @@ export function Hero() {
           An investment into your own{" "}
           <span style={{ color: "#2E6B47" }}>business.</span>
         </h1>
-        <p
-          className="hero-sub mx-auto mt-7 max-w-[640px] text-pretty text-black"
-          style={{
-            fontSize: "clamp(17px, 1.4vw, 20px)",
-            lineHeight: 1.55,
-          }}
-        >
-          We make you go viral, retain sustainable cash flow, establish a
-          digital presence, and implement efficient systems that reduce your
-          headache.
-        </p>
         <div className="hero-cta mt-9 flex flex-wrap justify-center gap-3">
           <BookACall className="text-base px-[30px] py-4">
             Book a call

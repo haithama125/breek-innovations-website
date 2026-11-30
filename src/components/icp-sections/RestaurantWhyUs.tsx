@@ -59,12 +59,6 @@ export function RestaurantWhyUs() {
         style={{ gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))" }}
       >
         <div>
-          <div
-            className="mb-[18px] font-mono text-[13px] text-[#2E6B47]"
-            style={{ letterSpacing: "0.06em" }}
-          >
-            WHY RESTAURANTS PICK US
-          </div>
           <h2
             className="mb-9 text-balance font-display font-bold"
             style={{ fontSize: "clamp(34px, 4.2vw, 56px)", lineHeight: 1.02, letterSpacing: "-0.04em" }}

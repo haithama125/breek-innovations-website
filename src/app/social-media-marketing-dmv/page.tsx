@@ -140,13 +140,6 @@ export default function SocialMediaMarketingDmvPage() {
               Social media that fills your{" "}
               <span style={{ color: "#2E6B47" }}>tables.</span>
             </h1>
-            <p
-              className="mx-auto mt-7 max-w-[680px] text-pretty text-black"
-              style={{ fontSize: "clamp(17px, 1.4vw, 20px)", lineHeight: 1.55 }}
-            >
-              We come to your spot, make the videos, post every day, and reply
-              to your customers. You only pay us when new people walk in.
-            </p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
               <BookACall className="text-base px-[30px] py-4" source="social-dmv-hero">
                 Book a call

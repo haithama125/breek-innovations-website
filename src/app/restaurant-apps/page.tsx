@@ -115,11 +115,8 @@ export default function RestaurantAppsPage() {
         {/* 1. Hero — centered text */}
         <section className="mx-auto max-w-[1240px] px-7 pt-14 pb-10 md:pt-24 md:pb-6">
           <div className="mx-auto max-w-[1000px] text-center">
-            <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-[#2E6B47]">
-              For restaurants
-            </p>
             <h1
-              className="mt-5 font-display font-bold m-0 text-balance"
+              className="font-display font-bold m-0 text-balance"
               style={{
                 fontSize: "clamp(52px, 8vw, 108px)",
                 lineHeight: 0.98,
@@ -129,14 +126,6 @@ export default function RestaurantAppsPage() {
               Loyalty apps restaurants{" "}
               <span style={{ color: "#2E6B47" }}>actually use.</span>
             </h1>
-            <p
-              className="mx-auto mt-7 max-w-[680px] text-pretty text-black"
-              style={{ fontSize: "clamp(17px, 1.4vw, 20px)", lineHeight: 1.55 }}
-            >
-              Custom iOS and Android apps that plug into your POS, keep customers
-              coming back, and don&apos;t lock you into a third-party platform.
-              Shipped in 3 to 6 weeks for a fixed price.
-            </p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
               <BookACall className="text-base px-[30px] py-4" source="restaurant-apps-hero">
                 Book a call
@@ -213,11 +202,8 @@ export default function RestaurantAppsPage() {
           />
           <div className="relative mx-auto max-w-[1240px] px-7 py-24">
             <div className="mb-10 max-w-[720px]">
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#9FD0AE]">
-                How the loop works
-              </p>
               <h2
-                className="m-0 mt-4 font-display font-bold"
+                className="m-0 font-display font-bold"
                 style={{
                   fontSize: "clamp(34px, 4.2vw, 56px)",
                   lineHeight: 1.02,
@@ -226,12 +212,6 @@ export default function RestaurantAppsPage() {
               >
                 Every visit earns the next one.
               </h2>
-              <p className="m-0 mt-5 max-w-[560px] text-[16.5px] leading-[1.6] text-[#C9D6CD]">
-                A guest taps the app at the counter. The POS writes the check
-                to their visit history. Points land in the app. A push lights
-                up at the right moment for the next visit. Repeat until the
-                regulars know your staff by name.
-              </p>
             </div>
             <RetentionLoop />
           </div>
@@ -298,11 +278,8 @@ export default function RestaurantAppsPage() {
         {/* 8. Pricing — restaurant tiers */}
         <section className="bg-white py-20">
           <div className="mx-auto max-w-[1080px] px-7">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#4C8A62]">
-              Pricing & timeline
-            </p>
             <h2
-              className="mt-4 font-display font-bold"
+              className="m-0 font-display font-bold"
               style={{
                 fontSize: "clamp(32px, 3.8vw, 48px)",
                 lineHeight: 1.05,
@@ -361,11 +338,8 @@ export default function RestaurantAppsPage() {
         {/* 9. FAQ */}
         <section className="bg-[#F5F6F0] py-24">
           <div className="mx-auto max-w-[880px] px-7">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#4C8A62]">
-              Questions
-            </p>
             <h2
-              className="mt-4 max-w-[640px] font-display font-bold"
+              className="m-0 max-w-[640px] font-display font-bold"
               style={{
                 fontSize: "clamp(28px, 3.6vw, 42px)",
                 lineHeight: 1.08,

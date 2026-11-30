@@ -68,12 +68,6 @@ export function WhyUs() {
         }}
       >
         <div data-reveal="0">
-          <div
-            className="mb-[18px] font-mono text-[13px] text-[#2E6B47]"
-            style={{ letterSpacing: "0.06em" }}
-          >
-            WHY WORK WITH US
-          </div>
           <h2
             className="mb-9 text-balance font-display font-bold"
             style={{

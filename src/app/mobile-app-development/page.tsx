@@ -126,14 +126,6 @@ export default function MobileAppDevelopmentPage() {
               Your app, built by{" "}
               <span style={{ color: "#2E6B47" }}>people who actually answer.</span>
             </h1>
-            <p
-              className="mx-auto mt-7 max-w-[680px] text-pretty text-black"
-              style={{ fontSize: "clamp(17px, 1.4vw, 20px)", lineHeight: 1.55 }}
-            >
-              We design, build, and launch your iPhone and Android app in 6 to
-              10 weeks, for a price you know before we start. One team, start
-              to finish.
-            </p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
               <BookACall className="text-base px-[30px] py-4" source="mobile-app-hero">
                 Book a call

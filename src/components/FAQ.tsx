@@ -55,11 +55,8 @@ export function FAQ() {
     <section id="faq" className="bg-[#F5F6F0] py-24 text-[#13201A]">
       <div className="mx-auto max-w-[920px] px-7">
         <div className="mb-12 max-w-[640px]">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#4C8A62]">
-            Questions
-          </p>
           <h2
-            className="m-0 mt-4 font-display font-bold"
+            className="m-0 font-display font-bold"
             style={{
               fontSize: "clamp(32px, 4vw, 48px)",
               lineHeight: 1.04,

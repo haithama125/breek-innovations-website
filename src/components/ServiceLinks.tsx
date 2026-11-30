@@ -42,13 +42,8 @@ export function ServiceLinks() {
     <section className="mx-auto max-w-[1240px] px-7 pb-20 pt-6">
       <div className="mb-10 flex items-end justify-between gap-6">
         <div>
-          <p
-            className="font-mono text-[12px] uppercase tracking-[0.22em] text-[#2E6B47]"
-          >
-            Pick what you need
-          </p>
           <h2
-            className="mt-3 max-w-[720px] font-display font-bold"
+            className="max-w-[720px] font-display font-bold"
             style={{
               fontSize: "clamp(28px, 3.4vw, 40px)",
               lineHeight: 1.05,

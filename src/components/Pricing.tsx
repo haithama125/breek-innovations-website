@@ -105,7 +105,7 @@ export function Pricing() {
       <div className="mx-auto max-w-[1240px] px-7 py-24">
         <div data-reveal="0" className="mb-12 text-center">
           <h2
-            className="mb-3.5 font-display font-bold"
+            className="m-0 font-display font-bold"
             style={{
               fontSize: "clamp(34px, 4.2vw, 56px)",
               lineHeight: 1.02,
@@ -114,9 +114,6 @@ export function Pricing() {
           >
             Simple pricing
           </h2>
-          <p className="m-0 text-[17px] text-[#4D5A51]">
-            Quality tech at prices you can afford.
-          </p>
         </div>
         <div
           className="grid items-stretch gap-4"

@@ -116,11 +116,8 @@ export default function AppMarketingBundlePage() {
         {/* 1. Hero */}
         <section className="mx-auto max-w-[1240px] px-7 pt-20 pb-10 md:pt-28 md:pb-6">
           <div className="mx-auto max-w-[1000px] text-center">
-            <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-[#2E6B47]">
-              App + Marketing Bundle
-            </p>
             <h1
-              className="mt-5 font-display font-bold m-0 text-balance"
+              className="font-display font-bold m-0 text-balance"
               style={{
                 fontSize: "clamp(48px, 7.2vw, 100px)",
                 lineHeight: 0.99,
@@ -130,14 +127,6 @@ export default function AppMarketingBundlePage() {
               Build the app. Fill it with{" "}
               <span style={{ color: "#2E6B47" }}>real users.</span>
             </h1>
-            <p
-              className="mx-auto mt-7 max-w-[720px] text-pretty text-black"
-              style={{ fontSize: "clamp(17px, 1.4vw, 20px)", lineHeight: 1.55 }}
-            >
-              We design and ship your iPhone and Android app, then on launch day
-              we turn on the marketing that gets it installed. One team, one
-              timeline, one number.
-            </p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
               <BookACall className="text-base px-[30px] py-4" source="app-bundle-hero">
                 Book a call
