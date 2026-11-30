@@ -142,6 +142,22 @@ export default function RootLayout({
       className={`${geist.variable} ${bricolage.variable} ${ibmPlexMono.variable}`}
     >
       <body>
+        <div id="page-loader" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo-green.png" alt="" width={96} height={96} />
+        </div>
+        <Script id="page-loader-hide" strategy="afterInteractive">
+          {`
+            (function(){
+              var el = document.getElementById('page-loader');
+              if (!el) return;
+              var hide = function(){ el.classList.add('is-loaded'); };
+              if (document.readyState === 'complete') { hide(); }
+              else { window.addEventListener('load', hide, { once: true }); }
+              setTimeout(hide, 3500);
+            })();
+          `}
+        </Script>
         <BookingModalProvider>
           <ContactModalProvider>{children}</ContactModalProvider>
         </BookingModalProvider>
