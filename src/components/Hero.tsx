@@ -4,7 +4,16 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ReportSearchBar } from "./ReportSearchBar";
 
-const ROTATING_WORDS = ["Facebook", "AI agents", "ChatGPT", "Google"];
+const ROTATING_WORDS = [
+  "Facebook",
+  "Instagram",
+  "TikTok",
+  "AI agents",
+  "ChatGPT",
+  "Claude",
+  "Gemini",
+  "Google",
+];
 const ROTATE_INTERVAL_MS = 2200;
 
 export function Hero() {
