@@ -102,7 +102,7 @@ export function AudienceLanding({
             <div className="mt-9">
               <ReportSearchBar source={heroSource} />
               <p className="mx-auto mt-3 max-w-[480px] text-[13.5px] text-[#6B776F]">
-                See how customers find you on Google, Maps and AI — free report in 24 hours.
+                See how customers find you on Google, Maps and AI — in your inbox in 5 minutes.
               </p>
             </div>
           </div>

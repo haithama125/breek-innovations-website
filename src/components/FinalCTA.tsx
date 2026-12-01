@@ -25,7 +25,7 @@ export function FinalCTA() {
           See how locals find your business.
         </h2>
         <p className="m-0 mb-9 text-lg text-[#C9D6CD]">
-          Free visibility report across Google, Maps and AI. Delivered in 24 hours.
+          Free visibility report across Google, Maps and AI. In your inbox in 5 minutes.
         </p>
         <div className="mx-auto max-w-[560px]">
           <ReportSearchBar source="final-cta" />

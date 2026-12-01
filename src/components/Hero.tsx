@@ -71,7 +71,7 @@ export function Hero() {
         <div className="hero-cta mt-9">
           <ReportSearchBar source="hero" />
           <p className="mx-auto mt-3 max-w-[480px] text-[13.5px] text-[#6B776F]">
-            See how customers find you on Google, Maps and AI — your free report arrives in 24 hours.
+            See how customers find you on Google, Maps and AI — arrives in your inbox in 5 minutes.
           </p>
         </div>
       </div>

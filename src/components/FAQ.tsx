@@ -5,7 +5,7 @@ type QA = { q: string; a: string };
 const FAQS: QA[] = [
   {
     q: "What's included in the free visibility report?",
-    a: "A scored breakdown of how your business shows up across Google Search, Google Maps, and AI tools like ChatGPT, Perplexity, Gemini and Google AI Overviews. You get an overall visibility grade, sub-scores for Search, Website and Local Listings, a look at who's beating you locally, and the top 3 fixes we'd make first. Delivered within 24 hours.",
+    a: "A scored breakdown of how your business shows up across Google Search, Google Maps, and AI tools like ChatGPT, Perplexity, Gemini and Google AI Overviews. You get an overall visibility grade, sub-scores for Search, Website and Local Listings, a look at who's beating you locally, and the top 3 fixes we'd make first. Delivered to your inbox in 5 minutes.",
   },
   {
     q: "What size businesses do you work with?",

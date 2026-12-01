@@ -17,7 +17,7 @@
 // the old code.
 //
 // Each submission appends: receivedAt, businessName, name, email, phone,
-// challenge, placeId, placeAddress, source, page, userAgent.
+// role, challenge, placeId, placeAddress, source, page, userAgent.
 
 const SHEET_NAME = "Free Visibility Check Leads";
 const HEADERS = [
@@ -26,6 +26,7 @@ const HEADERS = [
   "name",
   "email",
   "phone",
+  "role",
   "challenge",
   "placeId",
   "placeAddress",
@@ -44,6 +45,7 @@ function doPost(e) {
       payload.name || "",
       payload.email || "",
       payload.phone || "",
+      payload.role || "",
       payload.challenge || "",
       payload.placeId || "",
       payload.placeAddress || "",

@@ -14,6 +14,10 @@ import {
   type ReactNode,
 } from "react";
 import { CONTACT_EMAIL } from "@/lib/config";
+import {
+  BusinessNameAutocomplete,
+  type Suggestion,
+} from "./BusinessNameAutocomplete";
 
 type OpenArgs = {
   businessName?: string;
@@ -56,6 +60,15 @@ const CHALLENGES = [
   "Marketing isn't paying off",
   "Hard to show up on Google",
   "No idea what's working",
+  "Something else",
+] as const;
+
+const ROLES = [
+  "Owner / Founder",
+  "Co-owner / Partner",
+  "Manager / GM",
+  "Marketing / Social",
+  "Operations / Front of house",
   "Something else",
 ] as const;
 
@@ -188,6 +201,7 @@ function ReportModal({
       name: String(data.get("name") || "").trim(),
       email: String(data.get("email") || "").trim(),
       phone: String(data.get("phone") || "").trim(),
+      role: String(data.get("role") || "").trim(),
       challenge: String(data.get("challenge") || "").trim(),
       source: prefill.source ?? "",
       page: typeof window !== "undefined" ? window.location.href : "",
@@ -286,7 +300,7 @@ function ReportModal({
               ? "Checking Google so we're looking at the right place."
               : lookupState === "found"
                 ? "Confirm and tell us where to send your scored report across Google, Maps and AI."
-                : "Tell us about your business — a senior strategist will send your scored report within 24 hours."}
+                : "Tell us about your business — your scored report hits your inbox in 5 minutes."}
           </p>
         </div>
 
@@ -321,21 +335,36 @@ function ReportModal({
                     />
 
                     {lookupState === "idle" && (
-                      <ReportField
-                        label="Business name"
-                        name="businessName"
-                        required
-                        ref={firstFieldRef}
-                        autoComplete="organization"
-                        defaultValue={businessName}
-                        onBlur={(e) => {
-                          const v = e.currentTarget.value.trim();
-                          if (v.length >= 2 && v !== businessName) {
-                            setBusinessName(v);
-                            runLookup({ q: v });
-                          }
-                        }}
-                      />
+                      <label className="block">
+                        <span className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.12em] text-[#6B776F]">
+                          Business name
+                          <span className="ml-1 text-[#2E6B47]">*</span>
+                        </span>
+                        <BusinessNameAutocomplete
+                          value={businessName}
+                          onValueChange={setBusinessName}
+                          onPick={(s: Suggestion, sessionToken) => {
+                            setBusinessName(s.mainText);
+                            runLookup({
+                              placeId: s.placeId,
+                              sessionToken,
+                              q: s.mainText,
+                            });
+                          }}
+                          onSubmitFreeText={(v, sessionToken) => {
+                            if (v.length >= 2) {
+                              runLookup({ q: v, sessionToken });
+                            }
+                          }}
+                          placeholder="Enter your business name"
+                          ariaLabel="Business name"
+                          autoFocus
+                          required
+                          containerClassName="relative"
+                          rowClassName="rounded-xl border border-[#DCE3DA] bg-white focus-within:border-[#2E6B47] focus-within:ring-2 focus-within:ring-[#2E6B47]/20"
+                          inputClassName="w-full bg-transparent px-3.5 py-2.5 text-[15px] text-[#13201A] outline-none placeholder:text-[#9FB8A7]"
+                        />
+                      </label>
                     )}
 
                     <div
@@ -365,7 +394,18 @@ function ReportModal({
                         required
                         autoComplete="tel"
                       />
-                      <SelectField label="Biggest challenge" name="challenge">
+                      <SelectField label="Your role" name="role" required>
+                        <option value="">Select one…</option>
+                        {ROLES.map((r) => (
+                          <option key={r} value={r}>
+                            {r}
+                          </option>
+                        ))}
+                      </SelectField>
+                    </div>
+
+                    <div className="mt-4">
+                      <SelectField label="Biggest challenge" name="challenge" required>
                         <option value="">Select one…</option>
                         {CHALLENGES.map((c) => (
                           <option key={c} value={c}>
@@ -576,7 +616,7 @@ function SuccessState({ onClose }: { onClose: () => void }) {
         Your report is on the way.
       </h3>
       <p className="mx-auto mt-2 max-w-[380px] text-[14.5px] leading-relaxed text-[#4D5A51]">
-        A senior strategist is pulling it now. Expect it in your inbox within 24 hours
+        A senior strategist is pulling it now. Expect it in your inbox within 5 minutes
         from {CONTACT_EMAIL}.
       </p>
       <button

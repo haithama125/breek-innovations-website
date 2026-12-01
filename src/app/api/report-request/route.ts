@@ -2,7 +2,14 @@ import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
-const REQUIRED_FIELDS = ["businessName", "name", "email", "phone"] as const;
+const REQUIRED_FIELDS = [
+  "businessName",
+  "name",
+  "email",
+  "phone",
+  "role",
+  "challenge",
+] as const;
 
 function isValidEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -40,6 +47,7 @@ export async function POST(request: Request) {
     name: String(payload.name).trim(),
     email,
     phone: typeof payload.phone === "string" ? payload.phone.trim() : "",
+    role: typeof payload.role === "string" ? payload.role.trim() : "",
     challenge: typeof payload.challenge === "string" ? payload.challenge.trim() : "",
     source: typeof payload.source === "string" ? payload.source : "",
     page: typeof payload.page === "string" ? payload.page : "",

@@ -1,5 +1,5 @@
 const results = [
-  { stat: "24h", label: "Report delivery", who: "Every free visibility report" },
+  { stat: "5 min", label: "Report delivery", who: "Every free visibility report" },
   { stat: "+250%", label: "Sales in 90 days", who: "Growth campaign" },
   { stat: "3×", label: "Return on spend", who: "Yousef Ahmad · Intake.IQ" },
   { stat: "+175%", label: "Sales growth", who: "Zack Hakim · Bluum Media" },
