@@ -1,26 +1,26 @@
 const steps = [
   {
-    label: "01 · WEEK 1–2",
-    title: "You meet with us",
-    body: "You tell us about your business needs.",
+    label: "01 · DAY 1",
+    title: "Free visibility report",
+    body: "Enter your business name. We send a scored report on how you show up across Google, Maps and AI, plus the top 3 fixes.",
     delay: 0,
   },
   {
-    label: "02 · WEEK 2–4",
-    title: "We give you a plan",
-    body: "Based on your specific business objectives, we come up with a plan.",
+    label: "02 · WEEK 1",
+    title: "Pick your plan",
+    body: "30-minute call to walk through your report. You pick Essentials, Growth, or Powerhouse. We kick off the $750 setup.",
     delay: 100,
   },
   {
-    label: "03 · WEEK 4–12",
-    title: "We build",
-    body: "Our dedicated engineers and business specialists work with you to deliver.",
+    label: "03 · WEEKS 2–4",
+    title: "We build your system",
+    body: "Google Business Profile, listings cleanup, dashboard setup, AI-readable site, first month of content. You get a live dashboard.",
     delay: 200,
   },
   {
     label: "04 · ONGOING",
-    title: "We iterate",
-    body: "If you like it, a dedicated team member keeps it running for you.",
+    title: "We run it, you see it work",
+    body: "Posts, ads, reports and AI visibility handled every month. You log into the dashboard and see what's bringing in customers.",
     delay: 300,
   },
 ];

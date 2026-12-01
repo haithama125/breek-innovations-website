@@ -1,12 +1,12 @@
 const results = [
-  { stat: "8M+", label: "Views on YouTube", who: "Content creation client" },
+  { stat: "24h", label: "Report delivery", who: "Every free visibility report" },
   { stat: "+250%", label: "Sales in 90 days", who: "Growth campaign" },
   { stat: "3×", label: "Return on spend", who: "Yousef Ahmad · Intake.IQ" },
   { stat: "+175%", label: "Sales growth", who: "Zack Hakim · Bluum Media" },
-  { stat: "+312%", label: "Campaign reach", who: "Advertising strategy" },
-  { stat: "$50k+", label: "Generated per client", who: "Custom product builds" },
+  { stat: "+312%", label: "Campaign reach", who: "Local ads strategy" },
   { stat: "100%", label: "On-time delivery", who: "Every project to date" },
   { stat: "<24h", label: "Response time", who: "Dedicated contact" },
+  { stat: "$0", label: "Hidden fees", who: "Flat monthly pricing" },
 ];
 
 export function ResultsMarquee() {

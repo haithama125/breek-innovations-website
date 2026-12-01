@@ -4,36 +4,44 @@ type QA = { q: string; a: string };
 
 const FAQS: QA[] = [
   {
+    q: "What's included in the free visibility report?",
+    a: "A scored breakdown of how your business shows up across Google Search, Google Maps, and AI tools like ChatGPT, Perplexity, Gemini and Google AI Overviews. You get an overall visibility grade, sub-scores for Search, Website and Local Listings, a look at who's beating you locally, and the top 3 fixes we'd make first. Delivered within 24 hours.",
+  },
+  {
     q: "What size businesses do you work with?",
-    a: "Small and mid-size businesses, typically 1 to 50 people. Most of our clients are restaurants rolling out loyalty apps, medical professionals (dentists, med spas, independent practices) who need a credible site plus patient-flow automations, and agencies that sub out their build or growth work to us.",
+    a: "Owner-run local businesses — restaurants, medical and dental practices, med spas, salons, home services, retail, fitness studios, and professional services. If nearby customers finding you is how you make money, our plans fit.",
   },
   {
-    q: "Do you work with other agencies as a white-label partner?",
-    a: "Yes. A meaningful chunk of our work is dev and growth subcontracting for marketing, design, and consulting agencies. We show up under your brand, hit your deadlines, and never market to your client. Pricing adjusts for repeat partners.",
+    q: "What's the difference between Essentials, Growth, and Powerhouse?",
+    a: "All three plans cover the same core: Google and Maps visibility, AI search, your operations dashboard, and real strategy. Essentials ($600/mo) keeps the basics running. Growth ($1,200/mo) adds paid social, AI-ready content, and a monthly strategy call — this is the most common fit. Powerhouse ($2,000/mo) adds Google ads, email/SMS, a quarterly growth plan, and an AI assistant that knows your business. See the compare table on the homepage for the full breakdown.",
   },
   {
-    q: "How long does a typical project take?",
-    a: "A standard marketing website launches in 2 to 3 weeks. A custom app or internal tool is usually 4 to 8 weeks depending on scope. Automations and AI workflows ship in 1 to 3 weeks. Every project has a fixed scope and a fixed end date before we start.",
+    q: "What's the $750 setup fee cover?",
+    a: "The initial research report, custom dashboard setup, Google Business Profile configuration, listings cleanup across the web, and making your site AI-readable so ChatGPT and Google AI can cite you. One-time charge. Waived on Powerhouse when you commit to 6 months. 3-month minimum on all plans after that.",
   },
   {
-    q: "How is Breek different from an agency or a freelancer?",
-    a: "You get one point of contact who owns the strategy, the build, and the growth. No account manager relaying requests to a disconnected design team, no freelancer who disappears post-launch. Everything — website, apps, automation, SEO/GEO, social — is handled by one senior team who already knows your business.",
+    q: "Is ad spend included in the monthly price?",
+    a: "No. Your monthly fee is Breek's service fee. You fund your own Google and Meta ad budgets directly, and you set the cap. Your dashboard shows spend, revenue, and return — no markup, no games. If a campaign or raise would pass your cap, we pause instead.",
   },
   {
     q: "What is Generative Engine Optimization (GEO), and how is it different from SEO?",
-    a: "SEO ranks you in Google's blue links. GEO gets you cited by AI engines like ChatGPT, Perplexity, Claude, and Google's AI Overviews when someone asks for a recommendation. The tactics overlap (structured data, authoritative content, clear entities) but the goal is being the answer, not a link under one. We do both together.",
+    a: "SEO ranks you in Google's blue links. GEO gets you cited by AI engines like ChatGPT, Perplexity, Claude, and Google's AI Overviews when someone asks for a local recommendation. The tactics overlap (structured data, authoritative content, clear entities) but the goal is being the answer, not a link under one. Every Breek plan covers both.",
   },
   {
-    q: "Can you build for a specific industry, like restaurants or medical practices?",
-    a: "Yes. We have repeatable patterns for restaurant loyalty apps (points, rewards, SMS/push, POS integrations) and for medical sites and patient automations (HIPAA-conscious intake forms, appointment flows, review generation). Industry-specific work costs the same as general work because the templates and compliance research are already done.",
+    q: "What does the dashboard actually show?",
+    a: "Where your calls, map views, directions, bookings and quote requests are coming from. Which ads are earning their spend. How your AI visibility score changes month over month. What your competitors are doing. On Powerhouse, an AI assistant can answer questions about your business in plain English (\"what was my cost per booking last month?\").",
   },
   {
-    q: "What does ongoing support look like after launch?",
-    a: "Every project includes 30 days of post-launch fixes at no cost. After that, you can keep us on a lightweight monthly retainer for changes, performance monitoring, content updates, and iteration, or just pay hourly when you need something. Nothing we build locks you in — you own the code, the domain, and every account.",
+    q: "How long until I see results?",
+    a: "Visibility fixes (Google Business Profile, listings, AI-readable site) show lift in 30–60 days. Paid campaigns start producing data in the first week. Organic ranking shifts and AI citation growth typically take 60–120 days. The dashboard is live from week one, so you can see what's running and what it costs from day one.",
   },
   {
-    q: "Do you offer month-to-month or project-based pricing?",
-    a: "Both. Websites, apps, and specific automations are priced per project with a fixed quote. Social media, GEO, and ongoing growth work are month-to-month with no long-term contract. You can start with one project and layer in retainers later, or the other way around.",
+    q: "Can I cancel? Is there a contract?",
+    a: "3-month minimum on all plans, then month-to-month — cancel any time with 30 days' notice. You own everything: your Google Business Profile, your dashboard data, your ad accounts, your site, your domain, your content. Nothing we do locks you in.",
+  },
+  {
+    q: "What if I already have an agency or already run my own ads?",
+    a: "Common. We'll audit what's running, keep what works, and take over only the parts you want. Many Growth and Powerhouse clients come from a prior agency — the dashboard makes it obvious which parts were actually driving revenue.",
   },
 ];
 
@@ -107,7 +115,7 @@ export function FAQ() {
           >
             Email us
           </a>{" "}
-          and a senior engineer will reply within 24 hours.
+          and a senior strategist will reply within 24 hours.
         </p>
       </div>
 

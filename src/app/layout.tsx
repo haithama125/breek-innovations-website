@@ -4,6 +4,7 @@ import { Bricolage_Grotesque, Geist, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { ContactModalProvider } from "@/components/ContactFormModal";
 import { BookingModalProvider } from "@/components/BookingModal";
+import { ReportModalProvider } from "@/components/ReportModal";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -29,9 +30,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 const SITE_URL = "https://breek-innovations.com";
 const SITE_NAME = "Breek Innovations";
 const TITLE =
-  "Breek Innovations | Websites, apps, and AI automation for small businesses";
+  "Breek Innovations | Build a distribution system that covers Google, Maps and AI";
 const DESCRIPTION =
-  "One team that builds and runs the whole stack for small and mid-size businesses: websites, custom apps, AI automations, and search visibility. Fixed scope, one point of contact.";
+  "Get found by local customers on Google, Maps and AI — and see exactly what's driving revenue in one operations dashboard. One plan, three tiers.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -45,14 +46,14 @@ export const metadata: Metadata = {
   creator: "Breek Innovations LLC",
   publisher: "Breek Innovations LLC",
   keywords: [
-    "web development for small business",
-    "custom software for medical practices",
-    "restaurant loyalty app",
-    "AI automation for SMBs",
+    "local SEO agency",
+    "Google Business Profile management",
     "generative engine optimization",
     "GEO agency",
-    "white label web development",
-    "agency subcontractor",
+    "AI visibility for small business",
+    "local business marketing",
+    "small business marketing dashboard",
+    "Google Maps marketing",
   ],
   alternates: {
     canonical: SITE_URL,
@@ -112,12 +113,12 @@ const ORG_JSONLD = {
   description: DESCRIPTION,
   areaServed: "US",
   knowsAbout: [
-    "Web development",
-    "Mobile and web application development",
-    "AI workflow automation",
+    "Local search engine optimization",
+    "Google Business Profile management",
     "Generative Engine Optimization",
-    "Search engine optimization",
-    "Custom software for small and mid-size businesses",
+    "AI search visibility",
+    "Paid social advertising",
+    "Marketing analytics dashboards for small business",
   ],
 };
 
@@ -158,9 +159,11 @@ export default function RootLayout({
             })();
           `}
         </Script>
-        <BookingModalProvider>
-          <ContactModalProvider>{children}</ContactModalProvider>
-        </BookingModalProvider>
+        <ReportModalProvider>
+          <BookingModalProvider>
+            <ContactModalProvider>{children}</ContactModalProvider>
+          </BookingModalProvider>
+        </ReportModalProvider>
         <Script
           id="ld-organization"
           type="application/ld+json"

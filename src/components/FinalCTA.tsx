@@ -1,5 +1,6 @@
-import { BookACall } from "./BookACall";
-import { ContactTrigger } from "./ContactFormModal";
+"use client";
+
+import { ReportSearchBar } from "./ReportSearchBar";
 
 export function FinalCTA() {
   return (
@@ -21,24 +22,13 @@ export function FinalCTA() {
             letterSpacing: "-0.045em",
           }}
         >
-          Custom systems that fix every level of your business.
+          See how locals find your business.
         </h2>
         <p className="m-0 mb-9 text-lg text-[#C9D6CD]">
-          30 minutes with a senior engineer. Written follow-up within 24 hours.
+          Free visibility report across Google, Maps and AI. Delivered in 24 hours.
         </p>
-        <div className="flex flex-wrap justify-center gap-3">
-          <BookACall
-            variant="light"
-            className="px-[34px] py-[17px] text-base font-bold"
-          >
-            Book a call
-          </BookACall>
-          <ContactTrigger
-            source="final-cta"
-            className="inline-flex items-center justify-center rounded-full border border-white/35 px-[34px] py-[17px] text-base font-semibold text-[#F0F4EF] hover:border-[#F0F4EF] transition-colors"
-          >
-            Get in touch
-          </ContactTrigger>
+        <div className="mx-auto max-w-[560px]">
+          <ReportSearchBar source="final-cta" />
         </div>
       </div>
     </section>

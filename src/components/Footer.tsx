@@ -3,16 +3,16 @@ import { CONTACT_EMAIL } from "@/lib/config";
 export function Footer() {
   return (
     <footer className="mx-auto flex max-w-[1240px] flex-wrap justify-between gap-4 px-7 pb-11 pt-7 text-sm text-[#6B776F]">
-      <span>© 2026 Breek Innovations LLC</span>
+      <span>© 2026 Breek Innovations LLC · Virginia</span>
       <div className="flex gap-6">
-        <a href="#services" className="text-[#6B776F] hover:text-[#13201A]">
-          Services
+        <a href="/#services" className="text-[#6B776F] hover:text-[#13201A]">
+          What you get
         </a>
-        <a href="#work" className="text-[#6B776F] hover:text-[#13201A]">
-          Work
-        </a>
-        <a href="#pricing" className="text-[#6B776F] hover:text-[#13201A]">
+        <a href="/#pricing" className="text-[#6B776F] hover:text-[#13201A]">
           Pricing
+        </a>
+        <a href="/faq/" className="text-[#6B776F] hover:text-[#13201A]">
+          FAQ
         </a>
         <a href="/privacy/" className="text-[#6B776F] hover:text-[#13201A]">
           Privacy

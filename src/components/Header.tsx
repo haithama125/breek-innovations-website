@@ -1,15 +1,18 @@
+"use client";
+
 import Image from "next/image";
-import { BookACall } from "./BookACall";
+import { useReportModal } from "./ReportModal";
 
 const navItems = [
-  { href: "/#services", label: "Services" },
-  { href: "/#why", label: "Why us" },
-  { href: "/#work", label: "Work" },
+  { href: "/#services", label: "What you get" },
   { href: "/#pricing", label: "Pricing" },
+  { href: "/#work", label: "Work" },
   { href: "/faq/", label: "FAQ" },
 ];
 
 export function Header() {
+  const report = useReportModal();
+
   return (
     <header
       className="sticky top-0 z-50 border-b"
@@ -49,9 +52,13 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2.5">
-          <BookACall variant="dark" className="text-[15px] px-5 py-[11px]">
-            Book a call
-          </BookACall>
+          <button
+            type="button"
+            onClick={() => report.open({ source: "header" })}
+            className="pill-dark inline-flex items-center justify-center rounded-full px-5 py-[11px] text-[15px] font-semibold"
+          >
+            Get your free report
+          </button>
         </div>
       </div>
     </header>
