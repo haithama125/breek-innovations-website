@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
-const REQUIRED_FIELDS = ["businessName", "name", "email"] as const;
+const REQUIRED_FIELDS = ["businessName", "name", "email", "phone"] as const;
 
 function isValidEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);

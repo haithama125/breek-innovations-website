@@ -15,7 +15,12 @@ import {
 } from "react";
 import { CONTACT_EMAIL } from "@/lib/config";
 
-type OpenArgs = { businessName?: string; source?: string };
+type OpenArgs = {
+  businessName?: string;
+  source?: string;
+  placeId?: string;
+  sessionToken?: string;
+};
 
 type ReportModalContextValue = {
   open: (args?: OpenArgs) => void;
@@ -106,32 +111,35 @@ function ReportModal({
     };
   }, [isOpen, onClose]);
 
-  const runLookup = useCallback(async (q: string) => {
-    const reqId = ++requestIdRef.current;
-    setLookupState("looking-up");
-    setPlace(null);
-    try {
-      const res = await fetch("/api/business-lookup", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ q }),
-      });
-      const json = (await res.json().catch(() => ({}))) as {
-        ok?: boolean;
-        result?: PlaceResult | null;
-      };
-      if (reqId !== requestIdRef.current) return;
-      if (json.ok && json.result) {
-        setPlace(json.result);
-        setLookupState("found");
-      } else {
+  const runLookup = useCallback(
+    async (args: { q?: string; placeId?: string; sessionToken?: string }) => {
+      const reqId = ++requestIdRef.current;
+      setLookupState("looking-up");
+      setPlace(null);
+      try {
+        const res = await fetch("/api/business-lookup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(args),
+        });
+        const json = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          result?: PlaceResult | null;
+        };
+        if (reqId !== requestIdRef.current) return;
+        if (json.ok && json.result) {
+          setPlace(json.result);
+          setLookupState("found");
+        } else {
+          setLookupState("not-found");
+        }
+      } catch {
+        if (reqId !== requestIdRef.current) return;
         setLookupState("not-found");
       }
-    } catch {
-      if (reqId !== requestIdRef.current) return;
-      setLookupState("not-found");
-    }
-  }, []);
+    },
+    [],
+  );
 
   useEffect(() => {
     if (!isOpen) {
@@ -145,12 +153,18 @@ function ReportModal({
     }
     const q = (prefill.businessName ?? "").trim();
     setBusinessName(q);
-    if (q.length >= 2) {
-      runLookup(q);
+    if (prefill.placeId) {
+      runLookup({
+        placeId: prefill.placeId,
+        sessionToken: prefill.sessionToken,
+        q,
+      });
+    } else if (q.length >= 2) {
+      runLookup({ q, sessionToken: prefill.sessionToken });
     } else {
       setLookupState("idle");
     }
-  }, [isOpen, prefill.businessName, runLookup]);
+  }, [isOpen, prefill.businessName, prefill.placeId, prefill.sessionToken, runLookup]);
 
   useEffect(() => {
     if (lookupState === "found" || lookupState === "not-found" || lookupState === "idle") {
@@ -318,7 +332,7 @@ function ReportModal({
                           const v = e.currentTarget.value.trim();
                           if (v.length >= 2 && v !== businessName) {
                             setBusinessName(v);
-                            runLookup(v);
+                            runLookup({ q: v });
                           }
                         }}
                       />
@@ -345,9 +359,10 @@ function ReportModal({
 
                     <div className="mt-4 grid gap-4 sm:grid-cols-2">
                       <ReportField
-                        label="Phone (optional)"
+                        label="Phone"
                         name="phone"
                         type="tel"
+                        required
                         autoComplete="tel"
                       />
                       <SelectField label="Biggest challenge" name="challenge">
