@@ -1,6 +1,6 @@
 // Google Apps Script — receives Breek free-visibility-report requests from
-// /api/report-request and appends a row to the "Report Requests" tab of
-// your Leads spreadsheet.
+// /api/report-request and appends a row to the "Free Visibility Check
+// Leads" tab of your Leads spreadsheet.
 //
 // Setup (one time, ~5 min):
 //   1. Open your existing Leads Google Sheet.
@@ -19,7 +19,7 @@
 // Each submission appends: receivedAt, businessName, name, email, phone,
 // challenge, placeId, placeAddress, source, page, userAgent.
 
-const SHEET_NAME = "Report Requests";
+const SHEET_NAME = "Free Visibility Check Leads";
 const HEADERS = [
   "receivedAt",
   "businessName",
