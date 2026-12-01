@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Bricolage_Grotesque, Geist, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
-import { ContactModalProvider } from "@/components/ContactFormModal";
-import { BookingModalProvider } from "@/components/BookingModal";
 import { ReportModalProvider } from "@/components/ReportModal";
 
 const geist = Geist({
@@ -159,11 +157,7 @@ export default function RootLayout({
             })();
           `}
         </Script>
-        <ReportModalProvider>
-          <BookingModalProvider>
-            <ContactModalProvider>{children}</ContactModalProvider>
-          </BookingModalProvider>
-        </ReportModalProvider>
+        <ReportModalProvider>{children}</ReportModalProvider>
         <Script
           id="ld-organization"
           type="application/ld+json"
