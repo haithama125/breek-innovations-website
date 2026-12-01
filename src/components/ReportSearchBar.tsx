@@ -141,7 +141,7 @@ export function ReportSearchBar({
   const showDropdown = isOpen && suggestions.length > 0;
 
   return (
-    <div ref={containerRef} className="relative mx-auto w-full max-w-[560px]">
+    <div ref={containerRef} className="relative z-30 mx-auto w-full max-w-[560px]">
       <form
         onSubmit={onSubmit}
         className="flex items-center gap-2 rounded-full border border-[#DCE3DA] bg-white p-1.5 shadow-[0_18px_40px_-18px_rgba(18,50,34,0.25)] transition-colors focus-within:border-[#2E6B47]"
