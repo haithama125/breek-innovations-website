@@ -326,12 +326,9 @@ function ReportModal({
               />
             </svg>
           </button>
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#C9D6CD]">
-            Free AI visibility report
-          </p>
           <h2
             id={titleId}
-            className="mt-2 font-display text-[28px] font-bold leading-[1.05] tracking-[-0.025em] sm:text-[32px]"
+            className="font-display text-[28px] font-bold leading-[1.05] tracking-[-0.025em] sm:text-[32px]"
           >
             {isLooking
               ? "Finding your business…"
@@ -541,19 +538,13 @@ function PromptPhase({
           </svg>
         </button>
 
-        <div className="mb-5 text-center">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#9FD0AE]">
-            Free AI visibility report
-          </p>
+        <div className="mb-6 text-center">
           <h2
-            className="mx-auto mt-3 max-w-[520px] font-display font-bold leading-[1.05] tracking-[-0.03em] text-white"
+            className="mx-auto max-w-[520px] font-display font-bold leading-[1.05] tracking-[-0.03em] text-white"
             style={{ fontSize: "clamp(26px, 4.4vw, 40px)" }}
           >
             See how customers find your business.
           </h2>
-          <p className="mx-auto mt-3 max-w-[460px] text-[14.5px] leading-relaxed text-[#C9D6CD]">
-            Scored across Google, Maps and AI. Arrives in your inbox in 5 minutes.
-          </p>
         </div>
 
         <BusinessNameAutocomplete
@@ -586,10 +577,6 @@ function PromptPhase({
             </button>
           }
         />
-
-        <p className="mx-auto mt-4 max-w-[480px] text-center text-[12.5px] text-[#9FB8A7]">
-          No credit card. No spam. Unsubscribe any time.
-        </p>
       </div>
     </div>
   );

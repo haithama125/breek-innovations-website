@@ -18,32 +18,12 @@ const STAGE_COUNT = 5;
 const STAGE_DURATION_MS = 2600;
 export const MIN_GENERATION_MS = STAGE_DURATION_MS * STAGE_COUNT;
 
-const STAGE_META: { eyebrow: string; title: string; sub: string }[] = [
-  {
-    eyebrow: "Step 1 of 5",
-    title: "Scanning your Google Business Profile",
-    sub: "Pulling the listing exactly as customers see it.",
-  },
-  {
-    eyebrow: "Step 2 of 5",
-    title: "Reading your reviews",
-    sub: "Weighing rating, volume and recency.",
-  },
-  {
-    eyebrow: "Step 3 of 5",
-    title: "Mapping your local presence",
-    sub: "Checking how often you appear in nearby Maps searches.",
-  },
-  {
-    eyebrow: "Step 4 of 5",
-    title: "Testing AI search",
-    sub: "Querying ChatGPT, Perplexity, Gemini and Claude.",
-  },
-  {
-    eyebrow: "Step 5 of 5",
-    title: "Building your personalized report",
-    sub: "Scoring visibility and your top 3 fixes.",
-  },
+const STAGE_TITLES: string[] = [
+  "Scanning your Google Business Profile",
+  "Reading your reviews",
+  "Mapping your local presence",
+  "Testing AI search",
+  "Building your personalized report",
 ];
 
 export function ReportGenerationOverlay({
@@ -74,7 +54,7 @@ export function ReportGenerationOverlay({
   }, [onComplete]);
 
   const displayName = place?.name || businessName || "your business";
-  const current = STAGE_META[stageIndex];
+  const currentTitle = STAGE_TITLES[stageIndex];
 
   return (
     <div
@@ -85,20 +65,11 @@ export function ReportGenerationOverlay({
     >
       <header className="flex-shrink-0 border-b border-[#DCE3DA] bg-white/85 px-5 py-4 backdrop-blur md:px-10 md:py-5">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-3.5">
-          <div className="flex items-center justify-between gap-4">
-            <span
-              className="font-display text-[16px] font-bold tracking-[-0.02em] text-[#13201A] md:text-[18px]"
-            >
-              breek
-            </span>
-            <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#2E6B47]">
-              <span className="relative inline-flex h-2 w-2">
-                <span className="absolute inset-0 animate-ping rounded-full bg-[#2E6B47]/60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#2E6B47]" />
-              </span>
-              Generating report
-            </span>
-          </div>
+          <span
+            className="font-display text-[16px] font-bold tracking-[-0.02em] text-[#13201A] md:text-[18px]"
+          >
+            breek
+          </span>
           <StageProgress index={stageIndex} />
         </div>
       </header>
@@ -111,22 +82,16 @@ export function ReportGenerationOverlay({
           {stageIndex === 0 && <ProfileStage displayName={displayName} place={place} />}
           {stageIndex === 1 && <ReviewsStage displayName={displayName} place={place} />}
           {stageIndex === 2 && <MapsStage displayName={displayName} place={place} />}
-          {stageIndex === 3 && <AIStage displayName={displayName} place={place} />}
-          {stageIndex === 4 && <ReportStage displayName={displayName} />}
+          {stageIndex === 3 && <AIStage place={place} />}
+          {stageIndex === 4 && <ReportStage />}
         </div>
       </main>
 
       <footer className="flex-shrink-0 border-t border-[#DCE3DA] bg-white px-5 py-5 md:px-10 md:py-6">
-        <div className="mx-auto flex max-w-[1240px] flex-col gap-1.5">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#2E6B47]">
-            {current.eyebrow}
-          </p>
+        <div className="mx-auto max-w-[1240px]">
           <h2 className="m-0 font-display text-[22px] font-bold leading-[1.15] tracking-[-0.025em] text-[#13201A] md:text-[26px]">
-            {current.title}
+            {currentTitle}
           </h2>
-          <p className="m-0 text-[14px] leading-[1.55] text-[#4D5A51] md:text-[14.5px]">
-            {current.sub}
-          </p>
         </div>
       </footer>
 
@@ -203,32 +168,19 @@ function StageProgress({ index }: { index: number }) {
 }
 
 function StageCard({
-  tagColor = "#2E6B47",
-  tag,
   children,
   className = "",
+  bodyClassName = "relative z-[1] p-7 md:p-10",
 }: {
-  tagColor?: string;
-  tag: string;
   children: React.ReactNode;
   className?: string;
+  bodyClassName?: string;
 }) {
   return (
     <div
       className={`relative overflow-hidden rounded-[28px] border border-[#DCE3DA] bg-white shadow-[0_24px_60px_-28px_rgba(18,50,34,0.3)] ${className}`}
     >
-      <div className="relative z-[1] p-7 md:p-10">
-        <div className="flex items-center gap-2">
-          <span
-            className="inline-flex h-2 w-2 rounded-full"
-            style={{ background: tagColor }}
-          />
-          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#2E6B47]">
-            {tag}
-          </span>
-        </div>
-        {children}
-      </div>
+      <div className={bodyClassName}>{children}</div>
     </div>
   );
 }
@@ -241,9 +193,9 @@ function ProfileStage({
   place: GenerationPlace | null;
 }) {
   return (
-    <StageCard tag="Google Business Profile">
+    <StageCard>
       <h3
-        className="mt-4 font-display font-bold leading-[1.02] tracking-[-0.03em] text-[#13201A]"
+        className="font-display font-bold leading-[1.02] tracking-[-0.03em] text-[#13201A]"
         style={{ fontSize: "clamp(28px, 5.5vw, 48px)" }}
       >
         {displayName}
@@ -253,17 +205,10 @@ function ProfileStage({
           {place.primaryType}
         </span>
       )}
-      <div className="mt-6 grid gap-3.5">
-        {place?.address && <DetailRow icon="pin" label="Address" value={place.address} />}
-        {place?.phone && <DetailRow icon="phone" label="Phone" value={place.phone} />}
-        {place?.website && (
-          <DetailRow icon="site" label="Website" value={formatWebsite(place.website)} />
-        )}
-        {!place && (
-          <p className="text-[14.5px] text-[#4D5A51]">
-            Building your public profile from what you entered.
-          </p>
-        )}
+      <div className="mt-6 grid gap-3">
+        {place?.address && <DetailRow icon="pin" value={place.address} />}
+        {place?.phone && <DetailRow icon="phone" value={place.phone} />}
+        {place?.website && <DetailRow icon="site" value={formatWebsite(place.website)} />}
       </div>
 
       <div className="generation-scan pointer-events-none" aria-hidden="true" />
@@ -319,8 +264,8 @@ function ReviewsStage({
   const fillPercent = rating !== null ? Math.min(100, (rating / 5) * 100) : 0;
 
   return (
-    <StageCard tag="Reviews" tagColor="#F4B942">
-      <div className="mt-5 flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-10">
+    <StageCard>
+      <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-10">
         <div>
           <div
             className="font-display font-bold leading-none text-[#13201A]"
@@ -358,7 +303,7 @@ function MapsStage({
   place: GenerationPlace | null;
 }) {
   return (
-    <StageCard tag="Google Maps" className="!p-0">
+    <StageCard bodyClassName="relative z-[1]">
       <div className="relative h-[220px] w-full overflow-hidden bg-gradient-to-br from-[#E3EEE4] via-[#F1F5EF] to-[#DCE3DA] md:h-[300px]">
         <MapGrid />
         <div className="absolute inset-0 flex items-center justify-center">
@@ -380,10 +325,7 @@ function MapsStage({
         </div>
       </div>
       <div className="p-7 md:p-10">
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#2E6B47]">
-          Local listing
-        </p>
-        <p className="mt-2 font-display text-[22px] font-bold leading-tight tracking-[-0.02em] text-[#13201A] md:text-[26px]">
+        <p className="font-display text-[22px] font-bold leading-tight tracking-[-0.02em] text-[#13201A] md:text-[26px]">
           {displayName}
         </p>
         <div className="mt-3 grid gap-2 text-[14.5px] text-[#4D5A51]">
@@ -433,13 +375,7 @@ function MapsStage({
   );
 }
 
-function AIStage({
-  displayName,
-  place,
-}: {
-  displayName: string;
-  place: GenerationPlace | null;
-}) {
+function AIStage({ place }: { place: GenerationPlace | null }) {
   const kind = humanizePrimaryType(place?.primaryType) || "local business";
   const query = useMemo(() => `Best ${kind} near me?`, [kind]);
 
@@ -451,12 +387,9 @@ function AIStage({
   ];
 
   return (
-    <StageCard tag="AI search">
-      <div className="mt-5 rounded-2xl bg-[#F5F6F0] p-4 md:p-5">
-        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#6B776F]">
-          User asks
-        </p>
-        <p className="mt-1 font-display text-[18px] font-semibold leading-snug tracking-[-0.015em] text-[#13201A] md:text-[22px]">
+    <StageCard>
+      <div className="rounded-2xl bg-[#F5F6F0] p-4 md:p-5">
+        <p className="font-display text-[18px] font-semibold leading-snug tracking-[-0.015em] text-[#13201A] md:text-[22px]">
           &ldquo;{query}&rdquo;
         </p>
       </div>
@@ -468,7 +401,6 @@ function AIStage({
             name={tool.name}
             color={tool.color}
             delaySec={0.15 + i * 0.4}
-            businessName={displayName}
           />
         ))}
       </div>
@@ -476,12 +408,12 @@ function AIStage({
   );
 }
 
-function ReportStage({ displayName }: { displayName: string }) {
+function ReportStage() {
   const progress = useCountUp(100, 2200, 0);
 
   return (
-    <StageCard tag={`Report · ${displayName}`}>
-      <div className="mt-6 flex flex-col items-center gap-6 md:flex-row md:items-start md:gap-10">
+    <StageCard>
+      <div className="flex flex-col items-center gap-6 md:flex-row md:items-start md:gap-10">
         <ReportRing progress={progress} />
         <div className="flex-1">
           <h3
@@ -509,16 +441,14 @@ function ReportStage({ displayName }: { displayName: string }) {
 
 function DetailRow({
   icon,
-  label,
   value,
 }: {
   icon: "pin" | "phone" | "site";
-  label: string;
   value: string;
 }) {
   return (
-    <div className="flex items-start gap-3 rounded-xl border border-[#E6EBE4] bg-[#F9FAF7] px-4 py-3">
-      <span className="mt-0.5 inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-[#E3EEE4] text-[#2E6B47]">
+    <div className="flex items-center gap-3 rounded-xl border border-[#E6EBE4] bg-[#F9FAF7] px-4 py-3">
+      <span className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-[#E3EEE4] text-[#2E6B47]">
         {icon === "pin" && (
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path
@@ -547,12 +477,7 @@ function DetailRow({
           </svg>
         )}
       </span>
-      <div className="min-w-0 flex-1">
-        <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#6B776F]">
-          {label}
-        </p>
-        <p className="mt-0.5 truncate text-[14.5px] text-[#13201A]">{value}</p>
-      </div>
+      <p className="min-w-0 flex-1 truncate text-[14.5px] text-[#13201A]">{value}</p>
     </div>
   );
 }
@@ -630,12 +555,10 @@ function AIToolRow({
   name,
   color,
   delaySec,
-  businessName,
 }: {
   name: string;
   color: string;
   delaySec: number;
-  businessName: string;
 }) {
   const [done, setDone] = useState(false);
   useEffect(() => {
@@ -661,7 +584,7 @@ function AIToolRow({
       </div>
 
       {done ? (
-        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-[#2E6B47]">
+        <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#2E6B47]">
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
             <path
               d="M2 6.5L5 9.5L10 3.5"
@@ -671,10 +594,10 @@ function AIToolRow({
               strokeLinejoin="round"
             />
           </svg>
-          Queried for {businessName.length > 18 ? "your business" : businessName}
+          Queried
         </span>
       ) : (
-        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-[#6B776F]">
+        <span className="inline-flex items-center gap-1.5 text-[13px] text-[#6B776F]">
           <span className="generation-ai-dot inline-flex h-1.5 w-1.5 rounded-full bg-[#2E6B47]" />
           Querying…
         </span>
@@ -794,15 +717,12 @@ function ReportRing({ progress }: { progress: number }) {
           style={{ transition: "stroke-dashoffset 120ms linear" }}
         />
       </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center">
+      <div className="absolute inset-0 flex items-center justify-center">
         <span
           className="font-display font-bold text-[#13201A]"
-          style={{ fontSize: "28px", letterSpacing: "-0.03em" }}
+          style={{ fontSize: "32px", letterSpacing: "-0.03em" }}
         >
           {Math.round(progress)}%
-        </span>
-        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B776F]">
-          Compiling
         </span>
       </div>
     </div>
