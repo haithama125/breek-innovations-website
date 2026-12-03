@@ -49,18 +49,29 @@ const STAGE_META: { eyebrow: string; title: string; sub: string }[] = [
 export function ReportGenerationOverlay({
   businessName,
   place,
+  onComplete,
 }: {
   businessName: string;
   place: GenerationPlace | null;
+  onComplete?: () => void;
 }) {
   const [stageIndex, setStageIndex] = useState(0);
 
   useEffect(() => {
-    const id = window.setInterval(() => {
-      setStageIndex((i) => Math.min(STAGE_COUNT - 1, i + 1));
-    }, STAGE_DURATION_MS);
-    return () => window.clearInterval(id);
-  }, []);
+    const timeouts: number[] = [];
+    for (let i = 1; i < STAGE_COUNT; i++) {
+      timeouts.push(
+        window.setTimeout(() => setStageIndex(i), STAGE_DURATION_MS * i),
+      );
+    }
+    const completeId = window.setTimeout(() => {
+      onComplete?.();
+    }, STAGE_DURATION_MS * STAGE_COUNT);
+    return () => {
+      timeouts.forEach((id) => window.clearTimeout(id));
+      window.clearTimeout(completeId);
+    };
+  }, [onComplete]);
 
   const displayName = place?.name || businessName || "your business";
   const current = STAGE_META[stageIndex];

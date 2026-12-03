@@ -18,10 +18,7 @@ import {
   BusinessNameAutocomplete,
   type Suggestion,
 } from "./BusinessNameAutocomplete";
-import {
-  MIN_GENERATION_MS,
-  ReportGenerationOverlay,
-} from "./ReportGenerationOverlay";
+import { ReportGenerationOverlay } from "./ReportGenerationOverlay";
 
 type OpenArgs = {
   businessName?: string;
@@ -103,6 +100,7 @@ function ReportModal({
   onClose: () => void;
   prefill: OpenArgs;
 }) {
+  const [mode, setMode] = useState<"prompt" | "generating" | "form">("prompt");
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [lookupState, setLookupState] = useState<
@@ -158,8 +156,26 @@ function ReportModal({
     [],
   );
 
+  const startGenerating = useCallback(
+    (args: { businessName: string; placeId?: string; sessionToken?: string }) => {
+      setBusinessName(args.businessName);
+      setMode("generating");
+      if (args.placeId) {
+        runLookup({
+          placeId: args.placeId,
+          sessionToken: args.sessionToken,
+          q: args.businessName,
+        });
+      } else {
+        runLookup({ q: args.businessName, sessionToken: args.sessionToken });
+      }
+    },
+    [runLookup],
+  );
+
   useEffect(() => {
     if (!isOpen) {
+      setMode("prompt");
       setStatus("idle");
       setErrorMsg(null);
       setLookupState("idle");
@@ -169,19 +185,22 @@ function ReportModal({
       return;
     }
     const q = (prefill.businessName ?? "").trim();
-    setBusinessName(q);
-    if (prefill.placeId) {
-      runLookup({
+    if (prefill.placeId || q.length >= 2) {
+      startGenerating({
+        businessName: q,
         placeId: prefill.placeId,
         sessionToken: prefill.sessionToken,
-        q,
       });
-    } else if (q.length >= 2) {
-      runLookup({ q, sessionToken: prefill.sessionToken });
     } else {
+      setMode("prompt");
+      setBusinessName("");
       setLookupState("idle");
+      setPlace(null);
     }
-  }, [isOpen, prefill.businessName, prefill.placeId, prefill.sessionToken, runLookup]);
+    // Only run on open; prefill is a fresh object each time but we don't
+    // support mid-open prefill changes, so keep deps minimal.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen]);
 
   useEffect(() => {
     if (lookupState === "found" || lookupState === "not-found" || lookupState === "idle") {
@@ -215,13 +234,6 @@ function ReportModal({
 
     setStatus("submitting");
     setErrorMsg(null);
-    const startedAt = Date.now();
-    const waitRemaining = async () => {
-      const remaining = MIN_GENERATION_MS - (Date.now() - startedAt);
-      if (remaining > 0) {
-        await new Promise<void>((resolve) => window.setTimeout(resolve, remaining));
-      }
-    };
     try {
       const res = await fetch("/api/report-request", {
         method: "POST",
@@ -235,11 +247,9 @@ function ReportModal({
       if (!res.ok || !json.ok) {
         throw new Error(json.error || "Something went wrong");
       }
-      await waitRemaining();
       setStatus("success");
       form.reset();
     } catch (err) {
-      await waitRemaining();
       setStatus("error");
       setErrorMsg(
         err instanceof Error
@@ -251,8 +261,25 @@ function ReportModal({
 
   if (!isOpen) return null;
 
-  if (status === "submitting") {
-    return <ReportGenerationOverlay businessName={businessName} place={place} />;
+  if (mode === "prompt") {
+    return (
+      <PromptPhase
+        onClose={onClose}
+        onSubmit={(name, placeId, sessionToken) =>
+          startGenerating({ businessName: name, placeId, sessionToken })
+        }
+      />
+    );
+  }
+
+  if (mode === "generating") {
+    return (
+      <ReportGenerationOverlay
+        businessName={businessName}
+        place={place}
+        onComplete={() => setMode("form")}
+      />
+    );
   }
 
   const isLooking = lookupState === "looking-up";
@@ -447,9 +474,10 @@ function ReportModal({
                       </p>
                       <button
                         type="submit"
-                        className="pill-primary inline-flex items-center justify-center rounded-full px-7 py-3 text-[15px] font-semibold"
+                        disabled={status === "submitting"}
+                        className="pill-primary inline-flex items-center justify-center rounded-full px-7 py-3 text-[15px] font-semibold disabled:cursor-not-allowed disabled:opacity-70"
                       >
-                        Get my report
+                        {status === "submitting" ? "Sending…" : "Get my report"}
                       </button>
                     </div>
                   </form>
@@ -458,6 +486,110 @@ function ReportModal({
             </>
           )}
         </div>
+      </div>
+    </div>
+  );
+}
+
+function PromptPhase({
+  onSubmit,
+  onClose,
+}: {
+  onSubmit: (businessName: string, placeId?: string, sessionToken?: string) => void;
+  onClose: () => void;
+}) {
+  const [value, setValue] = useState("");
+
+  function handlePick(s: Suggestion, sessionToken: string) {
+    onSubmit(s.mainText, s.placeId, sessionToken);
+  }
+
+  function handleFreeText(v: string, sessionToken: string) {
+    const trimmed = v.trim();
+    if (trimmed.length < 2) return;
+    onSubmit(trimmed, undefined, sessionToken);
+  }
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Enter your business name"
+      className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto px-5 pb-8 pt-[14vh] sm:pt-[18vh]"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      style={{
+        background: "rgba(10, 20, 14, 0.55)",
+        backdropFilter: "blur(6px)",
+        WebkitBackdropFilter: "blur(6px)",
+        animation: "contactFade 180ms ease-out",
+      }}
+    >
+      <div
+        className="relative mx-auto w-full max-w-[620px]"
+        style={{ animation: "contactPop 240ms cubic-bezier(0.16,1,0.3,1)" }}
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close"
+          className="absolute -top-14 right-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[#F0F4EF] transition-colors hover:bg-white/20"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          </svg>
+        </button>
+
+        <div className="mb-5 text-center">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#9FD0AE]">
+            Free AI visibility report
+          </p>
+          <h2
+            className="mx-auto mt-3 max-w-[520px] font-display font-bold leading-[1.05] tracking-[-0.03em] text-white"
+            style={{ fontSize: "clamp(26px, 4.4vw, 40px)" }}
+          >
+            See how customers find your business.
+          </h2>
+          <p className="mx-auto mt-3 max-w-[460px] text-[14.5px] leading-relaxed text-[#C9D6CD]">
+            Scored across Google, Maps and AI. Arrives in your inbox in 5 minutes.
+          </p>
+        </div>
+
+        <BusinessNameAutocomplete
+          value={value}
+          onValueChange={setValue}
+          onPick={handlePick}
+          onSubmitFreeText={handleFreeText}
+          placeholder="Enter your business name"
+          ariaLabel="Business name"
+          autoFocus
+          containerClassName="relative z-30 mx-auto w-full"
+          rowClassName="flex flex-col gap-2 rounded-[28px] border border-[#DCE3DA] bg-white p-2 shadow-[0_24px_60px_-18px_rgba(0,0,0,0.5)] transition-colors focus-within:border-[#2E6B47] sm:flex-row sm:items-center sm:gap-2 sm:rounded-full sm:p-1.5"
+          inputClassName="w-full flex-1 bg-transparent px-5 py-3 text-[16px] text-[#13201A] outline-none placeholder:text-[#9FB8A7]"
+          suffix={
+            <button
+              type="button"
+              onClick={() => handleFreeText(value, "")}
+              className="pill-primary inline-flex w-full items-center justify-center gap-1.5 rounded-full px-5 py-3 text-[15px] font-semibold sm:w-auto"
+            >
+              Get my AI report
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path
+                  d="M3 11L11 3M5 3h6v6"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          }
+        />
+
+        <p className="mx-auto mt-4 max-w-[480px] text-center text-[12.5px] text-[#9FB8A7]">
+          No credit card. No spam. Unsubscribe any time.
+        </p>
       </div>
     </div>
   );
