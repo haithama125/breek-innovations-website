@@ -30,14 +30,14 @@ export function Hero() {
   }, []);
 
   return (
-    <section className="relative mx-auto max-w-[1240px] px-7 pt-14 pb-4 md:pt-24 md:pb-8">
+    <section className="relative mx-auto max-w-[1240px] px-5 pt-10 pb-4 md:px-7 md:pt-24 md:pb-8">
       <div className="mx-auto max-w-[1040px] text-center">
         <h1
           className="hero-heading font-display font-bold m-0 text-balance"
           style={{
-            fontSize: "clamp(48px, 7.5vw, 96px)",
-            lineHeight: 1.02,
-            letterSpacing: "-0.045em",
+            fontSize: "clamp(36px, 7.5vw, 96px)",
+            lineHeight: 1.05,
+            letterSpacing: "-0.04em",
           }}
         >
           build a distribution system that covers{" "}
@@ -68,15 +68,15 @@ export function Hero() {
           </span>
         </h1>
 
-        <div className="hero-cta mt-9">
+        <div className="hero-cta mt-7 md:mt-9">
           <ReportSearchBar source="hero" />
-          <p className="mx-auto mt-3 max-w-[480px] text-[13.5px] text-[#6B776F]">
+          <p className="mx-auto mt-3 max-w-[480px] px-2 text-[13px] text-[#6B776F] md:text-[13.5px]">
             See how customers find you on Google, Maps and AI — arrives in your inbox in 5 minutes.
           </p>
         </div>
       </div>
 
-      <div className="mt-14 md:mt-20">
+      <div className="mt-10 md:mt-20">
         <LaptopFrame />
       </div>
 

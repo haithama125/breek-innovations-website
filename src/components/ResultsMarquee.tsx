@@ -12,10 +12,10 @@ const results = [
 export function ResultsMarquee() {
   const doubled = [...results, ...results];
   return (
-    <section className="pb-10 pt-10 md:pt-14">
+    <section className="pb-8 pt-6 md:pb-10 md:pt-14">
       <h2
         data-reveal="0"
-        className="mx-7 mb-11 text-center font-display font-bold"
+        className="mx-5 mb-8 text-center font-display font-bold md:mx-7 md:mb-11"
         style={{
           fontSize: "clamp(32px, 4vw, 52px)",
           letterSpacing: "-0.035em",

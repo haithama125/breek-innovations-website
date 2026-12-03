@@ -75,17 +75,17 @@ export function AudienceLanding({
     <div className="min-h-screen bg-[#F5F6F0] text-[#13201A]">
       <Header />
       <main>
-        <section className="relative mx-auto max-w-[1240px] px-7 pt-14 pb-10 md:pt-24 md:pb-12">
+        <section className="relative mx-auto max-w-[1240px] px-5 pt-10 pb-8 md:px-7 md:pt-24 md:pb-12">
           <div className="mx-auto max-w-[920px] text-center">
-            <p className="mb-5 font-mono text-[11.5px] uppercase tracking-[0.18em] text-[#2E6B47]">
+            <p className="mb-4 font-mono text-[11.5px] uppercase tracking-[0.18em] text-[#2E6B47] md:mb-5">
               {eyebrow}
             </p>
             <h1
               className="font-display font-bold m-0 text-balance"
               style={{
-                fontSize: "clamp(42px, 6.4vw, 84px)",
-                lineHeight: 1.02,
-                letterSpacing: "-0.045em",
+                fontSize: "clamp(34px, 6.4vw, 84px)",
+                lineHeight: 1.05,
+                letterSpacing: "-0.04em",
               }}
             >
               {h1}
@@ -96,12 +96,12 @@ export function AudienceLanding({
                 </>
               )}
             </h1>
-            <p className="mx-auto mt-6 max-w-[640px] text-[17.5px] leading-[1.55] text-[#4D5A51]">
+            <p className="mx-auto mt-5 max-w-[640px] text-[16px] leading-[1.55] text-[#4D5A51] md:mt-6 md:text-[17.5px]">
               {subhead}
             </p>
-            <div className="mt-9">
+            <div className="mt-7 md:mt-9">
               <ReportSearchBar source={heroSource} />
-              <p className="mx-auto mt-3 max-w-[480px] text-[13.5px] text-[#6B776F]">
+              <p className="mx-auto mt-3 max-w-[480px] px-2 text-[13px] text-[#6B776F] md:text-[13.5px]">
                 See how customers find you on Google, Maps and AI — in your inbox in 5 minutes.
               </p>
             </div>
@@ -110,10 +110,10 @@ export function AudienceLanding({
 
         <ResultsMarquee />
 
-        <section className="mx-auto max-w-[1240px] px-7 py-20">
+        <section className="mx-auto max-w-[1240px] px-5 py-14 md:px-7 md:py-20">
           <h2
             data-reveal="0"
-            className="mb-12 max-w-[760px] font-display font-bold"
+            className="mb-9 max-w-[760px] font-display font-bold md:mb-12"
             style={{
               fontSize: "clamp(30px, 3.8vw, 48px)",
               lineHeight: 1.05,
@@ -130,7 +130,7 @@ export function AudienceLanding({
               <article
                 key={b.title}
                 data-reveal={String(i * 100)}
-                className="rounded-2xl border border-[#DCE3DA] bg-white p-7"
+                className="rounded-2xl border border-[#DCE3DA] bg-white p-6 md:p-7"
               >
                 <h3
                   className="font-display text-[22px] font-bold text-[#13201A]"
@@ -149,8 +149,8 @@ export function AudienceLanding({
         <HowItWorks />
         <Pricing />
 
-        <section className="bg-[#F5F6F0] py-24">
-          <div className="mx-auto max-w-[880px] px-7">
+        <section className="bg-[#F5F6F0] py-14 md:py-24">
+          <div className="mx-auto max-w-[880px] px-5 md:px-7">
             <h2
               className="max-w-[640px] font-display font-bold"
               style={{

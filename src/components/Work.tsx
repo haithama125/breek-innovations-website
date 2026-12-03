@@ -33,10 +33,10 @@ const cards = [
 
 export function Work() {
   return (
-    <section id="work" className="mx-auto max-w-[1240px] px-7 py-24">
+    <section id="work" className="mx-auto max-w-[1240px] px-5 py-16 md:px-7 md:py-24">
       <h2
         data-reveal="0"
-        className="mb-11 font-display font-bold"
+        className="mb-8 font-display font-bold md:mb-11"
         style={{
           fontSize: "clamp(34px, 4.2vw, 56px)",
           lineHeight: 1.02,
@@ -57,7 +57,7 @@ export function Work() {
             data-reveal={String(card.delay)}
             className="work-card overflow-hidden rounded-3xl border border-[#DCE3DA] bg-white"
           >
-            <div className="flex h-[220px] items-center justify-center bg-[#EDF3EC]">
+            <div className="flex h-[180px] items-center justify-center bg-[#EDF3EC] md:h-[220px]">
               <Image
                 src={card.src}
                 alt={card.alt}
@@ -67,7 +67,7 @@ export function Work() {
                 style={card.imgStyle}
               />
             </div>
-            <div className="p-[26px]">
+            <div className="p-5 md:p-[26px]">
               <div className="mb-2.5 font-mono text-xs text-[#2E6B47]">
                 {card.tag}
               </div>

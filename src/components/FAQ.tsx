@@ -60,9 +60,9 @@ const FAQ_JSONLD = {
 
 export function FAQ() {
   return (
-    <section id="faq" className="bg-[#F5F6F0] py-24 text-[#13201A]">
-      <div className="mx-auto max-w-[920px] px-7">
-        <div className="mb-12 max-w-[640px]">
+    <section id="faq" className="bg-[#F5F6F0] py-14 text-[#13201A] md:py-24">
+      <div className="mx-auto max-w-[920px] px-5 md:px-7">
+        <div className="mb-9 max-w-[640px] md:mb-12">
           <h2
             className="m-0 font-display font-bold"
             style={{

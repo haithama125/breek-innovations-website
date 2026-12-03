@@ -27,10 +27,10 @@ const steps = [
 
 export function HowItWorks() {
   return (
-    <section className="mx-auto max-w-[1240px] px-7 py-24">
+    <section className="mx-auto max-w-[1240px] px-5 py-16 md:px-7 md:py-24">
       <h2
         data-reveal="0"
-        className="mb-12 font-display font-bold"
+        className="mb-9 font-display font-bold md:mb-12"
         style={{
           fontSize: "clamp(34px, 4.2vw, 56px)",
           lineHeight: 1.02,

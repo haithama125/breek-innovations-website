@@ -49,8 +49,8 @@ const PILLARS = [
 
 export function WhatYouGet() {
   return (
-    <section id="services" className="mx-auto max-w-[1240px] px-7 py-24">
-      <div data-reveal="0" className="mb-14 max-w-[720px]">
+    <section id="services" className="mx-auto max-w-[1240px] px-5 py-16 md:px-7 md:py-24">
+      <div data-reveal="0" className="mb-10 max-w-[720px] md:mb-14">
         <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#2E6B47]">
           One service. Three ways to grow.
         </p>
@@ -78,7 +78,7 @@ export function WhatYouGet() {
           <article
             key={p.tag}
             data-reveal={String(p.delay)}
-            className="group flex flex-col rounded-2xl border border-[#DCE3DA] bg-white p-7 transition hover:border-[#2E6B47] hover:shadow-[0_18px_40px_rgba(19,32,26,0.08)]"
+            className="group flex flex-col rounded-2xl border border-[#DCE3DA] bg-white p-6 transition hover:border-[#2E6B47] hover:shadow-[0_18px_40px_rgba(19,32,26,0.08)] md:p-7"
           >
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#E3EEE4] text-[#2E6B47]">
               {p.icon}

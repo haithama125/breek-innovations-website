@@ -64,10 +64,10 @@ export function Testimonials() {
 
   return (
     <section className="bg-[#123222] text-[#F0F4EF]">
-      <div className="mx-auto max-w-[1240px] px-7 py-24">
+      <div className="mx-auto max-w-[1240px] px-5 py-16 md:px-7 md:py-24">
         <h2
           data-reveal="0"
-          className="mb-11 font-display font-bold"
+          className="mb-8 font-display font-bold md:mb-11"
           style={{
             fontSize: "clamp(34px, 4.2vw, 56px)",
             lineHeight: 1.02,
@@ -86,7 +86,7 @@ export function Testimonials() {
             <div
               key={q.name}
               data-reveal={String(q.delay)}
-              className="flex flex-col justify-between gap-10 rounded-3xl bg-[#1A402C] p-10"
+              className="flex flex-col justify-between gap-7 rounded-3xl bg-[#1A402C] p-7 md:gap-10 md:p-10"
             >
               <p
                 className="m-0 font-display font-medium text-pretty"
@@ -121,7 +121,7 @@ export function Testimonials() {
 
         <div
           ref={statsRef}
-          className="mt-14 grid gap-5 border-t border-[#2A5039] pt-11"
+          className="mt-10 grid gap-5 border-t border-[#2A5039] pt-9 md:mt-14 md:pt-11"
           style={{
             gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
           }}
@@ -134,7 +134,7 @@ export function Testimonials() {
           ].map((c, i) => (
             <div key={i}>
               <div
-                className="font-display text-[52px] font-bold text-[#F0F4EF]"
+                className="font-display text-[40px] font-bold text-[#F0F4EF] md:text-[52px]"
                 style={{ letterSpacing: "-0.04em" }}
               >
                 {c.value}

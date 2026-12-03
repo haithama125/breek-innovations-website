@@ -36,6 +36,9 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -45,6 +48,14 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+}
+
+@media (max-width: 640px) {
+  html {
+    scroll-padding-top: 68px;
+  }
 }
 
 @layer base {
@@ -298,7 +309,7 @@ body {
 .laptop-scene {
   position: relative;
   width: 100%;
-  max-width: 1080px;
+  max-width: min(1080px, 100%);
   margin-inline: auto;
 }
 

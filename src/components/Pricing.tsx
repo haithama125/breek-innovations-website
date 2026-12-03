@@ -103,8 +103,8 @@ export function Pricing() {
 
   return (
     <section id="pricing" className="border-t border-[#E6EBE4] bg-white">
-      <div className="mx-auto max-w-[1240px] px-7 py-24">
-        <div data-reveal="0" className="mx-auto mb-10 max-w-[760px] text-center">
+      <div className="mx-auto max-w-[1240px] px-5 py-16 md:px-7 md:py-24">
+        <div data-reveal="0" className="mx-auto mb-8 max-w-[760px] text-center md:mb-10">
           <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#2E6B47]">
             Plans
           </p>
@@ -152,9 +152,9 @@ export function Pricing() {
           ))}
         </div>
 
-        <div data-reveal="300" className="mt-24">
+        <div data-reveal="300" className="mt-16 md:mt-24">
           <h3
-            className="mb-8 text-center font-display font-bold"
+            className="mb-6 text-center font-display font-bold md:mb-8"
             style={{
               fontSize: "clamp(26px, 3vw, 36px)",
               letterSpacing: "-0.03em",
@@ -198,7 +198,7 @@ function TierCard({
   return (
     <article
       data-reveal={String(revealDelay)}
-      className={`flex min-w-0 flex-col rounded-3xl px-7 py-8 ${bg} ${textMain}`}
+      className={`flex min-w-0 flex-col rounded-3xl px-6 py-7 md:px-7 md:py-8 ${bg} ${textMain}`}
     >
       <div className="flex items-center justify-between gap-3">
         <h3 className="font-display text-[26px] font-bold tracking-[-0.025em]">{tier.name}</h3>
