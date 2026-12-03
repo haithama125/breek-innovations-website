@@ -1,6 +1,8 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
+import { generateAndSendReport } from "@/lib/report/generate";
 
 export const runtime = "nodejs";
+export const maxDuration = 60;
 
 const REQUIRED_FIELDS = [
   "businessName",
@@ -71,6 +73,18 @@ export async function POST(request: Request) {
   } else {
     console.log("[report-request]", record);
   }
+
+  after(async () => {
+    await generateAndSendReport({
+      businessName: record.businessName,
+      name: record.name,
+      email: record.email,
+      phone: record.phone,
+      role: record.role,
+      challenge: record.challenge,
+      placeId: record.placeId,
+    });
+  });
 
   return NextResponse.json({ ok: true });
 }
