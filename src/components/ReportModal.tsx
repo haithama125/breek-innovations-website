@@ -18,6 +18,10 @@ import {
   BusinessNameAutocomplete,
   type Suggestion,
 } from "./BusinessNameAutocomplete";
+import {
+  MIN_GENERATION_MS,
+  ReportGenerationOverlay,
+} from "./ReportGenerationOverlay";
 
 type OpenArgs = {
   businessName?: string;
@@ -211,6 +215,13 @@ function ReportModal({
 
     setStatus("submitting");
     setErrorMsg(null);
+    const startedAt = Date.now();
+    const waitRemaining = async () => {
+      const remaining = MIN_GENERATION_MS - (Date.now() - startedAt);
+      if (remaining > 0) {
+        await new Promise<void>((resolve) => window.setTimeout(resolve, remaining));
+      }
+    };
     try {
       const res = await fetch("/api/report-request", {
         method: "POST",
@@ -224,9 +235,11 @@ function ReportModal({
       if (!res.ok || !json.ok) {
         throw new Error(json.error || "Something went wrong");
       }
+      await waitRemaining();
       setStatus("success");
       form.reset();
     } catch (err) {
+      await waitRemaining();
       setStatus("error");
       setErrorMsg(
         err instanceof Error
@@ -237,6 +250,10 @@ function ReportModal({
   }
 
   if (!isOpen) return null;
+
+  if (status === "submitting") {
+    return <ReportGenerationOverlay businessName={businessName} place={place} />;
+  }
 
   const isLooking = lookupState === "looking-up";
 
@@ -430,16 +447,9 @@ function ReportModal({
                       </p>
                       <button
                         type="submit"
-                        disabled={status === "submitting"}
-                        className="pill-primary inline-flex items-center justify-center rounded-full px-7 py-3 text-[15px] font-semibold disabled:cursor-not-allowed disabled:opacity-70"
+                        className="pill-primary inline-flex items-center justify-center rounded-full px-7 py-3 text-[15px] font-semibold"
                       >
-                        {status === "submitting" ? (
-                          <>
-                            <Spinner /> Sending…
-                          </>
-                        ) : (
-                          "Get my report"
-                        )}
+                        Get my report
                       </button>
                     </div>
                   </form>
@@ -627,35 +637,6 @@ function SuccessState({ onClose }: { onClose: () => void }) {
         Done
       </button>
     </div>
-  );
-}
-
-function Spinner() {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      className="mr-2 animate-spin"
-      aria-hidden="true"
-    >
-      <circle
-        cx="12"
-        cy="12"
-        r="9"
-        stroke="currentColor"
-        strokeOpacity="0.3"
-        strokeWidth="3"
-        fill="none"
-      />
-      <path
-        d="M21 12a9 9 0 0 0-9-9"
-        stroke="currentColor"
-        strokeWidth="3"
-        strokeLinecap="round"
-        fill="none"
-      />
-    </svg>
   );
 }
 
