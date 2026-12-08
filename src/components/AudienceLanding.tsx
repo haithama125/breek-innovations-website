@@ -71,6 +71,25 @@ export function AudienceLanding({
     })),
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: `${siteUrl}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: serviceName,
+        item: pageUrl,
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-[#F5F6F0] text-[#13201A]">
       <Header />
@@ -206,6 +225,12 @@ export function AudienceLanding({
         type="application/ld+json"
         strategy="beforeInteractive"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <Script
+        id={`ld-breadcrumb-${heroSource}`}
+        type="application/ld+json"
+        strategy="beforeInteractive"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
     </div>
   );

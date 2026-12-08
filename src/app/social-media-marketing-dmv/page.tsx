@@ -1,22 +1,47 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { AudienceLanding } from "@/components/AudienceLanding";
 
 const SITE_URL = "https://breek-innovations.com";
 const PAGE_URL = `${SITE_URL}/social-media-marketing-dmv/`;
-const TITLE = "Social media marketing that turns views into customers";
+const TITLE =
+  "Social media marketing agency for DC, Maryland & Virginia businesses";
 const DESCRIPTION =
-  "Social posts and Reels that don't just rack up impressions — paired with the local search and dashboard that show which ones actually brought you customers.";
+  "DMV social media marketing that turns views into customers. Instagram and Facebook posts, Reels, and a dashboard that shows which ones actually brought calls, bookings and orders — for DC, Maryland and Virginia owners.";
+
+const DMV_SERVICE_JSONLD = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Breek Innovations — DMV social media marketing",
+  url: PAGE_URL,
+  description: DESCRIPTION,
+  priceRange: "$600–$2,000/mo",
+  provider: { "@id": `${SITE_URL}/#organization` },
+  areaServed: [
+    { "@type": "AdministrativeArea", name: "Washington, D.C." },
+    { "@type": "State", name: "Maryland" },
+    { "@type": "State", name: "Virginia" },
+    { "@type": "City", name: "Arlington" },
+    { "@type": "City", name: "Alexandria" },
+    { "@type": "City", name: "Bethesda" },
+    { "@type": "City", name: "Silver Spring" },
+    { "@type": "City", name: "Fairfax" },
+  ],
+};
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords: [
-    "social media marketing for small business",
-    "Instagram marketing agency",
-    "local social media management",
-    "Reels marketing",
+    "social media marketing DMV",
+    "social media marketing Washington DC",
+    "social media agency Northern Virginia",
+    "Maryland social media management",
+    "Instagram marketing agency DMV",
+    "small business social media DC Maryland Virginia",
+    "DMV marketing agency",
+    "Reels marketing agency",
     "social media with ROI tracking",
-    "small business social media",
   ],
   alternates: { canonical: PAGE_URL },
   openGraph: {
@@ -29,13 +54,14 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
+    <>
     <AudienceLanding
-      eyebrow="For social-first owners"
-      h1="Social that brings"
+      eyebrow="For DMV social-first owners"
+      h1="DC, Maryland & Virginia social that brings"
       h1Accent="customers, not just views."
-      subhead="Monthly posts and Reels wired to a dashboard that proves which ones turned into calls, bookings or orders. The posts stop being guesswork."
+      subhead="Monthly posts and Reels for DMV-area owners — wired to a dashboard that proves which ones turned into calls, bookings or orders. The posts stop being guesswork."
       heroSource="social"
-      builtForHeading="Built for owners whose first marketing move is social."
+      builtForHeading="Built for DMV owners whose first marketing move is social."
       bullets={[
         {
           title: "Posts with a job",
@@ -69,8 +95,15 @@ export default function Page() {
         },
       ]}
       pageUrl={PAGE_URL}
-      serviceName="Social media marketing for local businesses"
+      serviceName="Social media marketing for DMV local businesses"
       serviceDescription={DESCRIPTION}
     />
+    <Script
+      id="ld-dmv-service"
+      type="application/ld+json"
+      strategy="beforeInteractive"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(DMV_SERVICE_JSONLD) }}
+    />
+    </>
   );
 }
