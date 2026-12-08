@@ -16,6 +16,7 @@ export type GenerationPlace = {
 
 const STAGE_COUNT = 5;
 const STAGE_DURATION_MS = 2600;
+const EXIT_MS = 420;
 export const MIN_GENERATION_MS = STAGE_DURATION_MS * STAGE_COUNT;
 
 const STAGE_TITLES: string[] = [
@@ -36,6 +37,7 @@ export function ReportGenerationOverlay({
   onComplete?: () => void;
 }) {
   const [stageIndex, setStageIndex] = useState(0);
+  const [isExiting, setIsExiting] = useState(false);
 
   useEffect(() => {
     const timeouts: number[] = [];
@@ -44,11 +46,15 @@ export function ReportGenerationOverlay({
         window.setTimeout(() => setStageIndex(i), STAGE_DURATION_MS * i),
       );
     }
+    const exitStartId = window.setTimeout(() => {
+      setIsExiting(true);
+    }, STAGE_DURATION_MS * STAGE_COUNT);
     const completeId = window.setTimeout(() => {
       onComplete?.();
-    }, STAGE_DURATION_MS * STAGE_COUNT);
+    }, STAGE_DURATION_MS * STAGE_COUNT + EXIT_MS);
     return () => {
       timeouts.forEach((id) => window.clearTimeout(id));
+      window.clearTimeout(exitStartId);
       window.clearTimeout(completeId);
     };
   }, [onComplete]);
@@ -61,7 +67,9 @@ export function ReportGenerationOverlay({
       role="status"
       aria-live="polite"
       aria-label="Generating your AI visibility report"
-      className="fixed inset-0 z-[110] flex flex-col bg-[#F5F6F0]"
+      className={`generation-root fixed inset-0 z-[110] flex flex-col bg-[#F5F6F0] ${
+        isExiting ? "is-exiting" : ""
+      }`}
     >
       <header className="flex-shrink-0 border-b border-[#DCE3DA] bg-white/85 px-5 py-4 backdrop-blur md:px-10 md:py-5">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-3.5">
@@ -109,9 +117,33 @@ export function ReportGenerationOverlay({
             transform: none;
           }
         }
+        .generation-root {
+          transition:
+            background-color ${EXIT_MS}ms cubic-bezier(0.22, 1, 0.36, 1),
+            backdrop-filter ${EXIT_MS}ms ease;
+        }
+        .generation-root > * {
+          transition:
+            opacity 320ms ease,
+            transform ${EXIT_MS}ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .generation-root.is-exiting {
+          background-color: rgba(10, 20, 14, 0.52);
+          backdrop-filter: blur(6px);
+          -webkit-backdrop-filter: blur(6px);
+        }
+        .generation-root.is-exiting > * {
+          opacity: 0;
+          transform: translateY(6px);
+          pointer-events: none;
+        }
         @media (prefers-reduced-motion: reduce) {
           .generation-stage-enter {
             animation: none;
+          }
+          .generation-root,
+          .generation-root > * {
+            transition: none;
           }
         }
       `}</style>
