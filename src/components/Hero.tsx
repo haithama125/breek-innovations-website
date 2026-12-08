@@ -40,14 +40,12 @@ export function Hero() {
             letterSpacing: "-0.04em",
           }}
         >
-          build a distribution system that covers{" "}
+          build a distribution system that covers
+          <br />
           <span
             ref={slotRef}
             className="relative inline-block align-baseline"
-            style={{
-              color: "#2E6B47",
-              minWidth: "6ch",
-            }}
+            style={{ color: "#2E6B47" }}
           >
             {ROTATING_WORDS.map((word, i) => (
               <span
@@ -60,7 +58,7 @@ export function Hero() {
               </span>
             ))}
             <span className="invisible" aria-hidden="true">
-              {ROTATING_WORDS.reduce((a, b) => (a.length > b.length ? a : b))}
+              {ROTATING_WORDS[index]}
             </span>
           </span>
           <span aria-live="polite" className="sr-only">
