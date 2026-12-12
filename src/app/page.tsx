@@ -10,8 +10,24 @@ import { Pricing } from "@/components/Pricing";
 import { FinalCTA } from "@/components/FinalCTA";
 import { Footer } from "@/components/Footer";
 import { RevealObserver } from "@/components/RevealObserver";
+import { OFFER } from "@/lib/offer";
 
 const SITE_URL = "https://breek-innovations.com";
+
+const monthlyOffer = (name: string, price: string, description: string) => ({
+  "@type": "Offer",
+  name,
+  price,
+  priceCurrency: "USD",
+  priceSpecification: {
+    "@type": "UnitPriceSpecification",
+    price,
+    priceCurrency: "USD",
+    referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
+  },
+  description,
+  itemOffered: { "@type": "Service", name },
+});
 
 const PROFESSIONAL_SERVICE_JSONLD = {
   "@context": "https://schema.org",
@@ -20,80 +36,24 @@ const PROFESSIONAL_SERVICE_JSONLD = {
   name: "Breek Innovations",
   url: SITE_URL,
   description:
-    "Local marketing system for owner-run businesses — get found on Google, Google Maps and AI search (ChatGPT, Perplexity, Gemini, Google AI Overviews), run paid campaigns, and see revenue in one operations dashboard.",
+    "Social media marketing for owner-run local businesses: a set number of posts every month, made and scheduled for you, with optional Meta (Instagram & Facebook) ads management.",
   areaServed: { "@type": "Country", name: "United States" },
-  priceRange: "$600–$2,000/mo",
+  priceRange: `$${OFFER.monthlyPrice}/mo`,
   provider: { "@id": `${SITE_URL}/#organization` },
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Local Visibility Package",
+    name: "Social Media Marketing",
     itemListElement: [
-      {
-        "@type": "Offer",
-        name: "Essentials",
-        price: "600",
-        priceCurrency: "USD",
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: "600",
-          priceCurrency: "USD",
-          referenceQuantity: {
-            "@type": "QuantitativeValue",
-            value: 1,
-            unitCode: "MON",
-          },
-        },
-        description:
-          "Google Business Profile upkeep, 8 monthly social posts, monthly AI visibility check, and a core operations dashboard.",
-        itemOffered: {
-          "@type": "Service",
-          name: "Essentials local visibility plan",
-        },
-      },
-      {
-        "@type": "Offer",
-        name: "Growth",
-        price: "1200",
-        priceCurrency: "USD",
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: "1200",
-          priceCurrency: "USD",
-          referenceQuantity: {
-            "@type": "QuantitativeValue",
-            value: 1,
-            unitCode: "MON",
-          },
-        },
-        description:
-          "Everything in Essentials plus Meta ads management, AI-ready local articles, competitor watch, and a monthly 45-minute strategy call.",
-        itemOffered: {
-          "@type": "Service",
-          name: "Growth local marketing plan",
-        },
-      },
-      {
-        "@type": "Offer",
-        name: "Powerhouse",
-        price: "2000",
-        priceCurrency: "USD",
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: "2000",
-          priceCurrency: "USD",
-          referenceQuantity: {
-            "@type": "QuantitativeValue",
-            value: 1,
-            unitCode: "MON",
-          },
-        },
-        description:
-          "Everything in Growth plus Google ads, email/SMS campaigns, a quarterly growth plan, and an AI assistant that knows your business.",
-        itemOffered: {
-          "@type": "Service",
-          name: "Powerhouse marketing + operations plan",
-        },
-      },
+      monthlyOffer(
+        OFFER.name,
+        OFFER.monthlyPrice.replace(/,/g, ""),
+        `${OFFER.postsPerMonth} posts a month on ${OFFER.platforms}, a monthly content calendar, scheduling and a monthly report.`,
+      ),
+      monthlyOffer(
+        "Meta ads management (add-on)",
+        OFFER.metaAdsPrice.replace(/,/g, ""),
+        "Instagram and Facebook ad campaigns set up and managed monthly. Ad spend is paid directly to Meta.",
+      ),
     ],
   },
 };

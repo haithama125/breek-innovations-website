@@ -1,8 +1,8 @@
 const PILLARS = [
   {
-    tag: "LOCAL SEARCH",
-    title: "Get found on Google & Maps",
-    body: "Google Business Profile, listings synced everywhere, local SEO fixes, and review growth — so you show up when nearby customers search.",
+    tag: "CONTENT",
+    title: "Posts made for you",
+    body: "A set number of posts every month, written and designed around your business, so your page never goes quiet.",
     icon: (
       <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
         <path
@@ -17,9 +17,9 @@ const PILLARS = [
     delay: 0,
   },
   {
-    tag: "AI ANSWERS",
-    title: "Get named by ChatGPT & AI search",
-    body: "Your site made AI-readable, structured entity data, and local articles that get you cited by ChatGPT, Perplexity, Gemini and Google AI Overviews.",
+    tag: "CONSISTENCY",
+    title: "Planned, approved, scheduled",
+    body: "You get a monthly content calendar to approve in a few minutes. We handle captions, hashtags and posting on Instagram and Facebook.",
     icon: (
       <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
         <path
@@ -34,9 +34,9 @@ const PILLARS = [
     delay: 100,
   },
   {
-    tag: "OPERATIONS",
-    title: "See what's actually working",
-    body: "A dashboard that shows ad spend vs revenue, which campaigns bring in quote requests, and where your money is being wasted. No more agency reports with no answers.",
+    tag: "OPTIONAL ADS",
+    title: "Add Meta ads when you're ready",
+    body: "Want paid reach on top? We run your Instagram and Facebook ads and show you what they bring in each month. You set the budget.",
     icon: (
       <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
         <rect x="4" y="6" width="20" height="16" rx="2.5" stroke="currentColor" strokeWidth="1.8" />
@@ -52,7 +52,7 @@ export function WhatYouGet() {
     <section id="services" className="mx-auto max-w-[1240px] px-5 py-16 md:px-7 md:py-24">
       <div data-reveal="0" className="mb-10 max-w-[720px] md:mb-14">
         <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#2E6B47]">
-          One service. Three ways to grow.
+          Social media, handled.
         </p>
         <h2
           className="m-0 text-balance font-display font-bold"
@@ -62,11 +62,10 @@ export function WhatYouGet() {
             letterSpacing: "-0.04em",
           }}
         >
-          Get found on Google, Maps and AI — and see what's working in one dashboard.
+          Consistent posts every month, with ads when you want them.
         </h2>
         <p className="mt-5 max-w-[620px] text-[17px] leading-[1.55] text-[#4D5A51]">
-          Every plan covers all three. Pick the tier that matches how much growth you're
-          ready to drive.
+          One plan with a set number of posts. Meta ads management is an optional add-on.
         </p>
       </div>
 

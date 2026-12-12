@@ -28,9 +28,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 const SITE_URL = "https://breek-innovations.com";
 const SITE_NAME = "Breek Innovations";
 const TITLE =
-  "Breek Innovations | Build a distribution system that covers Google, Maps and AI";
+  "Breek Innovations | Social media marketing for local businesses";
 const DESCRIPTION =
-  "Get found by local customers on Google, Maps and AI — and see exactly what's driving revenue in one operations dashboard. One plan, three tiers.";
+  "Social media marketing for owner-run local businesses: a set number of posts every month, made and scheduled for you, with optional Instagram and Facebook ads management.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

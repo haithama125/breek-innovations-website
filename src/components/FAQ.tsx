@@ -1,47 +1,40 @@
 import Script from "next/script";
+import { OFFER } from "@/lib/offer";
 
 type QA = { q: string; a: string };
 
 const FAQS: QA[] = [
   {
-    q: "What's included in the free visibility report?",
-    a: "A scored breakdown of how your business shows up across Google Search, Google Maps, and AI tools like ChatGPT, Perplexity, Gemini and Google AI Overviews. You get an overall visibility grade, sub-scores for Search, Website and Local Listings, a look at who's beating you locally, and the top 3 fixes we'd make first. Delivered to your inbox in 5 minutes.",
+    q: "What's included in the free report?",
+    a: "A scored breakdown of how your business shows up online when nearby customers look for you, a look at who's beating you locally, and the top fixes we'd make first. Delivered to your inbox in 5 minutes.",
   },
   {
     q: "What size businesses do you work with?",
-    a: "Owner-run local businesses — restaurants, medical and dental practices, med spas, salons, home services, retail, fitness studios, and professional services. If nearby customers finding you is how you make money, our plans fit.",
+    a: "Owner-run local businesses: restaurants, medical and dental practices, med spas, salons, home services, retail, fitness studios, and professional services. If you need a steady social presence but don't have time to run it, the plan fits.",
   },
   {
-    q: "What's the difference between Essentials, Growth, and Powerhouse?",
-    a: "All three plans cover the same core: Google and Maps visibility, AI search, your operations dashboard, and real strategy. Essentials ($600/mo) keeps the basics running. Growth ($1,200/mo) adds paid social, AI-ready content, and a monthly strategy call — this is the most common fit. Powerhouse ($2,000/mo) adds Google ads, email/SMS, a quarterly growth plan, and an AI assistant that knows your business. See the compare table on the homepage for the full breakdown.",
+    q: "What's included in the plan?",
+    a: `${OFFER.postsPerMonth} posts a month on ${OFFER.platforms}, a monthly content calendar you approve, captions, hashtags and scheduling, and a monthly report on reach, engagement and follower growth. It's $${OFFER.monthlyPrice}/month.`,
   },
   {
-    q: "What's the $750 setup fee cover?",
-    a: "The initial research report, custom dashboard setup, Google Business Profile configuration, listings cleanup across the web, and making your site AI-readable so ChatGPT and Google AI can cite you. One-time charge. Waived on Powerhouse when you commit to 6 months. 3-month minimum on all plans after that.",
+    q: "What does Meta ads management add?",
+    a: `It's an optional add-on for $${OFFER.metaAdsPrice}/month. We set up and run Instagram and Facebook ad campaigns, adjust targeting, creative and budget each month, and add the ad results to your monthly report.`,
   },
   {
     q: "Is ad spend included in the monthly price?",
-    a: "No. Your monthly fee is Breek's service fee. You fund your own Google and Meta ad budgets directly, and you set the cap. Your dashboard shows spend, revenue, and return — no markup, no games. If a campaign or raise would pass your cap, we pause instead.",
+    a: "No. Your monthly fee is Breek's service fee. You fund your own Meta ad budget directly, and you set the cap. If a campaign would pass your cap, we pause instead.",
   },
   {
-    q: "What is Generative Engine Optimization (GEO), and how is it different from SEO?",
-    a: "SEO ranks you in Google's blue links. GEO gets you cited by AI engines like ChatGPT, Perplexity, Claude, and Google's AI Overviews when someone asks for a local recommendation. The tactics overlap (structured data, authoritative content, clear entities) but the goal is being the answer, not a link under one. Every Breek plan covers both.",
-  },
-  {
-    q: "What does the dashboard actually show?",
-    a: "Where your calls, map views, directions, bookings and quote requests are coming from. Which ads are earning their spend. How your AI visibility score changes month over month. What your competitors are doing. On Powerhouse, an AI assistant can answer questions about your business in plain English (\"what was my cost per booking last month?\").",
+    q: "Is there a setup fee or a contract?",
+    a: `Setup: ${OFFER.setupFee ? `$${OFFER.setupFee}, one time` : "none"}. Term: ${OFFER.minimumTerm || "month-to-month"}. Cancel any time after that with 30 days' notice. You own your pages, your ad accounts and your content.`,
   },
   {
     q: "How long until I see results?",
-    a: "Visibility fixes (Google Business Profile, listings, AI-readable site) show lift in 30–60 days. Paid campaigns start producing data in the first week. Organic ranking shifts and AI citation growth typically take 60–120 days. The dashboard is live from week one, so you can see what's running and what it costs from day one.",
-  },
-  {
-    q: "Can I cancel? Is there a contract?",
-    a: "3-month minimum on all plans, then month-to-month — cancel any time with 30 days' notice. You own everything: your Google Business Profile, your dashboard data, your ad accounts, your site, your domain, your content. Nothing we do locks you in.",
+    a: "Your page looks active from the first week of posting. Reach and follower growth usually build over the first two to three months of consistent posting. If you add Meta ads, campaigns start producing data in the first week.",
   },
   {
     q: "What if I already have an agency or already run my own ads?",
-    a: "Common. We'll audit what's running, keep what works, and take over only the parts you want. Many Growth and Powerhouse clients come from a prior agency — the dashboard makes it obvious which parts were actually driving revenue.",
+    a: "Common. We'll look at what's running, keep what works, and take over only the parts you want, whether that's just the posting or the ads too.",
   },
 ];
 

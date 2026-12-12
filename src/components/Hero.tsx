@@ -22,16 +22,7 @@ const dashSerif = Newsreader({
   preload: false,
 });
 
-const ROTATING_WORDS = [
-  "Facebook",
-  "Instagram",
-  "TikTok",
-  "AI agents",
-  "ChatGPT",
-  "Claude",
-  "Gemini",
-  "Google",
-];
+const ROTATING_WORDS = ["Instagram", "Facebook"];
 const ROTATE_INTERVAL_MS = 2200;
 
 export function Hero() {
@@ -58,7 +49,7 @@ export function Hero() {
             letterSpacing: "-0.04em",
           }}
         >
-          build a distribution system that covers
+          posts and ads, done for you on
           <br />
           <span
             ref={slotRef}
@@ -87,7 +78,7 @@ export function Hero() {
         <div className="hero-cta mt-7 md:mt-9">
           <ReportSearchBar source="hero" />
           <p className="mx-auto mt-3 max-w-[480px] px-2 text-[13px] text-[#6B776F] md:text-[13.5px]">
-            See how customers find you on Google, Maps and AI — arrives in your inbox in 5 minutes.
+            Free report on how customers find you online, in your inbox in 5 minutes.
           </p>
         </div>
       </div>

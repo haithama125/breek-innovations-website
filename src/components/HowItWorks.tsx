@@ -1,26 +1,26 @@
 const steps = [
   {
     label: "01 · DAY 1",
-    title: "Free visibility report",
-    body: "Enter your business name. We send a scored report on how you show up across Google, Maps and AI, plus the top 3 fixes.",
+    title: "Free report",
+    body: "Enter your business name. We send a report on how customers find you online, plus the top fixes.",
     delay: 0,
   },
   {
     label: "02 · WEEK 1",
-    title: "Pick your plan",
-    body: "30-minute call to walk through your report. You pick Essentials, Growth, or Powerhouse. We kick off the $750 setup.",
+    title: "Quick call",
+    body: "A short call to learn your business and your voice, and to decide whether you want Meta ads added on.",
     delay: 100,
   },
   {
     label: "03 · WEEKS 2–4",
-    title: "We build your system",
-    body: "Google Business Profile, listings cleanup, dashboard setup, AI-readable site, first month of content. You get a live dashboard.",
+    title: "Your first content calendar",
+    body: "We plan your first month of posts and send the calendar for your approval. Ads get set up if you added them.",
     delay: 200,
   },
   {
     label: "04 · ONGOING",
-    title: "We run it, you see it work",
-    body: "Posts, ads, reports and AI visibility handled every month. You log into the dashboard and see what's bringing in customers.",
+    title: "We post, you see the results",
+    body: "Posts go out on schedule every month, and you get a monthly report on reach, engagement and ad results.",
     delay: 300,
   },
 ];
