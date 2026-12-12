@@ -1,7 +1,7 @@
 "use client";
 
 import { useReportModal } from "./ReportModal";
-import { OFFER } from "@/lib/offer";
+import { OFFER, OFFER_IS_SUGGESTION } from "@/lib/offer";
 
 const CORE_FEATURES = [
   `${OFFER.postsPerMonth} posts a month on ${OFFER.platforms}`,
@@ -42,6 +42,12 @@ export function Pricing() {
             management if you want paid reach on top.
           </p>
         </div>
+
+        {OFFER_IS_SUGGESTION && (
+          <p className="mx-auto mb-6 max-w-[680px] rounded-2xl border border-dashed border-[#C9A227] bg-[#FFF8E1] px-5 py-3 text-center text-[13.5px] font-semibold text-[#6B5200]">
+            Suggested pricing for review. Not final.
+          </p>
+        )}
 
         <div
           className="mx-auto grid max-w-[960px] items-stretch gap-4"
