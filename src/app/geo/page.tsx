@@ -34,7 +34,6 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <AudienceLanding
-      eyebrow="For AI-first owners"
       h1="Get named when people"
       h1Accent="ask the AI."
       subhead="ChatGPT, Perplexity, Google AI Overviews, Claude and Gemini are answering in paragraphs, not blue links. Either you're the name in that paragraph or you're invisible. We fix it, then we track it."

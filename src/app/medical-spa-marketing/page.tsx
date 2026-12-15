@@ -29,26 +29,21 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <LeadLanding
-      eyebrow="For independent med spas"
       h1="Med spa social media that"
       h1Accent="actually books the chair."
-      subhead={`Clients scroll your Instagram before they book. We keep it clear, current and trustworthy with ${OFFER.postsPerMonth} posts a month on ${OFFER.platforms}, plus Meta ads when you want more consults.`}
+      subhead="Clients scroll your Instagram before they book. We keep it clear, current and trustworthy."
       heroSource="medspa-marketing"
       sections={[
         {
           heading: "What the plan covers.",
           bullets: [
             {
-              title: `${OFFER.postsPerMonth} posts a month`,
+              title: `${OFFER.postsPerMonth} posts a month on ${OFFER.platforms}`,
               body: "Treatment explainers, provider spotlights, seasonal offers and client questions answered, written and designed for you.",
             },
             {
               title: "You approve everything",
               body: "Every month you review the calendar first, so claims and wording match how you want your practice described.",
-            },
-            {
-              title: `Posted on ${OFFER.platforms}`,
-              body: "Scheduled consistently so new clients see an active, professional page.",
             },
           ],
         },
@@ -61,15 +56,11 @@ export default function Page() {
             },
             {
               title: "Optional add-on",
-              body: `Meta ads management is +$${OFFER.metaAdsPrice}/mo. Your ad spend is paid to Meta separately, at a budget you choose.`,
+              body: "You pay Meta for the ads directly and choose the budget.",
             },
           ],
         },
       ]}
-      midCta={{
-        heading: "See how your med spa shows up online today.",
-        body: "Free report, in your inbox in 5 minutes.",
-      }}
       faqs={[
         {
           q: "Do you post before-and-after photos?",
@@ -77,7 +68,7 @@ export default function Page() {
         },
         {
           q: "What does it cost?",
-          a: `$${OFFER.monthlyPrice} a month for ${OFFER.postsPerMonth} posts${OFFER.minimumTerm ? `, ${OFFER.minimumTerm}` : ""}. Meta ads management is +$${OFFER.metaAdsPrice} a month, plus your ad spend.`,
+          a: `$${OFFER.monthlyPrice} a month for ${OFFER.postsPerMonth} posts${OFFER.minimumTerm ? `, ${OFFER.minimumTerm}` : ""}. Meta ads management adds $${OFFER.metaAdsPrice} a month.`,
         },
         {
           q: "Who writes the treatment descriptions?",

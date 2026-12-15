@@ -55,7 +55,6 @@ export default function Page() {
   return (
     <>
       <LeadLanding
-        eyebrow="For DC owner-run businesses"
         h1="Washington DC local SEO"
         h1Accent="that ranks across the city, not just one block."
         subhead="DC local search is a neighborhood game — the keyword that wins in Capitol Hill loses in Georgetown. We build the Google Business Profile, Maps and AI visibility that holds up across every ZIP code where your customers actually search."

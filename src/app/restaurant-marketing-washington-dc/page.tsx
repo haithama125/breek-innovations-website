@@ -44,26 +44,21 @@ export default function Page() {
   return (
     <>
       <LeadLanding
-        eyebrow="For independent DC restaurants"
         h1="DC restaurant social media that"
         h1Accent="fills tables, not feeds."
-        subhead={`Diners check your Instagram before they pick a place. We keep it fresh with ${OFFER.postsPerMonth} posts a month on ${OFFER.platforms}, and add Meta ads when you want to fill a slow night.`}
+        subhead="Diners check your Instagram before they pick a place. We keep yours fresh, so it looks as good as the food."
         heroSource="dc-restaurant"
         sections={[
           {
             heading: "What the plan covers.",
             bullets: [
               {
-                title: `${OFFER.postsPerMonth} posts a month`,
+                title: `${OFFER.postsPerMonth} posts a month on ${OFFER.platforms}`,
                 body: "Dishes, drinks, specials, happy hour, events and the people behind the counter, written and designed for you.",
               },
               {
                 title: "A calendar you approve",
                 body: "Each month you see the plan first. Nothing goes up until you say it looks right.",
-              },
-              {
-                title: `Posted on ${OFFER.platforms}`,
-                body: "Scheduled on time so your page always looks open and active, even in your busiest weeks.",
               },
             ],
           },
@@ -76,15 +71,11 @@ export default function Page() {
               },
               {
                 title: "Set up and managed for you",
-                body: `Meta ads management is an optional +$${OFFER.metaAdsPrice}/mo add-on. Your ad spend is paid to Meta separately, at a budget you choose.`,
+                body: "You pay Meta for the ads directly and choose the budget.",
               },
             ],
           },
         ]}
-        midCta={{
-          heading: "See how your restaurant shows up online today.",
-          body: "Free report, in your inbox in 5 minutes.",
-        }}
         faqs={[
           {
             q: "Do you take the photos?",
@@ -92,15 +83,11 @@ export default function Page() {
           },
           {
             q: "What does it cost?",
-            a: `$${OFFER.monthlyPrice} a month for ${OFFER.postsPerMonth} posts${OFFER.minimumTerm ? `, ${OFFER.minimumTerm}` : ""}. Meta ads management is +$${OFFER.metaAdsPrice} a month, plus your ad spend.`,
+            a: `$${OFFER.monthlyPrice} a month for ${OFFER.postsPerMonth} posts${OFFER.minimumTerm ? `, ${OFFER.minimumTerm}` : ""}. Meta ads management adds $${OFFER.metaAdsPrice} a month.`,
           },
           {
             q: "Can you post a last-minute special?",
             a: "Yes. Send it over and we'll fit it into the week's posts.",
-          },
-          {
-            q: "Do I have to run ads?",
-            a: "No. The posting plan works on its own. Ads are there when you want extra reach.",
           },
         ]}
         pageUrl={PAGE_URL}

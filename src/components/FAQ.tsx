@@ -55,18 +55,6 @@ export function FAQ() {
   return (
     <section id="faq" className="bg-[#F5F6F0] py-14 text-[#13201A] md:py-24">
       <div className="mx-auto max-w-[920px] px-5 md:px-7">
-        <div className="mb-9 max-w-[640px] md:mb-12">
-          <h2
-            className="m-0 font-display font-bold"
-            style={{
-              fontSize: "clamp(32px, 4vw, 48px)",
-              lineHeight: 1.04,
-              letterSpacing: "-0.04em",
-            }}
-          >
-            Everything most people ask before they book.
-          </h2>
-        </div>
 
         <div className="divide-y divide-[#DCE3DA] border-y border-[#DCE3DA]">
           {FAQS.map((item, i) => (

@@ -170,9 +170,6 @@ export default function Page() {
       <main>
         <section className="relative mx-auto max-w-[1240px] px-5 pt-10 pb-10 md:px-7 md:pt-24 md:pb-14">
           <div className="mx-auto max-w-[920px] text-center">
-            <p className="mb-4 font-mono text-[11.5px] uppercase tracking-[0.18em] text-[#2E6B47] md:mb-5">
-              Free · 5-minute AI visibility report
-            </p>
             <h1
               className="font-display font-bold m-0 text-balance"
               style={{
@@ -205,9 +202,6 @@ export default function Page() {
 
         <section className="mx-auto max-w-[1240px] px-5 py-14 md:px-7 md:py-20">
           <div data-reveal="0" className="mb-10 max-w-[760px] md:mb-14">
-            <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#2E6B47]">
-              What&apos;s in your report
-            </p>
             <h2
               className="m-0 font-display font-bold"
               style={{
@@ -250,9 +244,6 @@ export default function Page() {
         <section className="bg-white py-14 md:py-20">
           <div className="mx-auto max-w-[1240px] px-5 md:px-7">
             <div data-reveal="0" className="mb-10 max-w-[760px] md:mb-14">
-              <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#2E6B47]">
-                How it works
-              </p>
               <h2
                 className="m-0 font-display font-bold"
                 style={{

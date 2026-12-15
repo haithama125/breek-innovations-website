@@ -51,9 +51,6 @@ export function WhatYouGet() {
   return (
     <section id="services" className="mx-auto max-w-[1240px] px-5 py-16 md:px-7 md:py-24">
       <div data-reveal="0" className="mb-10 max-w-[720px] md:mb-14">
-        <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#2E6B47]">
-          Social media, handled.
-        </p>
         <h2
           className="m-0 text-balance font-display font-bold"
           style={{
@@ -64,9 +61,6 @@ export function WhatYouGet() {
         >
           Consistent posts every month, with ads when you want them.
         </h2>
-        <p className="mt-5 max-w-[620px] text-[17px] leading-[1.55] text-[#4D5A51]">
-          One plan with a set number of posts. Meta ads management is an optional add-on.
-        </p>
       </div>
 
       <div
@@ -81,9 +75,6 @@ export function WhatYouGet() {
           >
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#E3EEE4] text-[#2E6B47]">
               {p.icon}
-            </div>
-            <div className="mt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#2E6B47]">
-              {p.tag}
             </div>
             <h3
               className="mt-2 font-display text-[24px] font-bold text-[#13201A]"

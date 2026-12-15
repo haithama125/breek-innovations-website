@@ -50,26 +50,21 @@ export default function Page() {
   return (
     <>
       <LeadLanding
-        eyebrow="For Bethesda MD owner-run businesses"
         h1="Bethesda social media"
         h1Accent="for a high-intent customer base."
-        subhead={`Bethesda customers look you up before they visit. We make sure they find a polished, active page with ${OFFER.postsPerMonth} posts a month on ${OFFER.platforms}, plus Meta ads when you want more reach.`}
+        subhead="Bethesda customers look you up before they visit. We make sure they find a polished, active page."
         heroSource="bethesda-local"
         sections={[
           {
             heading: "What the plan covers.",
             bullets: [
               {
-                title: `${OFFER.postsPerMonth} posts a month`,
+                title: `${OFFER.postsPerMonth} posts a month on ${OFFER.platforms}`,
                 body: "Your services, products, team and reviews, written and designed for you with a polished, local feel.",
               },
               {
                 title: "You approve everything",
                 body: "You see the calendar each month before anything is posted.",
-              },
-              {
-                title: `Posted on ${OFFER.platforms}`,
-                body: "Scheduled consistently so your page is current whenever someone checks you out.",
               },
             ],
           },
@@ -82,15 +77,11 @@ export default function Page() {
               },
               {
                 title: "Optional add-on",
-                body: `Meta ads management is +$${OFFER.metaAdsPrice}/mo. Your ad spend is paid to Meta separately, at a budget you choose.`,
+                body: "You pay Meta for the ads directly and choose the budget.",
               },
             ],
           },
         ]}
-        midCta={{
-          heading: "See how your business shows up online today.",
-          body: "Free report, in your inbox in 5 minutes.",
-        }}
         faqs={[
           {
             q: "Do you work with businesses outside Bethesda?",
@@ -98,11 +89,7 @@ export default function Page() {
           },
           {
             q: "What does it cost?",
-            a: `$${OFFER.monthlyPrice} a month for ${OFFER.postsPerMonth} posts${OFFER.minimumTerm ? `, ${OFFER.minimumTerm}` : ""}. Meta ads management is +$${OFFER.metaAdsPrice} a month, plus your ad spend.`,
-          },
-          {
-            q: "Do I need the ads add-on?",
-            a: "No. You can start with posts only and add ads later.",
+            a: `$${OFFER.monthlyPrice} a month for ${OFFER.postsPerMonth} posts${OFFER.minimumTerm ? `, ${OFFER.minimumTerm}` : ""}. Meta ads management adds $${OFFER.metaAdsPrice} a month.`,
           },
         ]}
         pageUrl={PAGE_URL}

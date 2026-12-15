@@ -123,9 +123,6 @@ export function Article({
                   "radial-gradient(120% 140% at 10% 0%, #4A8A61 0%, #245638 55%, #123222 100%)",
               }}
             >
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#9FD0AE]">
-                Free · 5-minute report
-              </p>
               <h2
                 className="mt-3 font-display font-bold"
                 style={{

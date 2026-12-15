@@ -68,9 +68,6 @@ export function Work() {
               />
             </div>
             <div className="p-5 md:p-[26px]">
-              <div className="mb-2.5 font-mono text-xs text-[#2E6B47]">
-                {card.tag}
-              </div>
               <div
                 className="mb-2 font-display text-2xl font-bold"
                 style={{ letterSpacing: "-0.02em" }}

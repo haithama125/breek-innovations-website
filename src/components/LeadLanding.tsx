@@ -24,7 +24,6 @@ export type LeadFAQ = {
 };
 
 export type LeadLandingProps = {
-  eyebrow: string;
   h1: string;
   h1Accent?: string;
   subhead: string;
@@ -41,7 +40,6 @@ export type LeadLandingProps = {
 };
 
 export function LeadLanding({
-  eyebrow,
   h1,
   h1Accent,
   subhead,
@@ -90,9 +88,6 @@ export function LeadLanding({
       <main>
         <section className="relative mx-auto max-w-[1240px] px-5 pt-10 pb-10 md:px-7 md:pt-24 md:pb-14">
           <div className="mx-auto max-w-[920px] text-center">
-            <p className="mb-4 font-mono text-[11.5px] uppercase tracking-[0.18em] text-[#2E6B47] md:mb-5">
-              {eyebrow}
-            </p>
             <h1
               className="font-display font-bold m-0 text-balance"
               style={{
@@ -199,10 +194,10 @@ export function LeadLanding({
                 </p>
               </div>
               <a
-                href="/"
+                href="/#pricing"
                 className="inline-flex items-center gap-2 rounded-full bg-[#F0F4EF] px-6 py-3.5 text-[15px] font-bold text-[#123222] transition-colors hover:bg-white"
               >
-                See the full Breek system
+                See the plan and pricing
                 <svg
                   width="14"
                   height="14"
@@ -295,8 +290,7 @@ export function LeadLanding({
               Start with the free report.
             </h2>
             <p className="m-0 mb-7 text-[15.5px] text-[#C9D6CD] md:mb-9 md:text-lg">
-              Scored visibility across Google, Maps and AI. In your inbox in 5
-              minutes — then decide if the full system is for you.
+              Then decide if the plan is right for you.
             </p>
             <div className="mx-auto max-w-[560px]">
               <ReportSearchBar source={`${heroSource}-final`} />
@@ -304,10 +298,10 @@ export function LeadLanding({
             <p className="mt-6 text-[13px] text-[#9FB8A7]">
               Or{" "}
               <a
-                href="/"
+                href="/#pricing"
                 className="font-semibold text-[#F0F4EF] underline-offset-2 hover:underline"
               >
-                see the full Breek system →
+                see the plan and pricing →
               </a>
             </p>
           </div>

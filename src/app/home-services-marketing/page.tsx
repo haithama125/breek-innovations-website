@@ -30,26 +30,21 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <LeadLanding
-      eyebrow="For independent home services businesses"
       h1="Home services social media that keeps your name"
       h1Accent="in front of homeowners."
-      subhead={`When something breaks, people call the name they remember. We keep yours visible with ${OFFER.postsPerMonth} posts a month on ${OFFER.platforms}, plus Meta ads when you want the phone to ring more.`}
+      subhead="When something breaks, people call the name they remember. We keep yours in their feed."
       heroSource="home-services"
       sections={[
         {
           heading: "What the plan covers.",
           bullets: [
             {
-              title: `${OFFER.postsPerMonth} posts a month`,
+              title: `${OFFER.postsPerMonth} posts a month on ${OFFER.platforms}`,
               body: "Finished jobs, seasonal reminders, quick tips, your crew and your reviews, written and designed for you.",
             },
             {
               title: "You approve everything",
               body: "You see the calendar each month before it goes live.",
-            },
-            {
-              title: `Posted on ${OFFER.platforms}`,
-              body: "Scheduled consistently, including in your busiest season when you have no time to post.",
             },
           ],
         },
@@ -62,15 +57,11 @@ export default function Page() {
             },
             {
               title: "Optional add-on",
-              body: `Meta ads management is +$${OFFER.metaAdsPrice}/mo. Your ad spend is paid to Meta separately, at a budget you choose.`,
+              body: "You pay Meta for the ads directly and choose the budget.",
             },
           ],
         },
       ]}
-      midCta={{
-        heading: "See how your business shows up online today.",
-        body: "Free report, in your inbox in 5 minutes.",
-      }}
       faqs={[
         {
           q: "I don't have time to take photos. Is that a problem?",
@@ -78,7 +69,7 @@ export default function Page() {
         },
         {
           q: "What does it cost?",
-          a: `$${OFFER.monthlyPrice} a month for ${OFFER.postsPerMonth} posts${OFFER.minimumTerm ? `, ${OFFER.minimumTerm}` : ""}. Meta ads management is +$${OFFER.metaAdsPrice} a month, plus your ad spend.`,
+          a: `$${OFFER.monthlyPrice} a month for ${OFFER.postsPerMonth} posts${OFFER.minimumTerm ? `, ${OFFER.minimumTerm}` : ""}. Meta ads management adds $${OFFER.metaAdsPrice} a month.`,
         },
         {
           q: "My business is seasonal. Can the plan follow that?",

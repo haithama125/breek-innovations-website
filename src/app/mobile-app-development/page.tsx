@@ -30,7 +30,6 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <AudienceLanding
-      eyebrow="For owners with an app"
       h1="Your app only works if"
       h1Accent="people can find you."
       subhead="A finished app is not a marketing plan. We run the local search, AI visibility and paid campaigns that drive installs — and the dashboard that shows which ones paid for themselves."

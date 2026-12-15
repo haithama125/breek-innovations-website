@@ -51,26 +51,21 @@ export default function Page() {
   return (
     <>
       <LeadLanding
-        eyebrow="For Arlington VA owner-run businesses"
         h1="Arlington social media for owner-run businesses,"
         h1Accent="from Clarendon to Pentagon City."
-        subhead={`${OFFER.postsPerMonth} posts a month on ${OFFER.platforms}, written for your neighborhood and your customers, with Meta ads available when you want more local reach.`}
+        subhead="Posts written for your neighborhood and your customers, done for you every month."
         heroSource="arlington-local"
         sections={[
           {
             heading: "What the plan covers.",
             bullets: [
               {
-                title: `${OFFER.postsPerMonth} posts a month`,
+                title: `${OFFER.postsPerMonth} posts a month on ${OFFER.platforms}`,
                 body: "Your products, services, offers and people, written and designed for you with your Arlington customers in mind.",
               },
               {
                 title: "You approve everything",
                 body: "You see the calendar each month before anything is posted.",
-              },
-              {
-                title: `Posted on ${OFFER.platforms}`,
-                body: "Scheduled consistently so your page looks active to neighbors checking you out.",
               },
             ],
           },
@@ -83,15 +78,11 @@ export default function Page() {
               },
               {
                 title: "Optional add-on",
-                body: `Meta ads management is +$${OFFER.metaAdsPrice}/mo. Your ad spend is paid to Meta separately, at a budget you choose.`,
+                body: "You pay Meta for the ads directly and choose the budget.",
               },
             ],
           },
         ]}
-        midCta={{
-          heading: "See how your business shows up online today.",
-          body: "Free report, in your inbox in 5 minutes.",
-        }}
         faqs={[
           {
             q: "Are you local?",
@@ -99,11 +90,7 @@ export default function Page() {
           },
           {
             q: "What does it cost?",
-            a: `$${OFFER.monthlyPrice} a month for ${OFFER.postsPerMonth} posts${OFFER.minimumTerm ? `, ${OFFER.minimumTerm}` : ""}. Meta ads management is +$${OFFER.metaAdsPrice} a month, plus your ad spend.`,
-          },
-          {
-            q: "Do I need the ads add-on?",
-            a: "No. You can start with posts only and add ads later.",
+            a: `$${OFFER.monthlyPrice} a month for ${OFFER.postsPerMonth} posts${OFFER.minimumTerm ? `, ${OFFER.minimumTerm}` : ""}. Meta ads management adds $${OFFER.metaAdsPrice} a month.`,
           },
         ]}
         pageUrl={PAGE_URL}

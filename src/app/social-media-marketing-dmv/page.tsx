@@ -54,42 +54,29 @@ export default function Page() {
   return (
     <>
       <AudienceLanding
-        eyebrow="For DMV owner-run businesses"
         h1="DC, Maryland & Virginia social media that brings"
         h1Accent="customers, not just views."
-        subhead={`${OFFER.postsPerMonth} posts a month on ${OFFER.platforms}, made for your business and posted on schedule. Add Meta ads management whenever you want more reach.`}
+        subhead="Made for your business and posted on schedule, so you can stay focused on customers."
         heroSource="social"
         builtForHeading="Built for DMV owners who'd rather run the business than run the feed."
         bullets={[
           {
-            title: "Posts made for you",
-            body: `We plan, write and design ${OFFER.postsPerMonth} posts a month for ${OFFER.platforms}, using your photos, menu, services and offers.`,
+            title: "Local, not generic",
+            body: "Posts that mention your neighborhood, local events and what your DMV customers care about.",
           },
           {
-            title: "You approve, we post",
-            body: "You get a monthly content calendar to look over. Once you approve it, we schedule and post everything on time.",
-          },
-          {
-            title: "Meta ads when you're ready",
-            body: `Optional add-on (+$${OFFER.metaAdsPrice}/mo): we set up and manage Facebook and Instagram ads. Ad spend is paid to Meta separately.`,
+            title: "Your photos, your voice",
+            body: "We build posts from your photos and the way you talk about your business, so nothing reads like a template.",
           },
         ]}
         faqs={[
           {
             q: "Do you write the content or do I have to send ideas?",
-            a: "We write it. Send us photos and anything new (a dish, a service, a promo) and we turn it into posts. You approve the calendar before anything goes out.",
+            a: "We write it. Send us photos and anything new (a dish, a service, a promo) and we turn it into posts.",
           },
           {
-            q: "Which platforms do you post to?",
-            a: `${OFFER.platforms}. The same plan covers both.`,
-          },
-          {
-            q: "What does the plan cost?",
-            a: `$${OFFER.monthlyPrice} a month for ${OFFER.postsPerMonth} posts${OFFER.minimumTerm ? `, ${OFFER.minimumTerm}` : ""}. Meta ads management is +$${OFFER.metaAdsPrice} a month on top, plus your ad spend.`,
-          },
-          {
-            q: "Do I need the ads add-on?",
-            a: "No. Many businesses start with posts only and add ads once the page looks active and consistent.",
+            q: "What do you need from me to start?",
+            a: "Access to your Instagram and Facebook pages, and any photos you already have.",
           },
         ]}
         pageUrl={PAGE_URL}

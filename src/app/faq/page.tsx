@@ -5,25 +5,23 @@ import { FAQ } from "@/components/FAQ";
 import { FinalCTA } from "@/components/FinalCTA";
 
 export const metadata: Metadata = {
-  title: "Local marketing FAQ — pricing, GEO vs SEO, dashboard & timelines",
+  title: "Social media marketing FAQ: pricing, posts, ads and timelines",
   description:
-    "Answers to the most common questions about working with Breek Innovations: pricing tiers, setup fee, how long results take, Generative Engine Optimization (GEO) vs traditional SEO, and what the operations dashboard actually shows.",
+    "Answers to common questions about the Breek Innovations social media plan: pricing, posts, the optional Meta ads add-on and how long results take.",
   keywords: [
-    "local SEO FAQ",
-    "GEO vs SEO",
-    "Generative Engine Optimization explained",
-    "small business marketing agency pricing",
-    "Google Business Profile management FAQ",
-    "AI visibility report",
+    "social media marketing FAQ",
+    "social media management pricing",
+    "Meta ads management FAQ",
+    "small business social media agency",
   ],
   alternates: {
     canonical: "https://breek-innovations.com/faq/",
   },
   openGraph: {
     title:
-      "Local marketing FAQ — pricing, GEO vs SEO, dashboard & timelines | Breek Innovations",
+      "Social media marketing FAQ: pricing, posts, ads and timelines | Breek Innovations",
     description:
-      "Pricing, timelines, GEO vs SEO, dashboard, and support — the questions most local business owners ask before they book.",
+      "Pricing, posts, Meta ads and timelines: what owners ask before they start.",
     url: "https://breek-innovations.com/faq/",
     type: "website",
   },
@@ -43,13 +41,10 @@ export default function FAQPage() {
               letterSpacing: "-0.04em",
             }}
           >
-            Local marketing FAQ — pricing, timelines, GEO vs SEO.
+            Social media marketing FAQ
           </h1>
           <p className="mt-5 max-w-[680px] text-[16.5px] leading-[1.6] text-[#4D5A51]">
-            Common questions about our local SEO, Google Business Profile
-            management, Generative Engine Optimization (GEO), paid ads, and the
-            operations dashboard that ties them together. Don&apos;t see
-            yours? A senior strategist replies within 24 hours.
+            Pricing, posts, Meta ads and timelines: what owners ask before they start.
           </p>
         </section>
         <FAQ />

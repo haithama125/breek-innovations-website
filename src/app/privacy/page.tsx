@@ -14,12 +14,6 @@ export default function PrivacyPage() {
     <div className="min-h-screen bg-[#F5F6F0] text-[#13201A]">
       <Header />
       <main className="mx-auto max-w-[820px] px-7 py-24">
-        <div
-          className="mb-2 font-mono text-[13px] text-[#2E6B47]"
-          style={{ letterSpacing: "0.06em" }}
-        >
-          LEGAL
-        </div>
         <h1
           className="mb-4 font-display font-bold"
           style={{

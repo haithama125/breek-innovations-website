@@ -30,7 +30,6 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <AudienceLanding
-      eyebrow="For app-first businesses"
       h1="Installs are easy."
       h1Accent="Second orders are the business."
       subhead="We run local search, paid acquisition and retention loops around your existing app — and tie every install, order and churn signal to the campaign that caused it."

@@ -54,9 +54,6 @@ export default function Page() {
       <Header />
       <main>
         <section className="mx-auto max-w-[1040px] px-5 pt-14 pb-10 md:px-7 md:pt-24 md:pb-14">
-          <p className="mb-5 font-mono text-[11.5px] uppercase tracking-[0.18em] text-[#2E6B47]">
-            Insights
-          </p>
           <h1
             className="m-0 font-display font-bold text-balance"
             style={{

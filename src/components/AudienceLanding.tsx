@@ -23,7 +23,6 @@ export type AudienceFAQ = {
 };
 
 export type AudienceLandingProps = {
-  eyebrow: string;
   h1: string;
   h1Accent?: string;
   subhead: string;
@@ -37,7 +36,6 @@ export type AudienceLandingProps = {
 };
 
 export function AudienceLanding({
-  eyebrow,
   h1,
   h1Accent,
   subhead,
@@ -96,9 +94,6 @@ export function AudienceLanding({
       <main>
         <section className="relative mx-auto max-w-[1240px] px-5 pt-10 pb-8 md:px-7 md:pt-24 md:pb-12">
           <div className="mx-auto max-w-[920px] text-center">
-            <p className="mb-4 font-mono text-[11.5px] uppercase tracking-[0.18em] text-[#2E6B47] md:mb-5">
-              {eyebrow}
-            </p>
             <h1
               className="font-display font-bold m-0 text-balance"
               style={{
@@ -178,7 +173,7 @@ export function AudienceLanding({
                 letterSpacing: "-0.035em",
               }}
             >
-              Questions {eyebrow.toLowerCase()} ask us.
+              Questions owners ask us.
             </h2>
             <div className="mt-10 divide-y divide-[#DCE3DA] border-y border-[#DCE3DA]">
               {faqs.map((item, i) => (

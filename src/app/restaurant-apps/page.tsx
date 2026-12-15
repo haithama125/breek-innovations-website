@@ -30,7 +30,6 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <AudienceLanding
-      eyebrow="For restaurants"
       h1="Fill tables on slow nights."
       h1Accent="Keep them coming back."
       subhead="Everything a restaurant needs to be found by hungry locals, run paid campaigns that pay for themselves, and see which nights are actually profitable — in one dashboard."

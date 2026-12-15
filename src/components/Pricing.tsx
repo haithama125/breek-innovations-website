@@ -24,9 +24,6 @@ export function Pricing() {
     <section id="pricing" className="border-t border-[#E6EBE4] bg-white">
       <div className="mx-auto max-w-[1240px] px-5 py-16 md:px-7 md:py-24">
         <div data-reveal="0" className="mx-auto mb-10 max-w-[760px] text-center md:mb-12">
-          <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#2E6B47]">
-            Pricing
-          </p>
           <h2
             className="m-0 font-display font-bold"
             style={{
@@ -37,10 +34,6 @@ export function Pricing() {
           >
             One simple plan. Add ads when you&apos;re ready.
           </h2>
-          <p className="mx-auto mt-5 max-w-[620px] text-[16.5px] leading-[1.6] text-[#4D5A51]">
-            A set number of posts every month, made and scheduled for you. Add Meta ads
-            management if you want paid reach on top.
-          </p>
         </div>
 
         {OFFER_IS_SUGGESTION && (

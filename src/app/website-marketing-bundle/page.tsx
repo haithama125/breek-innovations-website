@@ -30,7 +30,6 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <AudienceLanding
-      eyebrow="For owners who need a new site"
       h1="A site that's built"
       h1Accent="to be found."
       subhead="Your setup fee covers a site reworked to be AI-readable and local-SEO-ready. Then our monthly plans fill it with customers — Google, Maps, AI, paid, all visible in one dashboard."

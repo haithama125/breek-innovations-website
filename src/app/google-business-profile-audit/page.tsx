@@ -32,7 +32,6 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <LeadLanding
-      eyebrow="Free · 5-minute Google Business Profile audit"
       h1="Find the"
       h1Accent="Google Business Profile fixes"
       subhead="Most local businesses leave 30–50% of their Google and Maps ranking potential on the table — missing categories, wrong services, zero Google Posts, dead Q&A, and a review strategy that stopped two years ago. We'll tell you exactly what's wrong in 5 minutes."
