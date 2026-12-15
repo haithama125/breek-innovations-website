@@ -1,26 +1,23 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { LeadLanding } from "@/components/LeadLanding";
+import { OFFER } from "@/lib/offer";
 
 const SITE_URL = "https://breek-innovations.com";
 const PAGE_URL = `${SITE_URL}/local-marketing-arlington-va/`;
-const TITLE =
-  "Local marketing agency in Arlington, VA — Google, Maps & AI visibility";
-const DESCRIPTION =
-  "Arlington VA local marketing agency for owner-run businesses in Clarendon, Ballston, Rosslyn, Pentagon City and Shirlington. Google Business Profile, Maps rank, AI search visibility, and a dashboard that shows which channels pay for themselves.";
+const TITLE = "Social media marketing in Arlington, VA for owner-run businesses";
+const DESCRIPTION = `Arlington VA social media management for owner-run businesses in Clarendon, Ballston, Rosslyn, Pentagon City and Shirlington. ${OFFER.postsPerMonth} posts a month on ${OFFER.platforms}, with optional Meta ads management.`;
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords: [
-    "local marketing agency Arlington VA",
-    "Arlington Virginia SEO",
-    "Arlington Google Business Profile",
-    "Clarendon marketing agency",
-    "Ballston local SEO",
-    "Rosslyn marketing",
-    "Pentagon City local marketing",
-    "Northern Virginia marketing agency",
+    "social media marketing Arlington VA",
+    "Arlington Virginia social media agency",
+    "Clarendon social media marketing",
+    "Ballston Instagram marketing",
+    "Northern Virginia social media agency",
+    "Meta ads Arlington VA",
   ],
   alternates: { canonical: PAGE_URL },
   openGraph: {
@@ -34,10 +31,10 @@ export const metadata: Metadata = {
 const ARL_SERVICE_JSONLD = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: "Breek Innovations — Arlington VA local marketing",
+  name: "Breek Innovations, Arlington VA social media marketing",
   url: PAGE_URL,
   description: DESCRIPTION,
-  priceRange: "$600–$2,000/mo",
+  priceRange: `$${OFFER.monthlyPrice}/mo`,
   provider: { "@id": `${SITE_URL}/#organization` },
   areaServed: [
     { "@type": "City", name: "Arlington, VA" },
@@ -55,78 +52,62 @@ export default function Page() {
     <>
       <LeadLanding
         eyebrow="For Arlington VA owner-run businesses"
-        h1="Arlington local marketing"
-        h1Accent="built for Clarendon to Pentagon City."
-        subhead="Arlington is five submarkets stacked on top of each other — Clarendon's walk-in economy, Rosslyn's lunch rush, Ballston's residential pull, Pentagon City's commuter wave. Local SEO that averages across them loses. We tune Google, Maps and AI visibility by neighborhood."
+        h1="Arlington social media for owner-run businesses,"
+        h1Accent="from Clarendon to Pentagon City."
+        subhead={`${OFFER.postsPerMonth} posts a month on ${OFFER.platforms}, written for your neighborhood and your customers, with Meta ads available when you want more local reach.`}
         heroSource="arlington-local"
         sections={[
           {
-            heading: "The submarket playbook for Arlington.",
+            heading: "What the plan covers.",
             bullets: [
               {
-                title: "Clarendon / Courthouse",
-                body: "Walk-in rich, review-driven, Metro-accessible. GBP wins here come from recency of reviews and Google Posts tied to the night-out economy.",
+                title: `${OFFER.postsPerMonth} posts a month`,
+                body: "Your products, services, offers and people, written and designed for you with your Arlington customers in mind.",
               },
               {
-                title: "Ballston",
-                body: "Residential + office hybrid. Service-area signals and lunch/weekend hours differentiation matter more here than in the pure walk-in corridors.",
+                title: "You approve everything",
+                body: "You see the calendar each month before anything is posted.",
               },
               {
-                title: "Rosslyn",
-                body: "Office-heavy lunch rush. Weekday 11:30–1:30 search spikes reward profiles with current menus, order-online attributes and quick-service categories.",
-              },
-              {
-                title: "Pentagon City / Crystal City",
-                body: "Mall economy plus HQ2 spillover. Amazon's arrival shifted \"near me\" search volume up 40%+ in the area. Profiles that haven't refreshed in 2 years are losing ground fast.",
-              },
-              {
-                title: "Shirlington",
-                body: "Smaller, denser, highly review-sensitive. A clean reply-rate and up-to-date photos move the needle more than ad spend in this submarket.",
+                title: `Posted on ${OFFER.platforms}`,
+                body: "Scheduled consistently so your page looks active to neighbors checking you out.",
               },
             ],
           },
           {
-            heading: "Three fixes we make in the first 30 days.",
+            heading: "Add Meta ads when you want more local reach.",
             bullets: [
               {
-                title: "Service areas by ZIP, not by city name",
-                body: "\"Arlington\" is 25 ZIP codes. We set service areas per ZIP so you rank for Pentagon City searches without diluting Clarendon ones.",
+                title: "Ads aimed at your part of Arlington",
+                body: "Reach people near your shop, whether that's the Clarendon night crowd or Rosslyn's lunch rush.",
               },
               {
-                title: "Review ask timing by day of week",
-                body: "Arlington customers reply to review asks at different rates on different days. We time the ask to the behavior, not to a fixed template.",
-              },
-              {
-                title: "AI-readable site content for the five tools",
-                body: "Your site's About and Services pages get rewritten so ChatGPT, Perplexity, Claude, Gemini and Google AI Overviews can actually quote them when asked \"best X in Arlington VA.\"",
+                title: "Optional add-on",
+                body: `Meta ads management is +$${OFFER.metaAdsPrice}/mo. Your ad spend is paid to Meta separately, at a budget you choose.`,
               },
             ],
           },
         ]}
         midCta={{
-          heading: "See how your Arlington business is doing today.",
-          body: "The free report shows your Google, Maps and AI visibility by submarket — so you can see if you're leaking traffic to Clarendon vs. Ballston or vice versa.",
+          heading: "See how your business shows up online today.",
+          body: "Free report, in your inbox in 5 minutes.",
         }}
         faqs={[
           {
-            q: "I'm in Arlington but customers come from DC and Alexandria too — can you cover all three?",
-            a: "Yes. We'll set up service areas across the DMV corridor so you rank for \"near me\" searches from commuters and weekend visitors, not just Arlington residents.",
+            q: "Are you local?",
+            a: "Yes. We work with owner-run businesses across the DC area, including Arlington.",
           },
           {
-            q: "How do you handle Amazon HQ2 traffic shifts?",
-            a: "We watch Google Trends and Search Console data for Pentagon City and Crystal City monthly. When new keyword clusters show up (they do — frequently), we tune your profile and content to match.",
+            q: "What does it cost?",
+            a: `$${OFFER.monthlyPrice} a month for ${OFFER.postsPerMonth} posts${OFFER.minimumTerm ? `, ${OFFER.minimumTerm}` : ""}. Meta ads management is +$${OFFER.metaAdsPrice} a month, plus your ad spend.`,
           },
           {
-            q: "Do you do ads too, or just organic?",
-            a: "Both. Growth and Powerhouse plans include paid Meta and Google ads targeted to Arlington ZIPs — tied to the same dashboard so you can see exactly which campaign brought a customer.",
-          },
-          {
-            q: "What's the minimum commitment?",
-            a: "3 months, then month-to-month with 30 days' notice. You own your GBP, dashboard data, ads and content — we don't lock you in.",
+            q: "Do I need the ads add-on?",
+            a: "No. You can start with posts only and add ads later.",
           },
         ]}
         pageUrl={PAGE_URL}
-        serviceName="Arlington VA local marketing agency"
+        serviceName="Arlington VA social media marketing"
         serviceDescription={DESCRIPTION}
       />
       <Script
