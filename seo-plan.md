@@ -1,3 +1,5 @@
+> **Superseded (note added 2026-12-17).** This plan predates the December 2026 repositioning of Breek Innovations to a social-media-only agency (short-form video, social media management, paid social ads, strategy and reporting). Its keyword targets and page map are superseded and should not be used as a backlog. It is kept for reference only.
+
 # Breek Innovations — SEO plan
 
 Written 2026-12-08. Companion to the technical fixes already landed in this branch (BreadcrumbList + OfferCatalog + DMV `areaServed` schema, keyword meta upgrades, `/faq` H1, apple-touch-icon).

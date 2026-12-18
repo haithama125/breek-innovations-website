@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CONTACT_EMAIL } from "@/lib/config";
+import { REPORT_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Breek Innovations",
@@ -37,10 +38,12 @@ export default function PrivacyPage() {
         <div className="space-y-6 text-[16px] leading-[1.65] text-[#3C4A41]">
           <p>
             Breek Innovations LLC (&ldquo;Breek,&rdquo; &ldquo;we,&rdquo; or
-            &ldquo;us&rdquo;) builds mobile apps, websites, and loyalty programs
-            for restaurants and small businesses. This policy explains what
-            information we collect when you visit breek-innovations.com, contact
-            us, or respond to one of our ads, and how we use it.
+            &ldquo;us&rdquo;) is a social media marketing agency for local
+            businesses. We provide short-form video, social media management,
+            paid social ads, and strategy and reporting. This policy explains
+            what information we collect when you visit breek-innovations.com,
+            request our free {REPORT_NAME}, contact us, or respond to one of
+            our ads, and how we use it.
           </p>
 
           <Section title="Information we collect">
@@ -52,7 +55,11 @@ export default function PrivacyPage() {
                 request a consultation, or email us, we collect what you
                 provide: typically your name, email address, phone number,
                 business name, number of locations, and anything you write in a
-                message.
+                message. When you request our free {REPORT_NAME}, the form
+                also asks for your role, your biggest challenge, your Instagram
+                handle or main social media profile link (optional), how often
+                you post, and whether you post short-form video such as Reels
+                or TikToks.
               </li>
               <li>
                 <strong>Information collected automatically.</strong> Our site

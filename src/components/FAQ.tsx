@@ -1,47 +1,60 @@
 import Script from "next/script";
+import { PLANS, SETUP_FEE } from "@/lib/plans";
+import { REPORT_NAME } from "@/lib/site";
 
 type QA = { q: string; a: string };
 
+// "Essentials, Growth and Powerhouse", read from the plans so the names stay in sync.
+const PLAN_NAMES = PLANS.map((plan) => plan.name);
+const PLAN_NAMES_TEXT =
+  PLAN_NAMES.length > 1
+    ? `${PLAN_NAMES.slice(0, -1).join(", ")} and ${PLAN_NAMES[PLAN_NAMES.length - 1]}`
+    : PLAN_NAMES.join("");
+
+// No prices in here. Plans and any setup fee are shown in the Pricing
+// section, which renders them from src/lib/plans.ts.
 const FAQS: QA[] = [
   {
-    q: "What's included in the free visibility report?",
-    a: "A scored breakdown of how your business shows up across Google Search, Google Maps, and AI tools like ChatGPT, Perplexity, Gemini and Google AI Overviews. You get an overall visibility grade, sub-scores for Search, Website and Local Listings, a look at who's beating you locally, and the top 3 fixes we'd make first. Delivered to your inbox in 5 minutes.",
+    q: `What is in the free ${REPORT_NAME}?`,
+    a: "A short PDF about how your business shows up on social media, emailed to you in about 5 minutes. It opens with a headline estimate: roughly what share of your local audience on social you are probably not reaching. That number is an estimate we work out from which platforms your business is on, how often you post and whether you post short-form video. It is not a reading of your private analytics. You also get a social visibility score with a letter grade and four sub-scores (platform coverage, posting consistency, short-form video, and turning views into customers), what is already working, and the top 3 fixes, each tied to one of our four services.",
   },
   {
-    q: "What size businesses do you work with?",
-    a: "Owner-run local businesses — restaurants, medical and dental practices, med spas, salons, home services, retail, fitness studios, and professional services. If nearby customers finding you is how you make money, our plans fit.",
+    q: "What do you need from me to make the report?",
+    a: "Your business name, your name, email, phone number, your role and your biggest challenge. You can add your Instagram handle or a link to your main profile, and you tell us how often you post and whether you post Reels or TikToks. That is all. We do not ask for your logins, which is why the audience number is an estimate and not an exact figure.",
   },
   {
-    q: "What's the difference between Essentials, Growth, and Powerhouse?",
-    a: "All three plans cover the same core: Google and Maps visibility, AI search, your operations dashboard, and real strategy. Essentials ($600/mo) keeps the basics running. Growth ($1,200/mo) adds paid social, AI-ready content, and a monthly strategy call — this is the most common fit. Powerhouse ($2,000/mo) adds Google ads, email/SMS, a quarterly growth plan, and an AI assistant that knows your business. See the compare table on the homepage for the full breakdown.",
+    q: "Who does Breek work with?",
+    a: "Local, owner-run businesses: restaurants, salons, med spas, dental and medical practices, fitness studios, home services, shops and professional services. If your customers live or work near you and you want more of them to see you on social media, we are a fit.",
   },
   {
-    q: "What's the $750 setup fee cover?",
-    a: "The initial research report, custom dashboard setup, Google Business Profile configuration, listings cleanup across the web, and making your site AI-readable so ChatGPT and Google AI can cite you. One-time charge. Waived on Powerhouse when you commit to 6 months. 3-month minimum on all plans after that.",
+    q: "Which platforms do you cover?",
+    a: "Instagram, Facebook, TikTok and YouTube. Short-form video goes out as Reels, TikToks and YouTube Shorts. Ads run on Instagram and Facebook. Which platforms we run for you depends on your plan and on where your local customers spend their time.",
   },
   {
-    q: "Is ad spend included in the monthly price?",
-    a: "No. Your monthly fee is Breek's service fee. You fund your own Google and Meta ad budgets directly, and you set the cap. Your dashboard shows spend, revenue, and return — no markup, no games. If a campaign or raise would pass your cap, we pause instead.",
+    q: "Who makes the content, and do I get to approve it?",
+    a: "We make it. We plan the ideas, film at your business, edit, write the captions and post. Each month you get a content calendar to approve before posts go out, which takes a few minutes. We also reply to comments and messages so your pages do not go quiet. How often we film on site depends on your plan.",
   },
   {
-    q: "What is Generative Engine Optimization (GEO), and how is it different from SEO?",
-    a: "SEO ranks you in Google's blue links. GEO gets you cited by AI engines like ChatGPT, Perplexity, Claude, and Google's AI Overviews when someone asks for a local recommendation. The tactics overlap (structured data, authoritative content, clear entities) but the goal is being the answer, not a link under one. Every Breek plan covers both.",
-  },
-  {
-    q: "What does the dashboard actually show?",
-    a: "Where your calls, map views, directions, bookings and quote requests are coming from. Which ads are earning their spend. How your AI visibility score changes month over month. What your competitors are doing. On Powerhouse, an AI assistant can answer questions about your business in plain English (\"what was my cost per booking last month?\").",
+    q: "How do paid social ads work? Is ad spend included?",
+    a: "We build Instagram and Facebook ads from your posts that already do well and aim them at people near you. Ad spend is not part of your plan. It is separate: you set the budget and pay for it directly. Your report shows what the ads brought in. How much ad work is included depends on your plan.",
   },
   {
     q: "How long until I see results?",
-    a: "Visibility fixes (Google Business Profile, listings, AI-readable site) show lift in 30–60 days. Paid campaigns start producing data in the first week. Organic ranking shifts and AI citation growth typically take 60–120 days. The dashboard is live from week one, so you can see what's running and what it costs from day one.",
+    a: "It depends on where you are starting, how much local competition there is and how often we can film, so we will not promise a number or a date. What tends to move first is what you can see for yourself: your pages are active, posts go out on schedule, and views and reach on short-form video start to pick up. Followers, messages, bookings and walk-ins tend to follow once local people have seen you a few times. Ads can get your content in front of locals sooner, because you are paying for the reach.",
   },
   {
-    q: "Can I cancel? Is there a contract?",
-    a: "3-month minimum on all plans, then month-to-month — cancel any time with 30 days' notice. You own everything: your Google Business Profile, your dashboard data, your ad accounts, your site, your domain, your content. Nothing we do locks you in.",
+    q: "Is there a contract? Can I cancel?",
+    a: "There is a 3-month minimum on all plans. After that it is month-to-month, and you can cancel with 30 days notice. You own your accounts and your content the whole time.",
   },
   {
-    q: "What if I already have an agency or already run my own ads?",
-    a: "Common. We'll audit what's running, keep what works, and take over only the parts you want. Many Growth and Powerhouse clients come from a prior agency — the dashboard makes it obvious which parts were actually driving revenue.",
+    q: "What if I already post myself, or already have an agency?",
+    a: "That is common. Start with the free report: it shows what is already working, so you know what to keep. If you post yourself, we can take over the parts that eat your time, like filming, editing and replying to messages. If you have an agency, we look at what is running, keep what works and take over only the parts you want.",
+  },
+  {
+    q: "How does pricing work?",
+    a: `Our monthly plans are ${PLAN_NAMES_TEXT}. They differ in how much content we make and how much of the work we take on. The plans are listed on the home page, with a table that compares them side by side.${
+      SETUP_FEE !== null ? " There is also a one-time setup fee, shown with the plans." : ""
+    } Ad spend is always separate and paid by you directly.`,
   },
 ];
 
@@ -115,7 +128,7 @@ export function FAQ() {
           >
             Email us
           </a>{" "}
-          and a senior strategist will reply within 24 hours.
+          and we will reply within 24 hours.
         </p>
       </div>
 

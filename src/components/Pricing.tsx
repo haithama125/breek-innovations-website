@@ -1,102 +1,15 @@
 "use client";
 
 import { useReportModal } from "./ReportModal";
-
-type Tier = {
-  id: "essentials" | "growth" | "powerhouse";
-  name: string;
-  tagline: string;
-  price: string;
-  badge?: string;
-  features: string[];
-  tone: "light" | "green" | "dark";
-};
-
-const TIERS: Tier[] = [
-  {
-    id: "essentials",
-    name: "Essentials",
-    tagline: "Get the basics right and stay visible.",
-    price: "600",
-    tone: "light",
-    features: [
-      "8 social posts a month",
-      "Google profile upkeep, 4 Google posts, review replies",
-      "Monthly AI visibility check",
-      "Core dashboard: views, calls, directions, social stats",
-      "Quarterly 30-minute strategy check-in",
-    ],
-  },
-  {
-    id: "growth",
-    name: "Growth",
-    tagline: "Bring in more customers every month.",
-    price: "1,200",
-    badge: "Most popular",
-    tone: "green",
-    features: [
-      "12 social posts + 2 Reels a month",
-      "Get recommended by ChatGPT & Google: site fixes + 2 AI-ready local articles a month",
-      "Meta ads management (Instagram & Facebook)",
-      "Dashboard + ad spend vs. revenue, AI visibility score, competitor watch",
-      "Monthly 45-minute strategy call",
-    ],
-  },
-  {
-    id: "powerhouse",
-    name: "Powerhouse",
-    tagline: "Marketing and operations, run as one system.",
-    price: "2,000",
-    badge: "Next level",
-    tone: "dark",
-    features: [
-      "20 social posts + 4 Reels a month",
-      "Full AI search program: 4 AI-ready local articles a month, competitor tracking, citations",
-      "Meta + Google ads, monthly email/SMS campaign",
-      "Full dashboard + AI assistant that knows your business, automations",
-      "Calls every two weeks, quarterly growth plan, priority support",
-    ],
-  },
-];
-
-const COMPARE_ROWS: { label: string; essentials: string; growth: string; powerhouse: string }[] = [
-  {
-    label: "Social posts",
-    essentials: "8 a month",
-    growth: "12 a month + 2 Reels",
-    powerhouse: "20 a month + 4 Reels",
-  },
-  {
-    label: "Google & Maps",
-    essentials: "Profile upkeep, 4 Google posts, review replies",
-    growth: "+ listings kept in sync everywhere",
-    powerhouse: "+ monthly review-growth campaign",
-  },
-  {
-    label: "GEO (AI search)",
-    essentials: "Monthly AI visibility check",
-    growth: "Site fixes + 2 AI-ready local articles a month",
-    powerhouse: "Full program: 4 AI-ready articles a month, competitor tracking, citations",
-  },
-  {
-    label: "Paid ads",
-    essentials: "—",
-    growth: "Meta ads (Instagram & Facebook)",
-    powerhouse: "Meta + Google ads, email/SMS campaign",
-  },
-  {
-    label: "Dashboard",
-    essentials: "Views, calls, directions, social stats",
-    growth: "+ ad spend vs. revenue, AI visibility, competitor watch",
-    powerhouse: "+ AI assistant that knows your business, automations",
-  },
-  {
-    label: "Strategy",
-    essentials: "Quarterly 30-min check-in",
-    growth: "Monthly 45-min call",
-    powerhouse: "Calls every 2 weeks, quarterly plan, priority support",
-  },
-];
+import {
+  COMPARE_ROWS,
+  PLANS,
+  PLANS_ARE_PLACEHOLDER,
+  SETUP_FEE,
+  SETUP_FEE_NOTE,
+  type Plan,
+} from "@/lib/plans";
+import { REPORT_CTA_LABEL_LONG } from "@/lib/site";
 
 export function Pricing() {
   const report = useReportModal();
@@ -109,48 +22,66 @@ export function Pricing() {
             Plans
           </p>
           <h2
-            className="m-0 font-display font-bold"
+            className="m-0 text-balance font-display font-bold"
             style={{
               fontSize: "clamp(34px, 4.6vw, 60px)",
               lineHeight: 1.02,
               letterSpacing: "-0.04em",
             }}
           >
-            One service. Three ways to grow.
+            Pick how much you want off your plate.
           </h2>
           <p className="mx-auto mt-5 max-w-[620px] text-[16.5px] leading-[1.6] text-[#4D5A51]">
-            Every plan gets you found on Google, Maps and AI, includes your operations
-            dashboard, and comes with real strategy, not just posts.
+            Each plan is a different mix of the same work: short-form video, posting and
+            replying on your pages, ads on Instagram and Facebook, and a clear report on
+            what it brought in.
           </p>
+          {PLANS_ARE_PLACEHOLDER && (
+            <p className="mt-6 inline-flex flex-col items-center gap-y-0.5 rounded-2xl border border-[#DCE3DA] bg-[#F1F5EF] px-4 py-1.5 font-mono text-[11px] uppercase leading-[1.6] tracking-[0.14em] text-[#2E6B47] sm:flex-row sm:gap-x-2 sm:rounded-full">
+              {/* Two parts: stacked on phones so it never breaks mid-phrase, one pill from sm up. */}
+              <span className="inline-flex items-center gap-2 whitespace-nowrap">
+                <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#4C8A62]" />
+                Draft pricing.
+              </span>{" "}
+              <span className="whitespace-nowrap">Final packages coming soon.</span>
+            </p>
+          )}
         </div>
 
-        <div
-          data-reveal="100"
-          className="mx-auto mb-10 flex max-w-[680px] flex-col items-center justify-center gap-1 rounded-2xl border border-[#DCE3DA] bg-[#F1F5EF] px-6 py-4 text-center"
-        >
-          <p className="text-[15.5px] font-semibold text-[#13201A]">
-            One-time setup: $750
-          </p>
-          <p className="text-[13.5px] text-[#4D5A51]">
-            Covers initial research report, custom dashboard setup, Google Business Profile,
-            listings cleanup, and making your site AI-readable. Waived on Powerhouse with a
-            6-month plan · 3-month minimum on all plans.
-          </p>
-        </div>
+        {SETUP_FEE !== null && (
+          <div
+            data-reveal="100"
+            className="mx-auto mb-10 flex max-w-[680px] flex-col items-center justify-center gap-1 rounded-2xl border border-[#DCE3DA] bg-[#F1F5EF] px-6 py-4 text-center"
+          >
+            <p className="text-[15.5px] font-semibold text-[#13201A]">
+              One-time setup: ${SETUP_FEE}
+            </p>
+            <p className="text-[13.5px] leading-[1.55] text-[#4D5A51]">{SETUP_FEE_NOTE}</p>
+          </div>
+        )}
 
-        <div
-          className="grid items-stretch gap-4"
-          style={{ gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))" }}
-        >
-          {TIERS.map((tier, i) => (
-            <TierCard
-              key={tier.id}
-              tier={tier}
+        {/* 1 column on phones, 2 on tablets (the odd last card spans both), 3 side by side on desktop. */}
+        <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {PLANS.map((plan, i) => (
+            <PlanCard
+              key={plan.id}
+              plan={plan}
               revealDelay={i * 100}
-              onClick={() => report.open({ source: `pricing-${tier.id}` })}
+              className={
+                i === PLANS.length - 1 && PLANS.length % 2 === 1 ? "md:col-span-2 lg:col-span-1" : ""
+              }
+              onClick={() => report.open({ source: `pricing-${plan.id}` })}
             />
           ))}
         </div>
+
+        <p
+          data-reveal="200"
+          className="mx-auto mt-7 max-w-[720px] text-center text-[13.5px] leading-[1.6] text-[#6B776F]"
+        >
+          3-month minimum on all plans, then month-to-month with 30 days notice. You own
+          your accounts and your content. Ad spend is separate and paid by you directly.
+        </p>
 
         <div data-reveal="300" className="mt-16 md:mt-24">
           <h3
@@ -169,17 +100,19 @@ export function Pricing() {
   );
 }
 
-function TierCard({
-  tier,
+function PlanCard({
+  plan,
   revealDelay,
+  className = "",
   onClick,
 }: {
-  tier: Tier;
+  plan: Plan;
   revealDelay: number;
+  className?: string;
   onClick: () => void;
 }) {
-  const isGreen = tier.tone === "green";
-  const isDark = tier.tone === "dark";
+  const isGreen = plan.tone === "green";
+  const isDark = plan.tone === "dark";
   const bg = isGreen ? "bg-[#1A402C]" : isDark ? "bg-[#0A1610]" : "border border-[#DCE3DA] bg-white";
   const textMain = isGreen || isDark ? "text-[#F0F4EF]" : "text-[#13201A]";
   const textMuted = isGreen ? "text-[#C9D6CD]" : isDark ? "text-[#9FB8A7]" : "text-[#4D5A51]";
@@ -198,33 +131,37 @@ function TierCard({
   return (
     <article
       data-reveal={String(revealDelay)}
-      className={`flex min-w-0 flex-col rounded-3xl px-6 py-7 md:px-7 md:py-8 ${bg} ${textMain}`}
+      className={`flex min-w-0 flex-col rounded-3xl px-6 py-7 md:px-7 md:py-8 ${bg} ${textMain} ${className}`}
     >
       <div className="flex items-center justify-between gap-3">
-        <h3 className="font-display text-[26px] font-bold tracking-[-0.025em]">{tier.name}</h3>
-        {tier.badge && (
+        <h3 className="font-display text-[26px] font-bold tracking-[-0.025em]">{plan.name}</h3>
+        {plan.badge && (
           <span
             className={`whitespace-nowrap rounded-full px-2.5 py-[3px] text-[11px] font-bold uppercase tracking-wider ${badgeBg}`}
           >
-            {tier.badge}
+            {plan.badge}
           </span>
         )}
       </div>
-      <p className={`mt-1.5 text-[14.5px] ${textMuted}`}>{tier.tagline}</p>
+      {/* Between lg and xl the cards are narrow enough that a tagline can take two lines;
+          reserve the space so the prices stay level across the three cards. */}
+      <p className={`mt-1.5 text-[14.5px] leading-[1.5] lg:max-xl:min-h-[44px] ${textMuted}`}>
+        {plan.tagline}
+      </p>
 
-      <div className="mt-6 flex items-end gap-1">
+      <div className="mt-6 flex flex-wrap items-end gap-x-1">
         <span
           className="font-display font-bold leading-none"
           style={{ fontSize: "clamp(44px, 4.5vw, 56px)", letterSpacing: "-0.04em" }}
         >
-          ${tier.price}
+          ${plan.price}
         </span>
         <span className={`pb-1.5 text-[16px] ${textMuted}`}>/month</span>
       </div>
 
       <ul className="mt-7 flex-1 space-y-3.5">
-        {tier.features.map((f) => (
-          <li key={f} className="flex gap-2.5 text-[14.5px] leading-[1.5]">
+        {plan.features.map((feature, i) => (
+          <li key={`${i}-${feature}`} className="flex gap-2.5 text-[14.5px] leading-[1.5]">
             <span className={`mt-0.5 shrink-0 ${bulletColor}`} aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path
@@ -236,7 +173,7 @@ function TierCard({
                 />
               </svg>
             </span>
-            <span>{f}</span>
+            <span className="min-w-0 [overflow-wrap:anywhere]">{feature}</span>
           </li>
         ))}
       </ul>
@@ -246,46 +183,113 @@ function TierCard({
         onClick={onClick}
         className={`mt-8 inline-flex items-center justify-center rounded-full px-5 py-3.5 text-[15px] font-bold transition-colors ${ctaClass}`}
       >
-        Get your free report
+        {REPORT_CTA_LABEL_LONG}
       </button>
     </article>
   );
 }
 
+function planAccent(plan: Plan) {
+  return plan.tone === "green" ? "text-[#2E6B47]" : "text-[#13201A]";
+}
+
 function ComparisonTable() {
   const headerBase =
     "px-5 py-4 text-left align-middle font-display text-[16px] font-bold tracking-[-0.02em]";
+  const colWidth = `${Math.floor(78 / PLANS.length)}%`;
+
   return (
-    <div className="overflow-x-auto rounded-3xl border border-[#DCE3DA] bg-white">
-      <table className="w-full min-w-[720px] border-collapse text-[14.5px]">
-        <thead>
-          <tr className="border-b border-[#DCE3DA] bg-[#F5F6F0]">
-            <th className={`${headerBase} text-[#6B776F]`} />
-            <th className={`${headerBase} text-[#13201A]`}>
-              Essentials <span className="text-[#6B776F] font-mono text-[12px]">· $600</span>
-            </th>
-            <th className={`${headerBase} text-[#2E6B47]`}>
-              Growth <span className="text-[#6B776F] font-mono text-[12px]">· $1,200</span>
-            </th>
-            <th className={`${headerBase} text-[#13201A]`}>
-              Powerhouse <span className="text-[#6B776F] font-mono text-[12px]">· $2,000</span>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {COMPARE_ROWS.map((row, i) => (
-            <tr
-              key={row.label}
-              className={i < COMPARE_ROWS.length - 1 ? "border-b border-[#EDF1EC]" : ""}
-            >
-              <td className="px-5 py-5 font-semibold text-[#13201A] align-top">{row.label}</td>
-              <td className="px-5 py-5 text-[#4D5A51] align-top">{row.essentials}</td>
-              <td className="px-5 py-5 text-[#4D5A51] align-top">{row.growth}</td>
-              <td className="px-5 py-5 text-[#4D5A51] align-top">{row.powerhouse}</td>
-            </tr>
+    <>
+      {/* Phones: one block per row, plans stacked, so nothing scrolls sideways. */}
+      <div className="overflow-hidden rounded-3xl border border-[#DCE3DA] bg-white md:hidden">
+        <div
+          className="grid gap-x-3 border-b border-[#DCE3DA] bg-[#F5F6F0] px-5 py-4"
+          style={{ gridTemplateColumns: `repeat(${PLANS.length}, minmax(0, 1fr))` }}
+        >
+          {PLANS.map((plan) => (
+            <p key={plan.id} className="m-0 min-w-0">
+              <span
+                className={`block truncate font-display text-[14.5px] font-bold tracking-[-0.02em] ${planAccent(plan)}`}
+              >
+                {plan.name}
+              </span>
+              <span className="mt-0.5 block truncate font-mono text-[11.5px] text-[#6B776F]">
+                ${plan.price}
+              </span>
+            </p>
           ))}
-        </tbody>
-      </table>
-    </div>
+        </div>
+        {COMPARE_ROWS.map((row, i) => (
+          <div
+            key={row.label}
+            className={`px-5 py-5 ${i < COMPARE_ROWS.length - 1 ? "border-b border-[#EDF1EC]" : ""}`}
+          >
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#2E6B47]">
+              {row.label}
+            </p>
+            <dl className="mt-3 space-y-2.5">
+              {PLANS.map((plan) => (
+                <div
+                  key={plan.id}
+                  className="grid grid-cols-[104px_minmax(0,1fr)] gap-x-3 text-[14.5px] leading-[1.5]"
+                >
+                  <dt className={`font-semibold ${planAccent(plan)}`}>{plan.name}</dt>
+                  <dd className="m-0 text-[#4D5A51] [overflow-wrap:anywhere]">{row[plan.id]}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+
+      {/* Tablets and up: the full table. */}
+      <div className="hidden overflow-x-auto rounded-3xl border border-[#DCE3DA] bg-white md:block">
+        <table className="w-full min-w-[680px] table-fixed border-collapse text-[14.5px]">
+          <colgroup>
+            <col />
+            {PLANS.map((plan) => (
+              <col key={plan.id} style={{ width: colWidth }} />
+            ))}
+          </colgroup>
+          <thead>
+            <tr className="border-b border-[#DCE3DA] bg-[#F5F6F0]">
+              <th scope="col" className={`${headerBase} text-[#6B776F]`}>
+                <span className="sr-only">What is included</span>
+              </th>
+              {PLANS.map((plan) => (
+                <th key={plan.id} scope="col" className={`${headerBase} ${planAccent(plan)}`}>
+                  <span className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                    <span>{plan.name}</span>{" "}
+                    <span className="whitespace-nowrap font-mono text-[12px] font-normal tracking-normal text-[#6B776F]">
+                      ${plan.price}
+                    </span>
+                  </span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {COMPARE_ROWS.map((row, i) => (
+              <tr
+                key={row.label}
+                className={i < COMPARE_ROWS.length - 1 ? "border-b border-[#EDF1EC]" : ""}
+              >
+                <th
+                  scope="row"
+                  className="px-5 py-5 text-left align-top font-semibold text-[#13201A]"
+                >
+                  {row.label}
+                </th>
+                {PLANS.map((plan) => (
+                  <td key={plan.id} className="px-5 py-5 align-top text-[#4D5A51]">
+                    {row[plan.id]}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
   );
 }

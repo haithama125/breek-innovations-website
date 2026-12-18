@@ -1,58 +1,82 @@
-const PILLARS = [
-  {
-    tag: "LOCAL SEARCH",
-    title: "Get found on Google & Maps",
-    body: "Google Business Profile, listings synced everywhere, local SEO fixes, and review growth — so you show up when nearby customers search.",
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-        <path
-          d="M14 25c6-6.5 9-11 9-14.5A9 9 0 0 0 5 10.5C5 14 8 18.5 14 25Z"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinejoin="round"
-        />
-        <circle cx="14" cy="11" r="3.2" stroke="currentColor" strokeWidth="1.8" />
-      </svg>
-    ),
-    delay: 0,
-  },
-  {
-    tag: "AI ANSWERS",
-    title: "Get named by ChatGPT & AI search",
-    body: "Your site made AI-readable, structured entity data, and local articles that get you cited by ChatGPT, Perplexity, Gemini and Google AI Overviews.",
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-        <path
-          d="M14 4v4M14 20v4M4 14h4M20 14h4M7 7l3 3M18 18l3 3M21 7l-3 3M10 18l-3 3"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-        />
-        <circle cx="14" cy="14" r="4" stroke="currentColor" strokeWidth="1.8" />
-      </svg>
-    ),
-    delay: 100,
-  },
-  {
-    tag: "OPERATIONS",
-    title: "See what's actually working",
-    body: "A dashboard that shows ad spend vs revenue, which campaigns bring in quote requests, and where your money is being wasted. No more agency reports with no answers.",
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-        <rect x="4" y="6" width="20" height="16" rx="2.5" stroke="currentColor" strokeWidth="1.8" />
-        <path d="M8 17l3-4 3 2 4-6 2 3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
-    delay: 200,
-  },
-];
+import type { ReactNode } from "react";
+import { SOCIAL_PLATFORMS } from "@/lib/report/contract";
+import { SERVICES, type ServiceId } from "@/lib/services";
+
+const ICONS: Record<ServiceId, ReactNode> = {
+  // A phone-shaped frame with a play button.
+  "short-form-video": (
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+      <rect x="7.5" y="3.5" width="13" height="21" rx="3" stroke="currentColor" strokeWidth="1.8" />
+      <path
+        d="M12.2 10.9v6.2a.5.5 0 0 0 .77.42l4.7-3.1a.5.5 0 0 0 0-.84l-4.7-3.1a.5.5 0 0 0-.77.42Z"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+    </svg>
+  ),
+  // A calendar with a tick: planned and posted.
+  "social-management": (
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+      <rect x="4.5" y="6" width="19" height="17.5" rx="3" stroke="currentColor" strokeWidth="1.8" />
+      <path
+        d="M4.5 11.5h19M9.5 3.8v4M18.5 3.8v4"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+      <path
+        d="M10.3 17.2l2.6 2.5 4.8-4.9"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  ),
+  // A megaphone.
+  "paid-social": (
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+      <path
+        d="M4.5 11.6v4.8a1.4 1.4 0 0 0 1.4 1.4h3.4l8.5 4.3a.8.8 0 0 0 1.2-.7V6.6a.8.8 0 0 0-1.2-.7l-8.5 4.3H5.9a1.4 1.4 0 0 0-1.4 1.4Z"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M9.3 10.2v7.6M22.4 11.2a4.2 4.2 0 0 1 0 5.6"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+    </svg>
+  ),
+  // Bars with a line climbing over them.
+  "strategy-reporting": (
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+      <path
+        d="M4.5 23.5h19M8 23.5v-5M14 23.5v-8.5M20 23.5V12.5"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+      <path
+        d="M6 12.5l5-4.2 4 2.4 7-6.2M18 4.5h4v4"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  ),
+};
 
 export function WhatYouGet() {
   return (
     <section id="services" className="mx-auto max-w-[1240px] px-5 py-16 md:px-7 md:py-24">
-      <div data-reveal="0" className="mb-10 max-w-[720px] md:mb-14">
+      <div data-reveal="0" className="mb-10 max-w-[760px] md:mb-14">
         <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#2E6B47]">
-          One service. Three ways to grow.
+          What we do
         </p>
         <h2
           className="m-0 text-balance font-display font-bold"
@@ -62,39 +86,66 @@ export function WhatYouGet() {
             letterSpacing: "-0.04em",
           }}
         >
-          Get found on Google, Maps and AI — and see what's working in one dashboard.
+          Your social media, planned, filmed and posted for you.
         </h2>
         <p className="mt-5 max-w-[620px] text-[17px] leading-[1.55] text-[#4D5A51]">
-          Every plan covers all three. Pick the tier that matches how much growth you're
-          ready to drive.
+          One team does all four, so your pages stay busy and bring in local
+          customers while you run the business.
         </p>
       </div>
 
-      <div
-        className="grid gap-4"
-        style={{ gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))" }}
-      >
-        {PILLARS.map((p) => (
+      {/* 1 column on phones, 2x2 on tablets, 4 across on wide screens. */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {SERVICES.map((service, i) => (
           <article
-            key={p.tag}
-            data-reveal={String(p.delay)}
-            className="group flex flex-col rounded-2xl border border-[#DCE3DA] bg-white p-6 transition hover:border-[#2E6B47] hover:shadow-[0_18px_40px_rgba(19,32,26,0.08)] md:p-7"
+            key={service.id}
+            data-reveal={String(i * 100)}
+            className="group flex flex-col rounded-2xl border border-[#DCE3DA] bg-white p-6 transition hover:border-[#2E6B47] hover:shadow-[0_18px_40px_rgba(19,32,26,0.08)] md:p-7 xl:p-6"
           >
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#E3EEE4] text-[#2E6B47]">
-              {p.icon}
+            <div className="flex items-center justify-between">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#E3EEE4] text-[#2E6B47]">
+                {ICONS[service.id]}
+              </div>
+              <span
+                className="font-mono text-[11px] tracking-[0.14em] text-[#9FB8A7]"
+                aria-hidden="true"
+              >
+                {String(i + 1).padStart(2, "0")}
+              </span>
             </div>
             <div className="mt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#2E6B47]">
-              {p.tag}
+              {service.tag}
             </div>
             <h3
-              className="mt-2 font-display text-[24px] font-bold text-[#13201A]"
+              className="mt-2 text-balance font-display text-[24px] font-bold leading-[1.12] text-[#13201A] xl:text-[22px]"
               style={{ letterSpacing: "-0.02em" }}
             >
-              {p.title}
+              {service.title}
             </h3>
-            <p className="mt-3 text-[15px] leading-[1.6] text-[#4D5A51]">{p.body}</p>
+            <p className="mt-3 text-[15px] leading-[1.6] text-[#4D5A51]">
+              {service.body}
+            </p>
           </article>
         ))}
+      </div>
+
+      <div
+        data-reveal="0"
+        className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 md:mt-8"
+      >
+        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#6B776F]">
+          Where we post
+        </span>
+        <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+          {SOCIAL_PLATFORMS.map((platform) => (
+            <li
+              key={platform.id}
+              className="rounded-full border border-[#DCE3DA] bg-[#F1F5EF] px-3 py-1.5 text-[13px] font-medium text-[#13201A] sm:px-3.5 sm:text-[13.5px]"
+            >
+              {platform.label}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

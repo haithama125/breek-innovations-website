@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { SOCIAL_PLATFORMS, type SocialPlatformId } from "@/lib/report/contract";
+import { REPORT_NAME } from "@/lib/site";
 
 export type GenerationPlace = {
   id: string;
@@ -19,13 +21,32 @@ const STAGE_DURATION_MS = 2600;
 const EXIT_MS = 420;
 export const MIN_GENERATION_MS = STAGE_DURATION_MS * STAGE_COUNT;
 
+// This screen plays BEFORE the form. At this point we have looked up the
+// business and nothing else: no account has been read and nothing is scored.
+// Every stage below says what the report will cover, never what it found.
 const STAGE_TITLES: string[] = [
-  "Scanning your Google Business Profile",
-  "Reading your reviews",
-  "Mapping your local presence",
-  "Testing AI search",
-  "Building your personalized report",
+  "Finding your business",
+  "Lining up the four platforms",
+  "Sizing your local audience",
+  "Setting up your scorecard",
+  "Preparing your report",
 ];
+
+/** The four sub-scores, named the way the report names them. */
+const SUB_SCORES = [
+  "Platform coverage",
+  "Posting consistency",
+  "Short-form video",
+  "Turning views into customers",
+] as const;
+
+const REPORT_CONTENTS = [
+  "How much of your local audience you may be missing",
+  "Your score and letter grade",
+  "Four sub-scores",
+  "What is already working",
+  "Your top 3 fixes",
+] as const;
 
 export function ReportGenerationOverlay({
   businessName,
@@ -38,6 +59,16 @@ export function ReportGenerationOverlay({
 }) {
   const [stageIndex, setStageIndex] = useState(0);
   const [isExiting, setIsExiting] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  // The parent hands over a new function on every render, and it re-renders
+  // when the business lookup comes back. Keeping the latest one in a ref lets
+  // the stage timers below be set once. If they depended on the function they
+  // would restart mid-way, and a slow lookup would send the stages backwards.
+  const onCompleteRef = useRef(onComplete);
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
 
   useEffect(() => {
     const timeouts: number[] = [];
@@ -50,28 +81,36 @@ export function ReportGenerationOverlay({
       setIsExiting(true);
     }, STAGE_DURATION_MS * STAGE_COUNT);
     const completeId = window.setTimeout(() => {
-      onComplete?.();
+      onCompleteRef.current?.();
     }, STAGE_DURATION_MS * STAGE_COUNT + EXIT_MS);
     return () => {
       timeouts.forEach((id) => window.clearTimeout(id));
       window.clearTimeout(exitStartId);
       window.clearTimeout(completeId);
     };
-  }, [onComplete]);
+  }, []);
+
+  // Take focus so a screen reader announces the screen and the page behind
+  // it is not what the keyboard is acting on.
+  useEffect(() => {
+    rootRef.current?.focus();
+  }, []);
 
   const displayName = place?.name || businessName || "your business";
   const currentTitle = STAGE_TITLES[stageIndex];
 
   return (
     <div
-      role="status"
-      aria-live="polite"
-      aria-label="Generating your AI visibility report"
-      className={`generation-root fixed inset-0 z-[110] flex flex-col bg-[#F5F6F0] ${
+      ref={rootRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Preparing your ${REPORT_NAME}`}
+      tabIndex={-1}
+      className={`generation-root fixed inset-0 z-[110] flex flex-col bg-[#F5F6F0] outline-none ${
         isExiting ? "is-exiting" : ""
       }`}
     >
-      <header className="flex-shrink-0 border-b border-[#DCE3DA] bg-white/85 px-5 py-4 backdrop-blur md:px-10 md:py-5">
+      <div className="flex-shrink-0 border-b border-[#DCE3DA] bg-white/85 px-5 py-4 backdrop-blur md:px-10 md:py-5">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-3.5">
           <span
             className="font-display text-[16px] font-bold tracking-[-0.02em] text-[#13201A] md:text-[18px]"
@@ -80,28 +119,41 @@ export function ReportGenerationOverlay({
           </span>
           <StageProgress index={stageIndex} />
         </div>
-      </header>
+      </div>
 
-      <main className="relative flex flex-1 items-center justify-center overflow-hidden px-5 py-6 md:px-10 md:py-10">
+      {/* The pictures repeat what the title below says, so they are hidden
+          from assistive tech. Only the title is announced, once per stage. */}
+      <div
+        aria-hidden="true"
+        className="relative flex flex-1 items-center justify-center overflow-hidden px-5 py-6 md:px-10 md:py-10"
+      >
         <div
           key={stageIndex}
           className="generation-stage-enter relative mx-auto w-full max-w-[760px]"
         >
           {stageIndex === 0 && <ProfileStage displayName={displayName} place={place} />}
-          {stageIndex === 1 && <ReviewsStage displayName={displayName} place={place} />}
-          {stageIndex === 2 && <MapsStage displayName={displayName} place={place} />}
-          {stageIndex === 3 && <AIStage place={place} />}
+          {stageIndex === 1 && <PlatformsStage />}
+          {stageIndex === 2 && <AudienceStage displayName={displayName} />}
+          {stageIndex === 3 && <ScorecardStage />}
           {stageIndex === 4 && <ReportStage />}
         </div>
-      </main>
+      </div>
 
-      <footer className="flex-shrink-0 border-t border-[#DCE3DA] bg-white px-5 py-5 md:px-10 md:py-6">
-        <div className="mx-auto max-w-[1240px]">
+      <div className="flex-shrink-0 border-t border-[#DCE3DA] bg-white px-5 py-5 md:px-10 md:py-6">
+        <div
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          className="mx-auto max-w-[1240px]"
+        >
+          <p className="m-0 mb-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#2E6B47]">
+            Step {stageIndex + 1} of {STAGE_COUNT}
+          </p>
           <h2 className="m-0 font-display text-[22px] font-bold leading-[1.15] tracking-[-0.025em] text-[#13201A] md:text-[26px]">
             {currentTitle}
           </h2>
         </div>
-      </footer>
+      </div>
 
       <style jsx>{`
         .generation-stage-enter {
@@ -153,7 +205,7 @@ export function ReportGenerationOverlay({
 
 function StageProgress({ index }: { index: number }) {
   return (
-    <div className="flex items-center gap-1.5">
+    <div className="flex items-center gap-1.5" aria-hidden="true">
       {Array.from({ length: STAGE_COUNT }).map((_, i) => {
         const past = i < index;
         const current = i === index;
@@ -204,7 +256,7 @@ function StageCard({
   className = "",
   bodyClassName = "relative z-[1] p-7 md:p-10",
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
   bodyClassName?: string;
 }) {
@@ -217,6 +269,18 @@ function StageCard({
   );
 }
 
+function StageEyebrow({ children }: { children: ReactNode }) {
+  return (
+    <p className="m-0 font-mono text-[11px] uppercase tracking-[0.16em] text-[#2E6B47]">
+      {children}
+    </p>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Stage 1: the business we matched                                           */
+/* -------------------------------------------------------------------------- */
+
 function ProfileStage({
   displayName,
   place,
@@ -224,10 +288,11 @@ function ProfileStage({
   displayName: string;
   place: GenerationPlace | null;
 }) {
+  const hasDetails = !!(place?.address || place?.phone);
   return (
     <StageCard>
       <h3
-        className="font-display font-bold leading-[1.02] tracking-[-0.03em] text-[#13201A]"
+        className="m-0 font-display font-bold leading-[1.02] tracking-[-0.03em] text-[#13201A]"
         style={{ fontSize: "clamp(28px, 5.5vw, 48px)" }}
       >
         {displayName}
@@ -240,7 +305,11 @@ function ProfileStage({
       <div className="mt-6 grid gap-3">
         {place?.address && <DetailRow icon="pin" value={place.address} />}
         {place?.phone && <DetailRow icon="phone" value={place.phone} />}
-        {place?.website && <DetailRow icon="site" value={formatWebsite(place.website)} />}
+        {!hasDetails && (
+          <p className="m-0 text-[14.5px] leading-[1.5] text-[#4D5A51]">
+            Matching the name to the right business.
+          </p>
+        )}
       </div>
 
       <div className="generation-scan pointer-events-none" aria-hidden="true" />
@@ -281,125 +350,330 @@ function ProfileStage({
   );
 }
 
-function ReviewsStage({
-  displayName,
-  place,
-}: {
-  displayName: string;
-  place: GenerationPlace | null;
-}) {
-  const rating = place?.rating ?? null;
-  const count = place?.reviewCount ?? null;
-  const displayRating = useCountUp(rating ?? 0, 1200, 1);
-  const displayCount = useCountUp(count ?? 0, 1400, 0);
+/* -------------------------------------------------------------------------- */
+/* Stage 2: the four platforms, as a row of reel tiles                        */
+/* -------------------------------------------------------------------------- */
 
-  const fillPercent = rating !== null ? Math.min(100, (rating / 5) * 100) : 0;
+const PLATFORM_FORMATS: Record<SocialPlatformId, string> = {
+  instagram: "Reels and posts",
+  facebook: "Posts and Reels",
+  tiktok: "TikToks",
+  youtube: "Shorts",
+};
 
+const PLATFORM_TILE_BG: Record<SocialPlatformId, string> = {
+  instagram: "linear-gradient(160deg, #2E6B47 0%, #123222 100%)",
+  facebook: "linear-gradient(160deg, #245638 0%, #123222 100%)",
+  tiktok: "linear-gradient(160deg, #4C8A62 0%, #1A402C 100%)",
+  youtube: "linear-gradient(160deg, #1A402C 0%, #123222 100%)",
+};
+
+function PlatformsStage() {
   return (
     <StageCard>
-      <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-10">
-        <div>
-          <div
-            className="font-display font-bold leading-none text-[#13201A]"
-            style={{ fontSize: "clamp(56px, 11vw, 104px)", letterSpacing: "-0.04em" }}
-          >
-            {rating !== null ? displayRating.toFixed(1) : "—"}
-          </div>
-          <div className="mt-3">
-            <StarRow fillPercent={fillPercent} />
-          </div>
-          <p className="mt-3 text-[14.5px] text-[#4D5A51]">
-            {count !== null
-              ? `Across ${displayCount.toLocaleString()} customer reviews`
-              : `Scanning reviews for ${displayName}`}
-          </p>
-        </div>
-
-        <div className="grid gap-2">
-          {["Recent reviews ingested", "Sentiment classified", "Review topics extracted"].map(
-            (t, i) => (
-              <AnimatedCheck key={t} label={t} delaySec={0.25 + i * 0.5} />
-            ),
-          )}
-        </div>
+      <StageEyebrow>Where local people scroll</StageEyebrow>
+      <div className="mx-auto mt-5 grid max-w-[520px] grid-cols-4 gap-2.5 md:mt-6 md:gap-4">
+        {SOCIAL_PLATFORMS.map((platform, i) => (
+          <PlatformTile
+            key={platform.id}
+            id={platform.id}
+            label={platform.label}
+            delaySec={0.15 + i * 0.3}
+          />
+        ))}
       </div>
+      <p className="m-0 mt-5 text-[14.5px] leading-[1.5] text-[#4D5A51] md:mt-6 md:text-center">
+        The four places your report is built around.
+      </p>
     </StageCard>
   );
 }
 
-function MapsStage({
-  displayName,
-  place,
+function PlatformTile({
+  id,
+  label,
+  delaySec,
 }: {
-  displayName: string;
-  place: GenerationPlace | null;
+  id: SocialPlatformId;
+  label: string;
+  delaySec: number;
 }) {
+  return (
+    <div className="platform-tile" style={{ animationDelay: `${delaySec}s` }}>
+      <div
+        className="relative aspect-[9/16] overflow-hidden rounded-[14px] shadow-[0_14px_28px_-16px_rgba(18,50,34,0.55)] md:rounded-[20px]"
+        style={{ background: PLATFORM_TILE_BG[id] }}
+      >
+        <span className="platform-sheen" />
+        <span className="absolute inset-0 flex items-center justify-center text-white">
+          <PlatformGlyph id={id} />
+        </span>
+        {/* Where a view count sits on a real reel. Left blank on purpose:
+            nothing has been counted yet. There is no tick on the tile
+            either: a tick beside a platform name would read as "we found
+            you there", and no account has been looked at. */}
+        <span className="absolute bottom-[9%] left-[11%] flex items-center gap-1 text-white/85">
+          <svg viewBox="0 0 16 16" fill="none" className="h-3 w-3 md:h-3.5 md:w-3.5">
+            <path
+              d="M4.2 2.9v10.2a.6.6 0 0 0 .92.5l8-5.1a.6.6 0 0 0 0-1L5.12 2.4a.6.6 0 0 0-.92.5Z"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span className="h-1 w-5 rounded-full bg-white/40 md:w-8" />
+        </span>
+      </div>
+      <p className="m-0 mt-2 text-center text-[12px] font-semibold leading-tight text-[#13201A] md:mt-3 md:text-[14.5px]">
+        {label}
+      </p>
+      <p className="m-0 mt-0.5 hidden text-center text-[12.5px] text-[#6B776F] md:block">
+        {PLATFORM_FORMATS[id]}
+      </p>
+
+      <style jsx>{`
+        .platform-tile {
+          opacity: 0;
+          transform: translateY(10px) scale(0.96);
+          animation: tileIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes tileIn {
+          to {
+            opacity: 1;
+            transform: none;
+          }
+        }
+        .platform-sheen {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            115deg,
+            rgba(255, 255, 255, 0) 30%,
+            rgba(255, 255, 255, 0.16) 50%,
+            rgba(255, 255, 255, 0) 70%
+          );
+          transform: translateX(-100%);
+          animation: tileSheen 1.8s ease-in-out infinite;
+        }
+        @keyframes tileSheen {
+          to {
+            transform: translateX(100%);
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .platform-tile {
+            opacity: 1;
+            transform: none;
+            animation: none;
+          }
+          .platform-sheen {
+            animation: none;
+          }
+        }
+      `}</style>
+    </div>
+  );
+}
+
+/** Plain line glyphs that hint at each platform. Not the brand logos. */
+function PlatformGlyph({ id }: { id: SocialPlatformId }) {
+  const common = {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    className: "h-6 w-6 md:h-9 md:w-9",
+  };
+  if (id === "instagram") {
+    return (
+      <svg {...common}>
+        <rect x="4" y="4" width="16" height="16" rx="4.5" stroke="currentColor" strokeWidth="1.8" />
+        <circle cx="12" cy="12" r="3.6" stroke="currentColor" strokeWidth="1.8" />
+        <circle cx="16.6" cy="7.4" r="1" fill="currentColor" />
+      </svg>
+    );
+  }
+  if (id === "facebook") {
+    return (
+      <svg {...common}>
+        <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.8" />
+        <path
+          d="M13 20v-7h2.2l.4-2.6H13V8.9c0-.8.4-1.3 1.4-1.3h1.3V5.3c-.4-.1-1.1-.2-1.9-.2-2 0-3.3 1.2-3.3 3.4v1.9H8.4V13h2.1v7"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+  if (id === "tiktok") {
+    return (
+      <svg {...common}>
+        <path
+          d="M13.5 4v10.6a3.4 3.4 0 1 1-3.4-3.4"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+        <path
+          d="M13.5 4c.3 2.5 1.9 4.2 4.5 4.5"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+      </svg>
+    );
+  }
+  return (
+    <svg {...common}>
+      <rect x="3" y="6" width="18" height="12" rx="4" stroke="currentColor" strokeWidth="1.8" />
+      <path
+        d="M10.4 9.7v4.6a.4.4 0 0 0 .6.35l3.9-2.3a.4.4 0 0 0 0-.7L11 9.35a.4.4 0 0 0-.6.35Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Stage 3: the local audience, as a field of dots around the business        */
+/* -------------------------------------------------------------------------- */
+
+type AudienceDot = { x: number; y: number; r: number; delay: number; fill: string };
+
+const AUDIENCE_VIEW = { width: 480, height: 270 };
+
+/** A fixed, slightly uneven grid of dots. Decorative: it is not a head count. */
+const AUDIENCE_DOTS: AudienceDot[] = (() => {
+  const dots: AudienceDot[] = [];
+  let seed = 11;
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+  const step = 30;
+  const cx = AUDIENCE_VIEW.width / 2;
+  const cy = AUDIENCE_VIEW.height / 2;
+  for (let y = step / 2; y < AUDIENCE_VIEW.height; y += step) {
+    for (let x = step / 2; x < AUDIENCE_VIEW.width; x += step) {
+      const px = x + (rand() - 0.5) * 14;
+      const py = y + (rand() - 0.5) * 14;
+      const tone = rand();
+      const size = 3 + rand() * 2.2;
+      const dist = Math.hypot(px - cx, py - cy);
+      if (dist < 44) continue; // room for the business marker
+      dots.push({
+        x: Number(px.toFixed(1)),
+        y: Number(py.toFixed(1)),
+        r: Number(size.toFixed(1)),
+        // Dots appear from the business outwards, like a ripple.
+        delay: Number((0.15 + (dist / 280) * 1.5).toFixed(2)),
+        fill: tone > 0.82 ? "#4C8A62" : tone > 0.5 ? "#7BC395" : "#9FD0AE",
+      });
+    }
+  }
+  return dots;
+})();
+
+function AudienceStage({ displayName }: { displayName: string }) {
   return (
     <StageCard bodyClassName="relative z-[1]">
       <div className="relative h-[220px] w-full overflow-hidden bg-gradient-to-br from-[#E3EEE4] via-[#F1F5EF] to-[#DCE3DA] md:h-[300px]">
-        <MapGrid />
+        <svg
+          className="absolute inset-0 h-full w-full"
+          viewBox={`0 0 ${AUDIENCE_VIEW.width} ${AUDIENCE_VIEW.height}`}
+          preserveAspectRatio="xMidYMid slice"
+        >
+          {AUDIENCE_DOTS.map((dot, i) => (
+            <circle
+              key={i}
+              className="audience-dot"
+              cx={dot.x}
+              cy={dot.y}
+              r={dot.r}
+              fill={dot.fill}
+              style={{ animationDelay: `${dot.delay}s` }}
+            />
+          ))}
+        </svg>
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="relative flex items-center justify-center">
-            <span className="map-ring map-ring-1" aria-hidden="true" />
-            <span className="map-ring map-ring-2" aria-hidden="true" />
+            <span className="audience-ring audience-ring-1" />
+            <span className="audience-ring audience-ring-2" />
             <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#2E6B47] text-white shadow-[0_12px_28px_rgba(18,50,34,0.3)]">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
                 <path
-                  d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"
+                  d="M4.5 10.5V19a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-8.5M3 9.5l1.7-4.8A1 1 0 0 1 5.64 4h12.72a1 1 0 0 1 .94.7L21 9.5M10 20v-5h4v5"
                   stroke="currentColor"
-                  strokeWidth="2"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
                   strokeLinejoin="round"
                 />
-                <circle cx="12" cy="10" r="2.5" stroke="currentColor" strokeWidth="2" />
+                <path
+                  d="M3 9.5a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             </span>
           </div>
         </div>
       </div>
       <div className="p-7 md:p-10">
-        <p className="font-display text-[22px] font-bold leading-tight tracking-[-0.02em] text-[#13201A] md:text-[26px]">
-          {displayName}
+        <p className="m-0 font-display text-[22px] font-bold leading-tight tracking-[-0.02em] text-[#13201A] md:text-[26px]">
+          Local people on social near {displayName}
         </p>
-        <div className="mt-3 grid gap-2 text-[14.5px] text-[#4D5A51]">
-          {place?.address && <p className="m-0">{place.address}</p>}
-          {place?.phone && <p className="m-0">{place.phone}</p>}
-          {!place?.address && !place?.phone && (
-            <p className="m-0">Tracing your nearest-neighbor Maps footprint.</p>
-          )}
-        </div>
+        <p className="m-0 mt-3 text-[14.5px] leading-[1.5] text-[#4D5A51]">
+          Your report estimates how many of them your posts may be missing.
+        </p>
       </div>
 
       <style jsx>{`
-        .map-ring {
+        .audience-dot {
+          opacity: 0;
+          transform-box: fill-box;
+          transform-origin: center;
+          transform: scale(0.3);
+          animation: audienceDotIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes audienceDotIn {
+          to {
+            opacity: 1;
+            transform: none;
+          }
+        }
+        .audience-ring {
           position: absolute;
           inset: 0;
+          width: 48px;
+          height: 48px;
           border-radius: 9999px;
           border: 2px solid rgba(46, 107, 71, 0.45);
-          animation: mapPulse 2s ease-out infinite;
+          animation: audiencePulse 2s ease-out infinite;
         }
-        .map-ring-1 {
-          width: 48px;
-          height: 48px;
-        }
-        .map-ring-2 {
-          width: 48px;
-          height: 48px;
+        .audience-ring-2 {
           animation-delay: 0.7s;
           border-color: rgba(46, 107, 71, 0.3);
         }
-        @keyframes mapPulse {
+        @keyframes audiencePulse {
           0% {
             transform: scale(1);
             opacity: 0.9;
           }
           100% {
-            transform: scale(3.2);
+            transform: scale(3.6);
             opacity: 0;
           }
         }
         @media (prefers-reduced-motion: reduce) {
-          .map-ring {
+          .audience-dot {
+            opacity: 1;
+            transform: none;
             animation: none;
+          }
+          .audience-ring {
+            animation: none;
+            opacity: 0;
           }
         }
       `}</style>
@@ -407,38 +681,96 @@ function MapsStage({
   );
 }
 
-function AIStage({ place }: { place: GenerationPlace | null }) {
-  const kind = humanizePrimaryType(place?.primaryType) || "local business";
-  const query = useMemo(() => `Best ${kind} near me?`, [kind]);
+/* -------------------------------------------------------------------------- */
+/* Stage 4: the score card, empty until the form is answered                  */
+/* -------------------------------------------------------------------------- */
 
-  const tools: { name: string; color: string }[] = [
-    { name: "ChatGPT", color: "#10A37F" },
-    { name: "Perplexity", color: "#20808D" },
-    { name: "Gemini", color: "#4C8BF5" },
-    { name: "Claude", color: "#CC785C" },
-  ];
-
+function ScorecardStage() {
   return (
     <StageCard>
-      <div className="rounded-2xl bg-[#F5F6F0] p-4 md:p-5">
-        <p className="font-display text-[18px] font-semibold leading-snug tracking-[-0.015em] text-[#13201A] md:text-[22px]">
-          &ldquo;{query}&rdquo;
-        </p>
-      </div>
-
+      <StageEyebrow>Social visibility score</StageEyebrow>
+      <h3
+        className="m-0 mt-3 font-display font-bold leading-tight tracking-[-0.025em] text-[#13201A]"
+        style={{ fontSize: "clamp(22px, 3vw, 28px)" }}
+      >
+        Four things make up your score
+      </h3>
       <div className="mt-5 grid gap-2.5">
-        {tools.map((tool, i) => (
-          <AIToolRow
-            key={tool.name}
-            name={tool.name}
-            color={tool.color}
-            delaySec={0.15 + i * 0.4}
-          />
+        {SUB_SCORES.map((label, i) => (
+          <ScoreRow key={label} label={label} delaySec={0.15 + i * 0.35} />
         ))}
       </div>
+      <p className="m-0 mt-5 text-[13.5px] leading-[1.5] text-[#6B776F]">
+        Scored from your answers on the next screen. We never ask for a login.
+      </p>
     </StageCard>
   );
 }
+
+function ScoreRow({ label, delaySec }: { label: string; delaySec: number }) {
+  return (
+    <div
+      className="score-row flex items-center justify-between gap-4 rounded-xl border border-[#E6EBE4] bg-[#F9FAF7] px-4 py-3"
+      style={{ animationDelay: `${delaySec}s` }}
+    >
+      <span className="text-[14px] font-semibold text-[#13201A] md:text-[14.5px]">
+        {label}
+      </span>
+      {/* An empty track, not a value: the score does not exist yet. */}
+      <span className="relative h-2 w-16 flex-shrink-0 overflow-hidden rounded-full bg-[#E3EEE4] sm:w-28">
+        <span className="score-shimmer" />
+      </span>
+
+      <style jsx>{`
+        .score-row {
+          opacity: 0;
+          transform: translateY(6px);
+          animation: scoreRowIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes scoreRowIn {
+          to {
+            opacity: 1;
+            transform: none;
+          }
+        }
+        .score-shimmer {
+          position: absolute;
+          inset: 0;
+          width: 45%;
+          border-radius: 9999px;
+          background: linear-gradient(
+            90deg,
+            rgba(123, 195, 149, 0) 0%,
+            rgba(123, 195, 149, 0.9) 50%,
+            rgba(123, 195, 149, 0) 100%
+          );
+          transform: translateX(-110%);
+          animation: scoreShimmer 1.3s ease-in-out infinite;
+        }
+        @keyframes scoreShimmer {
+          to {
+            transform: translateX(240%);
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .score-row {
+            opacity: 1;
+            transform: none;
+            animation: none;
+          }
+          .score-shimmer {
+            animation: none;
+            opacity: 0;
+          }
+        }
+      `}</style>
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Stage 5: what the report will contain                                      */
+/* -------------------------------------------------------------------------- */
 
 function ReportStage() {
   const progress = useCountUp(100, 2200, 0);
@@ -447,24 +779,21 @@ function ReportStage() {
     <StageCard>
       <div className="flex flex-col items-center gap-6 md:flex-row md:items-start md:gap-10">
         <ReportRing progress={progress} />
-        <div className="flex-1">
+        <div className="w-full flex-1">
           <h3
-            className="font-display font-bold leading-tight tracking-[-0.025em] text-[#13201A]"
+            className="m-0 font-display font-bold leading-tight tracking-[-0.025em] text-[#13201A]"
             style={{ fontSize: "clamp(22px, 3vw, 28px)" }}
           >
-            Compiling your visibility score
+            Your report will include
           </h3>
           <div className="mt-4 grid gap-2">
-            {[
-              "Overall visibility grade",
-              "Google + Maps breakdown",
-              "AI search citation rate",
-              "Competitor benchmark",
-              "Top 3 fixes we'd make first",
-            ].map((t, i) => (
-              <AnimatedCheck key={t} label={t} delaySec={0.1 + i * 0.35} />
+            {REPORT_CONTENTS.map((t, i) => (
+              <AnimatedCheck key={t} label={t} delaySec={0.1 + i * 0.3} />
             ))}
           </div>
+          <p className="m-0 mt-4 text-[13.5px] leading-[1.5] text-[#6B776F]">
+            A few quick questions next, then it is on its way.
+          </p>
         </div>
       </div>
     </StageCard>
@@ -475,11 +804,13 @@ function DetailRow({
   icon,
   value,
 }: {
-  icon: "pin" | "phone" | "site";
+  icon: "pin" | "phone";
   value: string;
 }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-[#E6EBE4] bg-[#F9FAF7] px-4 py-3">
+    // min-w-0: this row is a grid item, and without it a long address pushes
+    // the row wider than the card instead of wrapping.
+    <div className="flex min-w-0 items-center gap-3 rounded-xl border border-[#E6EBE4] bg-[#F9FAF7] px-4 py-3">
       <span className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-[#E3EEE4] text-[#2E6B47]">
         {icon === "pin" && (
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -502,40 +833,10 @@ function DetailRow({
             />
           </svg>
         )}
-        {icon === "site" && (
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
-            <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" stroke="currentColor" strokeWidth="1.8" />
-          </svg>
-        )}
       </span>
-      <p className="min-w-0 flex-1 truncate text-[14.5px] text-[#13201A]">{value}</p>
-    </div>
-  );
-}
-
-function StarRow({ fillPercent }: { fillPercent: number }) {
-  return (
-    <div className="relative inline-flex">
-      <StarIcons color="rgba(19,32,26,0.1)" />
-      <div
-        className="absolute inset-y-0 left-0 overflow-hidden"
-        style={{ width: `${fillPercent}%` }}
-      >
-        <StarIcons color="#F4B942" />
-      </div>
-    </div>
-  );
-}
-
-function StarIcons({ color }: { color: string }) {
-  return (
-    <div className="flex items-center gap-1">
-      {[0, 1, 2, 3, 4].map((i) => (
-        <svg key={i} width="28" height="28" viewBox="0 0 24 24" fill={color} aria-hidden="true">
-          <path d="M12 2l3.09 6.26 6.91 1-5 4.87 1.18 6.88L12 17.77l-6.18 3.24L7 14.13l-5-4.87 6.91-1z" />
-        </svg>
-      ))}
+      <p className="m-0 min-w-0 flex-1 text-[14.5px] leading-[1.4] text-[#13201A] [overflow-wrap:anywhere]">
+        {value}
+      </p>
     </div>
   );
 }
@@ -543,10 +844,10 @@ function StarIcons({ color }: { color: string }) {
 function AnimatedCheck({ label, delaySec }: { label: string; delaySec: number }) {
   return (
     <div
-      className="generation-check flex items-center gap-2.5"
+      className="generation-check flex items-start gap-2.5"
       style={{ animationDelay: `${delaySec}s` }}
     >
-      <span className="inline-flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-[#E3EEE4] text-[#2E6B47]">
+      <span className="mt-px inline-flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-[#E3EEE4] text-[#2E6B47]">
         <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
           <path
             d="M2 6.5L5 9.5L10 3.5"
@@ -557,7 +858,7 @@ function AnimatedCheck({ label, delaySec }: { label: string; delaySec: number })
           />
         </svg>
       </span>
-      <span className="text-[14px] text-[#4D5A51] md:text-[14.5px]">{label}</span>
+      <span className="text-[14px] leading-[1.4] text-[#4D5A51] md:text-[14.5px]">{label}</span>
 
       <style jsx>{`
         .generation-check {
@@ -583,146 +884,12 @@ function AnimatedCheck({ label, delaySec }: { label: string; delaySec: number })
   );
 }
 
-function AIToolRow({
-  name,
-  color,
-  delaySec,
-}: {
-  name: string;
-  color: string;
-  delaySec: number;
-}) {
-  const [done, setDone] = useState(false);
-  useEffect(() => {
-    const id = window.setTimeout(() => setDone(true), (delaySec + 0.8) * 1000);
-    return () => window.clearTimeout(id);
-  }, [delaySec]);
-
-  return (
-    <div
-      className="generation-ai-row flex items-center justify-between gap-3 rounded-xl border border-[#E6EBE4] bg-[#F9FAF7] px-4 py-3"
-      style={{ animationDelay: `${delaySec}s` }}
-    >
-      <div className="flex items-center gap-3">
-        <span
-          className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-bold text-white"
-          style={{ background: color }}
-        >
-          {name[0]}
-        </span>
-        <span className="text-[14px] font-semibold text-[#13201A] md:text-[14.5px]">
-          {name}
-        </span>
-      </div>
-
-      {done ? (
-        <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#2E6B47]">
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-            <path
-              d="M2 6.5L5 9.5L10 3.5"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-          Queried
-        </span>
-      ) : (
-        <span className="inline-flex items-center gap-1.5 text-[13px] text-[#6B776F]">
-          <span className="generation-ai-dot inline-flex h-1.5 w-1.5 rounded-full bg-[#2E6B47]" />
-          Querying…
-        </span>
-      )}
-
-      <style jsx>{`
-        .generation-ai-row {
-          opacity: 0;
-          transform: translateY(6px);
-          animation: aiRowIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        @keyframes aiRowIn {
-          to {
-            opacity: 1;
-            transform: none;
-          }
-        }
-        .generation-ai-dot {
-          animation: aiDotPulse 1.1s ease-in-out infinite;
-        }
-        @keyframes aiDotPulse {
-          0%,
-          100% {
-            opacity: 1;
-            transform: scale(1);
-          }
-          50% {
-            opacity: 0.35;
-            transform: scale(0.65);
-          }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .generation-ai-row {
-            opacity: 1;
-            transform: none;
-            animation: none;
-          }
-          .generation-ai-dot {
-            animation: none;
-          }
-        }
-      `}</style>
-    </div>
-  );
-}
-
-function MapGrid() {
-  return (
-    <svg
-      className="absolute inset-0 h-full w-full"
-      viewBox="0 0 400 300"
-      preserveAspectRatio="none"
-      aria-hidden="true"
-    >
-      <defs>
-        <pattern id="map-grid" width="36" height="36" patternUnits="userSpaceOnUse">
-          <path
-            d="M 36 0 L 0 0 0 36"
-            fill="none"
-            stroke="rgba(18,50,34,0.08)"
-            strokeWidth="1"
-          />
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#map-grid)" />
-      <path
-        d="M-20 200 Q 100 140 200 170 T 420 180"
-        stroke="rgba(46,107,71,0.22)"
-        strokeWidth="6"
-        fill="none"
-      />
-      <path
-        d="M-20 80 Q 150 160 300 110 T 420 60"
-        stroke="rgba(46,107,71,0.18)"
-        strokeWidth="4"
-        fill="none"
-      />
-      <path
-        d="M80 -20 Q 120 100 160 180 T 220 320"
-        stroke="rgba(46,107,71,0.12)"
-        strokeWidth="3"
-        fill="none"
-      />
-    </svg>
-  );
-}
-
 function ReportRing({ progress }: { progress: number }) {
   const radius = 54;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference * (1 - Math.min(100, Math.max(0, progress)) / 100);
   return (
-    <div className="relative flex h-32 w-32 items-center justify-center md:h-36 md:w-36">
+    <div className="relative flex h-28 w-28 flex-shrink-0 items-center justify-center md:h-36 md:w-36">
       <svg
         viewBox="0 0 128 128"
         className="h-full w-full -rotate-90"
@@ -752,7 +919,7 @@ function ReportRing({ progress }: { progress: number }) {
       <div className="absolute inset-0 flex items-center justify-center">
         <span
           className="font-display font-bold text-[#13201A]"
-          style={{ fontSize: "32px", letterSpacing: "-0.03em" }}
+          style={{ fontSize: "30px", letterSpacing: "-0.03em" }}
         >
           {Math.round(progress)}%
         </span>
@@ -784,21 +951,4 @@ function useCountUp(target: number, durationMs: number, decimals: number) {
     return () => cancelAnimationFrame(raf);
   }, [target, durationMs, decimals]);
   return value;
-}
-
-function humanizePrimaryType(raw: string | null | undefined): string | null {
-  if (!raw) return null;
-  return raw
-    .replace(/_/g, " ")
-    .replace(/\b\w/g, (c) => c.toLowerCase())
-    .trim();
-}
-
-function formatWebsite(url: string): string {
-  try {
-    const u = new URL(url);
-    return u.host.replace(/^www\./, "") + (u.pathname === "/" ? "" : u.pathname);
-  } catch {
-    return url;
-  }
 }

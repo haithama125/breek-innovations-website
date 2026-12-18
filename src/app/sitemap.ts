@@ -1,9 +1,23 @@
 import type { MetadataRoute } from "next";
-import { INSIGHTS } from "@/lib/insights";
+import { INSIGHTS, INSIGHTS_PATH, insightUrl } from "@/lib/insights";
+import { REPORT_PATH, SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-const SITE_URL = "https://breek-innovations.com";
+// Every public page on the site. A page that is not listed here is either
+// gone (see the redirects in next.config.mjs) or not meant to be indexed.
+
+/** City and industry pages. Each one is a folder under src/app. */
+const LANDING_PAGES = [
+  "social-media-marketing-dmv",
+  "social-media-marketing-washington-dc",
+  "local-marketing-arlington-va",
+  "local-marketing-bethesda-md",
+  "restaurant-marketing-washington-dc",
+  "dental-practice-marketing",
+  "medical-spa-marketing",
+  "home-services-marketing",
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
@@ -16,34 +30,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: `${SITE_URL}/free-ai-visibility-report/`,
+      url: `${SITE_URL}${REPORT_PATH}`,
       lastModified,
       changeFrequency: "weekly",
       priority: 0.95,
     },
-    {
-      url: `${SITE_URL}/google-business-profile-audit/`,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
   ];
 
-  const servicePages: MetadataRoute.Sitemap = [
-    "restaurant-apps",
-    "mobile-app-development",
-    "social-media-marketing-dmv",
-    "geo",
-    "app-marketing-bundle",
-    "website-marketing-bundle",
-    "local-seo-washington-dc",
-    "local-marketing-arlington-va",
-    "local-marketing-bethesda-md",
-    "restaurant-marketing-washington-dc",
-    "dental-practice-marketing",
-    "medical-spa-marketing",
-    "home-services-marketing",
-  ].map((slug) => ({
+  const landingPages: MetadataRoute.Sitemap = LANDING_PAGES.map((slug) => ({
     url: `${SITE_URL}/${slug}/`,
     lastModified,
     changeFrequency: "monthly" as const,
@@ -52,7 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const insightsIndex: MetadataRoute.Sitemap = [
     {
-      url: `${SITE_URL}/insights/`,
+      url: `${SITE_URL}${INSIGHTS_PATH}`,
       lastModified,
       changeFrequency: "weekly",
       priority: 0.75,
@@ -60,8 +54,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const insightPosts: MetadataRoute.Sitemap = INSIGHTS.map((post) => ({
-    url: `${SITE_URL}/insights/${post.slug}/`,
-    lastModified: new Date(post.datePublished),
+    url: insightUrl(post.slug),
+    lastModified: new Date(post.dateModified ?? post.datePublished),
     changeFrequency: "monthly" as const,
     priority: 0.65,
   }));
@@ -89,7 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...corePages,
-    ...servicePages,
+    ...landingPages,
     ...insightsIndex,
     ...insightPosts,
     ...supportPages,

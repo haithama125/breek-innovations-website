@@ -10,91 +10,32 @@ import { Pricing } from "@/components/Pricing";
 import { FinalCTA } from "@/components/FinalCTA";
 import { Footer } from "@/components/Footer";
 import { RevealObserver } from "@/components/RevealObserver";
+import { SERVICES } from "@/lib/services";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
-const SITE_URL = "https://breek-innovations.com";
-
+// Services only, no prices: plan pricing is not final (see src/lib/plans.ts),
+// so nothing here may carry a price, a price range or a setup fee.
 const PROFESSIONAL_SERVICE_JSONLD = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "@id": `${SITE_URL}/#service`,
-  name: "Breek Innovations",
+  name: SITE_NAME,
   url: SITE_URL,
-  description:
-    "Local marketing system for owner-run businesses — get found on Google, Google Maps and AI search (ChatGPT, Perplexity, Gemini, Google AI Overviews), run paid campaigns, and see revenue in one operations dashboard.",
+  description: SITE_DESCRIPTION,
   areaServed: { "@type": "Country", name: "United States" },
-  priceRange: "$600–$2,000/mo",
-  provider: { "@id": `${SITE_URL}/#organization` },
+  parentOrganization: { "@id": `${SITE_URL}/#organization` },
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Local Visibility Package",
-    itemListElement: [
-      {
-        "@type": "Offer",
-        name: "Essentials",
-        price: "600",
-        priceCurrency: "USD",
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: "600",
-          priceCurrency: "USD",
-          referenceQuantity: {
-            "@type": "QuantitativeValue",
-            value: 1,
-            unitCode: "MON",
-          },
-        },
-        description:
-          "Google Business Profile upkeep, 8 monthly social posts, monthly AI visibility check, and a core operations dashboard.",
-        itemOffered: {
-          "@type": "Service",
-          name: "Essentials local visibility plan",
-        },
+    name: "Social media marketing services",
+    itemListElement: SERVICES.map((service) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: service.name,
+        description: service.body,
+        provider: { "@id": `${SITE_URL}/#organization` },
       },
-      {
-        "@type": "Offer",
-        name: "Growth",
-        price: "1200",
-        priceCurrency: "USD",
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: "1200",
-          priceCurrency: "USD",
-          referenceQuantity: {
-            "@type": "QuantitativeValue",
-            value: 1,
-            unitCode: "MON",
-          },
-        },
-        description:
-          "Everything in Essentials plus Meta ads management, AI-ready local articles, competitor watch, and a monthly 45-minute strategy call.",
-        itemOffered: {
-          "@type": "Service",
-          name: "Growth local marketing plan",
-        },
-      },
-      {
-        "@type": "Offer",
-        name: "Powerhouse",
-        price: "2000",
-        priceCurrency: "USD",
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: "2000",
-          priceCurrency: "USD",
-          referenceQuantity: {
-            "@type": "QuantitativeValue",
-            value: 1,
-            unitCode: "MON",
-          },
-        },
-        description:
-          "Everything in Growth plus Google ads, email/SMS campaigns, a quarterly growth plan, and an AI assistant that knows your business.",
-        itemOffered: {
-          "@type": "Service",
-          name: "Powerhouse marketing + operations plan",
-        },
-      },
-    ],
+    })),
   },
 };
 

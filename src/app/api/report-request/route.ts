@@ -1,4 +1,8 @@
 import { NextResponse, after } from "next/server";
+import {
+  isPostingFrequencyId,
+  isVideoHabitId,
+} from "@/lib/report/contract";
 import { generateAndSendReport } from "@/lib/report/generate";
 
 export const runtime = "nodejs";
@@ -13,8 +17,23 @@ const REQUIRED_FIELDS = [
   "challenge",
 ] as const;
 
+const SOCIAL_HANDLE_MAX = 200;
+
 function isValidEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+/**
+ * The handle is optional and free text. Keep it to one tidy line, and drop
+ * anything that is not a string rather than rejecting the request.
+ */
+function cleanSocialHandle(value: unknown): string {
+  if (typeof value !== "string") return "";
+  return value
+    .replace(/[\u0000-\u001F\u007F]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, SOCIAL_HANDLE_MAX);
 }
 
 export async function POST(request: Request) {
@@ -22,6 +41,9 @@ export async function POST(request: Request) {
   try {
     payload = await request.json();
   } catch {
+    return NextResponse.json({ ok: false, error: "Invalid JSON" }, { status: 400 });
+  }
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
     return NextResponse.json({ ok: false, error: "Invalid JSON" }, { status: 400 });
   }
 
@@ -44,6 +66,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Invalid email" }, { status: 400 });
   }
 
+  // The three social fields are new and optional. Older cached pages do not
+  // send them, and an unknown value is dropped, never a 400: the report is
+  // still made, with a middle assumption and a lower-confidence note.
+  const postingFrequency = isPostingFrequencyId(payload.postingFrequency)
+    ? payload.postingFrequency
+    : undefined;
+  const videoHabit = isVideoHabitId(payload.videoHabit)
+    ? payload.videoHabit
+    : undefined;
+
   const record = {
     businessName: String(payload.businessName).trim(),
     name: String(payload.name).trim(),
@@ -57,6 +89,9 @@ export async function POST(request: Request) {
     placeAddress: typeof payload.placeAddress === "string" ? payload.placeAddress : "",
     receivedAt: new Date().toISOString(),
     userAgent: request.headers.get("user-agent") ?? "",
+    socialHandle: cleanSocialHandle(payload.socialHandle),
+    postingFrequency: postingFrequency ?? "",
+    videoHabit: videoHabit ?? "",
   };
 
   const webhook = process.env.REPORT_WEBHOOK_URL;
@@ -83,6 +118,10 @@ export async function POST(request: Request) {
       role: record.role,
       challenge: record.challenge,
       placeId: record.placeId,
+      placeAddress: record.placeAddress,
+      socialHandle: record.socialHandle,
+      postingFrequency,
+      videoHabit,
     });
   });
 

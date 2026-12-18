@@ -1,32 +1,34 @@
 import type { Metadata } from "next";
 import { LeadLanding } from "@/components/LeadLanding";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
-const SITE_URL = "https://breek-innovations.com";
 const PAGE_URL = `${SITE_URL}/dental-practice-marketing/`;
-const TITLE =
-  "Dental practice marketing agency — Google, Maps and AI visibility that fills chairs";
+const TITLE = "Social media marketing for dental practices";
 const DESCRIPTION =
-  "Dental practice marketing for independent practices. We handle Google Business Profile, Maps rank, AI search visibility (ChatGPT, Perplexity, Google AI Overviews), review growth, and ads — with a dashboard that shows which channels brought new patients. One service, three tiers.";
+  "Social media marketing for independent dental practices. Short-form video that shows your team and makes a first visit feel easy, pages that stay active, and Instagram and Facebook ads aimed at people who live near your office.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords: [
+    "social media marketing for dental practices",
+    "dental social media marketing",
     "dental practice marketing agency",
-    "dental SEO",
-    "dentist Google Business Profile optimization",
-    "dental marketing dashboard",
-    "new patient marketing dental",
-    "cosmetic dentistry SEO",
-    "orthodontist local SEO",
-    "pediatric dentist marketing",
+    "dentist Instagram marketing",
+    "dental Reels and TikTok",
+    "social media management for dentists",
+    "dental practice video content",
+    "Instagram and Facebook ads for dentists",
   ],
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: `${TITLE} | Breek Innovations`,
+    title: `${TITLE} | ${SITE_NAME}`,
     description: DESCRIPTION,
     url: PAGE_URL,
+    siteName: SITE_NAME,
     type: "website",
+    locale: "en_US",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: TITLE }],
   },
 };
 
@@ -34,102 +36,106 @@ export default function Page() {
   return (
     <LeadLanding
       eyebrow="For independent dental practices"
-      h1="Dental marketing that"
-      h1Accent="brings new patients, not just impressions."
-      subhead="A dental practice with 80 new patients a month doesn't need more ads — it needs the right ones. We run the Google, Maps, AI and paid system that puts you in front of patients ready to book, and a dashboard that shows the exact cost per new patient."
+      h1="Dental social media that makes"
+      h1Accent="the first visit feel easy."
+      subhead="A lot of people put off the dentist because they are nervous, not because they cannot find one. We film you, your team and your office, so a new patient feels like they already know you before they book."
       heroSource="dental-marketing"
       sections={[
         {
-          heading: "Where new patients actually come from.",
+          eyebrow: "Content",
+          heading: "What a dental practice should post.",
           intro:
-            "The dentist-marketing industry sells one answer: more Google ads. That's wrong for most practices. Here's the real breakdown of where owner-run practices get their new patients in 2026.",
+            "Nobody follows a dentist for stock photos of teeth. People watch content that answers their questions and shows them who will be looking after them.",
           bullets: [
             {
-              title: "Google + Maps (45–55%)",
-              body: "GBP optimization, Maps rank, review growth, and the dental-specific service list Google actually weights. The single biggest lever for most practices.",
+              title: "Meet the dentist",
+              body: "A short video of you saying hello and explaining how a first visit goes. Patients pick a person, not a logo, and this is the clip they watch before they call.",
             },
             {
-              title: "AI tools and \"best dentist near me\" (growing fast)",
-              body: "Patients increasingly ask ChatGPT, Perplexity or Google's AI Overviews. These tools weight credentials, review patterns and website clarity differently than Google. We tune for all three.",
+              title: "The questions you answer all day",
+              body: "Does whitening hurt? When should a child first come in? What happens at a cleaning? Each answer is a short video, and a reason for someone to trust you.",
             },
             {
-              title: "Referrals (still big)",
-              body: "GBP is also a referral destination — when a patient refers you, the friend Googles you before calling. A clean profile closes the referral loop.",
+              title: "The office and the team",
+              body: "The front desk, the hygienists, the room itself. Showing the place takes away the unknown, and the unknown is a big part of the nerves.",
             },
             {
-              title: "Insurance plan queries",
-              body: "Half of new-patient Googles include an insurance plan name. If your GBP, site, and directory listings don't surface the plans you accept, you're invisible to that whole cohort.",
+              title: "Results, with permission",
+              body: "A finished smile is some of the strongest content a practice has. It only goes out when the patient has given written permission and you have approved the post.",
             },
           ],
         },
         {
-          heading: "The dental-specific setup we run in month one.",
+          eyebrow: "How we work",
+          heading: "Built around how a practice runs.",
           bullets: [
             {
-              title: "Service list tuned for insurance + procedure",
-              body: "We map your service list to the exact phrases insurance networks and procedure-level searches use. \"Pediatric dentistry\" vs \"children's dentist\" vs \"family dentist\" — all three matter, all three get coded correctly.",
+              title: "You stay with your patients",
+              body: "We plan the ideas and come to the office to film, so content does not become one more job for your front desk. You approve a monthly content calendar in a few minutes.",
             },
             {
-              title: "Review ask automation",
-              body: "We trigger review asks after specific procedure types (cleanings, cosmetic cases, first-visit experiences) — not blanket. Response rates double, and the reviews read more like referrals.",
+              title: "Patient privacy comes first",
+              body: "You decide who and what can be filmed. No patient appears in a post without written permission, and a question about someone's own care gets pointed to your office, not answered in public.",
             },
             {
-              title: "AI-ready expertise content",
-              body: "Your About and Services pages get rewritten in the format AI tools cite from: credentials cited by source, procedures described plainly, FAQs structured as questions. GEO for dental is one of the highest-ROI content pivots we do.",
-            },
-            {
-              title: "Before-and-after photo governance",
-              body: "HIPAA-safe handling, correct alt text and ADA compliance, and tagging for the procedure categories that drive the highest-value new patients. Most practices either skip B&A entirely or do it wrong.",
-            },
-          ],
-        },
-        {
-          heading: "The dashboard dentists actually use.",
-          bullets: [
-            {
-              title: "Cost per new patient",
-              body: "Every ad dollar, every review reply, every post — tied to the new patient it produced. If your Meta ads are cheaper per patient than your Google ads, we shift. No guessing.",
-            },
-            {
-              title: "Chair utilization by provider",
-              body: "Growth plans and up include integration with Dentrix, Eaglesoft or Open Dental so the dashboard can show which marketing channel feeds which provider's schedule.",
-            },
-            {
-              title: "Insurance-plan mix",
-              body: "If 60% of inbound calls ask about a plan you don't take, you need a credentialing conversation — not another ad. The dashboard surfaces the mismatch.",
+              title: "Ads aimed at people nearby",
+              body: "Instagram and Facebook ads built from your best posts and aimed at people who live close enough to become patients. You set the budget and pay for it directly.",
             },
           ],
         },
       ]}
       midCta={{
-        heading: "Run the audit first — then decide if we're the fit.",
-        body: "Free, scored AI visibility report tailored for dental practices. See where you stand on Google, Maps and the AI tools patients are asking — in 5 minutes.",
+        heading: "See how much of your local audience your practice may be missing.",
       }}
+      faqHeading="Questions dentists ask us."
       faqs={[
         {
-          q: "Do you work with dental DSOs or just independent practices?",
-          a: "Both. Multi-location practices (2–10 offices) are a sweet spot. For DSOs with 20+ locations we'll scope a custom plan — the base pricing is per-location.",
+          q: "Is social media worth it for a dental practice?",
+          a: "It does a specific job: it lets people see who you are before they book. Many people look at a practice's Instagram or Facebook before they call, and an active page with real faces makes that call easier. It does not replace word of mouth. It makes word of mouth easier to act on.",
         },
         {
-          q: "How do you handle HIPAA when running ads and photos?",
-          a: "Signed BAA, HIPAA-safe form submissions (we never pass PHI to Meta or Google), and a before-and-after photo workflow with documented patient consent. We've done this across multiple practices — not our first rodeo.",
+          q: "How do you handle patient privacy?",
+          a: "You decide who and what can be filmed. No patient appears in a video or photo without written permission, and you approve the content calendar before anything is posted. Most of what we make does not need patients at all: the team, the office, and you answering common questions. We are a marketing team, not a compliance advisor, so your own privacy policies always come first.",
         },
         {
-          q: "I already have an agency that only does Google Ads. Why switch?",
-          a: "If ads are their only play, you're leaving the organic, GEO, review and dashboard sides on the table — which is where most dental growth actually comes from. We'll audit your current setup for free and tell you if we'd meaningfully improve it.",
+          q: "Our team is camera shy. Will this still work?",
+          a: "Yes. We plan simple ideas and do the filming and editing, and nobody has to dance. One or two people who are comfortable on camera is enough to start.",
         },
         {
-          q: "How soon will I see new patients?",
-          a: "Paid campaigns produce leads in the first week. Organic + Maps rank changes at 30–60 days. GEO (AI citation rate) tends to lag by 60–90 days. The dashboard tracks all three from day one so you're not flying blind.",
+          q: "We have more than one office. Can you cover all of them?",
+          a: "Yes. Tell us on the first call how many offices you have and we will talk through how a plan would cover them.",
         },
         {
-          q: "Do you handle website design?",
-          a: "On our Website + Marketing bundle, yes. If your existing site converts well we'll leave it alone and just tune the content. If it's hurting you, we'll tell you — and offer the rebuild only if you want it.",
+          q: "How soon will we see new patients?",
+          a: "It depends on where you are starting and how often we can film, so we will not promise a number or a date. What tends to move first is what you can see yourself: your pages are active, and views and reach start to pick up. Messages, calls and bookings tend to follow once people nearby have seen you a few times.",
+        },
+        {
+          q: "Is there a contract?",
+          a: "There is a 3-month minimum on all plans. After that it is month-to-month, and you can cancel with 30 days notice. You own your accounts and your content the whole time.",
+        },
+      ]}
+      relatedHeading="More industries we work with."
+      related={[
+        {
+          href: "/medical-spa-marketing/",
+          label: "Med spas",
+          note: "Social media that turns watching a treatment into booking a consult.",
+        },
+        {
+          href: "/home-services-marketing/",
+          label: "Home services",
+          note: "For HVAC, plumbing, electrical, roofing and remodeling businesses.",
+        },
+        {
+          href: "/social-media-marketing-dmv/",
+          label: "DC, Maryland and Virginia",
+          note: "How we work with local businesses across the DMV.",
         },
       ]}
       pageUrl={PAGE_URL}
-      serviceName="Dental practice marketing agency"
+      serviceName="Social media marketing for dental practices"
       serviceDescription={DESCRIPTION}
+      audienceType="Independent dental practices"
     />
   );
 }

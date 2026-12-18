@@ -1,165 +1,151 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { LeadLanding } from "@/components/LeadLanding";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
-const SITE_URL = "https://breek-innovations.com";
 const PAGE_URL = `${SITE_URL}/restaurant-marketing-washington-dc/`;
-const TITLE =
-  "Restaurant marketing agency in Washington, DC — fill tables, not feeds";
+const TITLE = "Restaurant social media marketing in Washington, DC";
 const DESCRIPTION =
-  "DC restaurant marketing that fills tables on slow nights. Google and Maps visibility, AI search (\"best restaurant near me\"), Instagram + Reels, and a dashboard showing which campaigns actually brought covers — not just impressions. Built for DC independent operators.";
+  "Social media marketing for independent restaurants in Washington, DC. We film your food and your room, post every week, reply to comments and messages, and run Instagram and Facebook ads aimed at people nearby, so more of them book, order and walk in.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords: [
+    "restaurant social media marketing Washington DC",
     "restaurant marketing agency DC",
-    "Washington DC restaurant SEO",
-    "DC restaurant Google Business Profile",
-    "restaurant local SEO DC",
     "DC restaurant Instagram marketing",
-    "DMV restaurant marketing",
-    "independent restaurant marketing DC",
-    "restaurant AI visibility",
+    "restaurant TikTok marketing DC",
+    "restaurant Reels Washington DC",
+    "social media management for restaurants DC",
+    "food video for restaurants DC",
+    "Instagram and Facebook ads for restaurants DC",
   ],
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: `${TITLE} | Breek Innovations`,
+    title: `${TITLE} | ${SITE_NAME}`,
     description: DESCRIPTION,
     url: PAGE_URL,
+    siteName: SITE_NAME,
     type: "website",
+    locale: "en_US",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: TITLE }],
   },
-};
-
-const DC_REST_SERVICE_JSONLD = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "Breek Innovations — Washington DC restaurant marketing",
-  url: PAGE_URL,
-  description: DESCRIPTION,
-  priceRange: "$600–$2,000/mo",
-  provider: { "@id": `${SITE_URL}/#organization` },
-  areaServed: [
-    { "@type": "AdministrativeArea", name: "Washington, D.C." },
-    { "@type": "City", name: "H Street Corridor, Washington DC" },
-    { "@type": "City", name: "Shaw, Washington DC" },
-    { "@type": "City", name: "14th Street Corridor, Washington DC" },
-    { "@type": "City", name: "Georgetown, Washington DC" },
-    { "@type": "City", name: "Dupont Circle, Washington DC" },
-    { "@type": "City", name: "Adams Morgan, Washington DC" },
-  ],
 };
 
 export default function Page() {
   return (
-    <>
-      <LeadLanding
-        eyebrow="For independent DC restaurants"
-        h1="DC restaurant marketing that"
-        h1Accent="fills tables, not feeds."
-        subhead="Reach, impressions and engagement don't pay rent. Covers do. We run the Google, Maps, AI search and social system that brings hungry locals in — and a dashboard that proves which campaign filled which seat."
-        heroSource="dc-restaurant"
-        sections={[
-          {
-            heading: "Where DC diners actually find restaurants in 2026.",
-            intro:
-              "If you're only optimizing for Google, you're fighting over 40% of the traffic. The other 60% starts on Instagram, TikTok, ChatGPT or Perplexity. We run all of them.",
-            bullets: [
-              {
-                title: "Google + Maps (still ~40%)",
-                body: "GBP, Maps, Posts, review ask flow, menu uploads tied to the top-searched dishes in your category. The baseline every restaurant should nail first.",
-              },
-              {
-                title: "AI tools (fastest-growing cohort)",
-                body: "\"Best brunch near Logan Circle?\" is being asked of ChatGPT, Perplexity, Gemini, Claude and Google AI Overviews a few hundred thousand times a month in DC. You want your name in the answer.",
-              },
-              {
-                title: "Instagram + TikTok",
-                body: "DC diners discover ~25% of new restaurants on Reels and TikTok. We run 12–20 posts and 2–4 Reels a month, each tagged to a goal (awareness, reservation, review ask) so the dashboard shows which ones filled tables.",
-              },
-              {
-                title: "Review platforms (Yelp, TripAdvisor, OpenTable)",
-                body: "We don't let these go stale. Fresh photos, replies within 24 hours, menu sync — all handled.",
-              },
-            ],
-          },
-          {
-            heading: "The DC-specific restaurant playbook.",
-            bullets: [
-              {
-                title: "Happy hour is a search term",
-                body: "DC Googles \"happy hour near me\" 4x more than any comparable city. GBP attributes, posts and site content should treat it like a product line — because it is.",
-              },
-              {
-                title: "Lunch-rush service radius",
-                body: "Weekday 11:30–1:30 is a different search game than Friday night. We tune ad schedules and GBP Posts to ride the shift instead of averaging across it.",
-              },
-              {
-                title: "Reservation platform choice matters for rank",
-                body: "OpenTable vs Resy vs SevenRooms affects how often you show up in AI tools. We advise on the pick and make sure your GBP reservation link points to the one you want to grow.",
-              },
-              {
-                title: "Review patterns by neighborhood",
-                body: "Georgetown diners write different reviews than H Street diners. The ask timing, format and reply style should match. Templates don't work.",
-              },
-            ],
-          },
-          {
-            heading: "The dashboard a restaurant actually needs.",
-            bullets: [
-              {
-                title: "Covers tied to channel",
-                body: "A reservation isn't a reservation — it was caused by a Reel, a review reply, a Google Post, or an ad. The dashboard shows which, so you know what to double down on.",
-              },
-              {
-                title: "Slow-night radar",
-                body: "Tuesday 7pm empty two weeks in a row? The dashboard flags it before you do, and we trigger the paid push or the targeted post that fills it.",
-              },
-              {
-                title: "Cost per cover, not cost per click",
-                body: "Every ad dollar maps to a cover, not to a vanity metric. If a campaign's cost per cover exceeds the menu margin, we pause it.",
-              },
-            ],
-          },
-        ]}
-        midCta={{
-          heading: "See your restaurant's DC visibility score today.",
-          body: "Free report. 5 minutes. Scored breakdown of how you show up on Google, Maps and the five AI tools your diners ask — plus the three fixes we'd make this week.",
-        }}
-        faqs={[
-          {
-            q: "Do you handle photography and video, or do I?",
-            a: "Powerhouse plans include scheduled on-site shoots. Growth and Essentials rely on your existing library plus user-generated content we source from tagged posts. Most restaurants have more than enough content — it's just not working for them.",
-          },
-          {
-            q: "I already use OpenTable/Resy. Do you integrate with it?",
-            a: "Yes. The dashboard pulls reservation data from OpenTable, Resy or SevenRooms so you can see covers alongside ad spend and social performance — not in three different tabs.",
-          },
-          {
-            q: "How do you handle a chef change or menu refresh?",
-            a: "Fast. GBP, site, listings, AI-ready content and photo updates all get coordinated in one week. We've shipped this for restaurants doing full relaunches without losing rank.",
-          },
-          {
-            q: "Are you familiar with RAMW, DC chamber, and the neighborhood BIDs?",
-            a: "Yes. The DC restaurant ecosystem has a specific link-building and press playbook — Restaurant Association of Metropolitan Washington, individual BIDs, neighborhood press. We use them.",
-          },
-          {
-            q: "What's the fastest signal this is working?",
-            a: "Call volume and map views shift in the first 2 weeks. Review flow picks up in week 2–3. Organic rank changes at 30–60 days. The dashboard shows all three from day one.",
-          },
-        ]}
-        pageUrl={PAGE_URL}
-        serviceName="Washington DC restaurant marketing agency"
-        serviceDescription={DESCRIPTION}
-      />
-      <Script
-        id="ld-dc-restaurant-service"
-        type="application/ld+json"
-        strategy="beforeInteractive"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(DC_REST_SERVICE_JSONLD),
-        }}
-      />
-    </>
+    <LeadLanding
+      eyebrow="For independent DC restaurants"
+      h1="DC restaurant social media that"
+      h1Accent="fills tables, not just feeds."
+      subhead="People decide where to eat with their phone in their hand. We film your food, your room and your people, post it every week, and aim it at diners near you, so a view turns into a booking, an order or a walk-in."
+      heroSource="dc-restaurant"
+      sections={[
+        {
+          eyebrow: "Content",
+          heading: "What makes people stop, watch and book.",
+          intro:
+            "Food is easy to film badly. This is the content we plan for a restaurant, shot in your kitchen and your dining room.",
+          bullets: [
+            {
+              title: "The dish, being made",
+              body: "The pour, the sear, the plate landing on the pass. A short video of food being made is the kind of clip people watch to the end and send to the friend who picks the restaurant.",
+            },
+            {
+              title: "The room on a good night",
+              body: "People are choosing a night out, not only a plate. We show the room full, the bar busy and the patio when the weather turns, so they can picture themselves there.",
+            },
+            {
+              title: "The people behind it",
+              body: "Your chef, your bartender, the owner who is there every night. An independent restaurant has what a chain does not: real people with a story.",
+            },
+            {
+              title: "What is on this week",
+              body: "Specials, a new menu, happy hour, brunch, a private room. We turn what is happening this week into posts, so regulars have a reason to come back.",
+            },
+          ],
+        },
+        {
+          eyebrow: "Washington, DC",
+          heading: "Made for how DC eats out.",
+          bullets: [
+            {
+              title: "Name the neighborhood",
+              body: "Shaw, H Street, Capitol Hill, Georgetown, Adams Morgan. DC diners think in neighborhoods, so your captions and videos say where you are.",
+            },
+            {
+              title: "Fill the slow nights",
+              body: "A quiet Tuesday is a content brief. We plan posts, and ads on Instagram and Facebook, around the nights and hours you want fuller, aimed at people close enough to come.",
+            },
+            {
+              title: "Answer the messages",
+              body: "Do you take walk-ins? Is there a vegan option? Can you seat twelve? Those questions arrive as comments and DMs, and a slow answer can cost you the table. We reply for you.",
+            },
+          ],
+        },
+      ]}
+      midCta={{
+        heading: "See how much of your local audience your restaurant may be missing.",
+      }}
+      faqHeading="Questions restaurant owners ask us."
+      faqs={[
+        {
+          q: "Do you film at the restaurant?",
+          a: "Yes. We plan the ideas, come to the restaurant to shoot, then edit and caption. How often we film on site depends on your plan.",
+        },
+        {
+          q: "Will filming get in the way of service?",
+          a: "We plan shoots with you ahead of time, around the hours that suit you, for example before doors open or on a quiet afternoon. You approve the content calendar before anything goes out.",
+        },
+        {
+          q: "Can you promote events, specials and a new menu?",
+          a: "Yes. Tell us what is coming and it goes into that month's content calendar. For something with a date, like a holiday menu, we can run Instagram and Facebook ads behind it too. Ad spend is separate from your plan and you pay for it directly.",
+        },
+        {
+          q: "Do ads on Instagram and Facebook work for a restaurant?",
+          a: "They can, when they are built from content that already works and aimed at people close enough to visit. We build ads from your best posts and aim them at the neighborhoods around you. You set the budget, and your monthly report shows what the ads brought in. We will not promise a number of bookings.",
+        },
+        {
+          q: "How will I know it is bringing people in?",
+          a: "Each month you get a clear report on views, reach, followers and enquiries, plus a call to decide what to make more of. Views and reach tend to move first. Bookings, orders and walk-ins tend to follow once people nearby have seen you a few times.",
+        },
+        {
+          q: "Is there a contract?",
+          a: "There is a 3-month minimum on all plans. After that it is month-to-month, and you can cancel with 30 days notice. You own your accounts and your content the whole time.",
+        },
+      ]}
+      relatedHeading="More for DC businesses."
+      related={[
+        {
+          href: "/social-media-marketing-washington-dc/",
+          label: "Washington, DC",
+          note: "Social media for every kind of owner-run business in the District.",
+        },
+        {
+          href: "/social-media-marketing-dmv/",
+          label: "The whole DMV",
+          note: "For restaurants with guests, or locations, across DC, Maryland and Virginia.",
+        },
+        {
+          href: "/insights/local-ad-spend-1200-meta-restaurant/",
+          label: "Ad budgets for restaurants",
+          note: "Our guide to what a monthly Instagram and Facebook ad budget buys a restaurant.",
+        },
+      ]}
+      pageUrl={PAGE_URL}
+      serviceName="Social media marketing for Washington, DC restaurants"
+      serviceDescription={DESCRIPTION}
+      audienceType="Independent restaurants"
+      areaServed={[
+        { type: "City", name: "Washington, DC" },
+        { type: "Place", name: "Shaw, Washington, DC" },
+        { type: "Place", name: "H Street Corridor, Washington, DC" },
+        { type: "Place", name: "14th Street Corridor, Washington, DC" },
+        { type: "Place", name: "Capitol Hill, Washington, DC" },
+        { type: "Place", name: "Georgetown, Washington, DC" },
+        { type: "Place", name: "Dupont Circle, Washington, DC" },
+        { type: "Place", name: "Adams Morgan, Washington, DC" },
+      ]}
+    />
   );
 }

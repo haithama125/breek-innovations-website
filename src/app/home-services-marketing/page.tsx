@@ -1,141 +1,171 @@
 import type { Metadata } from "next";
 import { LeadLanding } from "@/components/LeadLanding";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
-const SITE_URL = "https://breek-innovations.com";
 const PAGE_URL = `${SITE_URL}/home-services-marketing/`;
-const TITLE =
-  "Home services marketing agency — HVAC, plumbing, electrical, roofing local SEO";
+const TITLE = "Social media marketing for home service businesses";
 const DESCRIPTION =
-  "Home services marketing for independent HVAC, plumbing, electrical, roofing and contracting businesses. Google Business Profile, Maps rank, Local Services Ads, AI visibility, and a dashboard that shows cost per booked job. Built for service-area businesses.";
+  "Social media marketing for HVAC, plumbing, electrical, roofing and remodeling businesses. Before and after videos of real jobs, your crew on camera, weekly posting, and Instagram and Facebook ads aimed at the neighborhoods you serve.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords: [
+    "social media marketing for home services",
     "home services marketing agency",
-    "HVAC marketing agency",
-    "plumbing local SEO",
-    "electrician marketing",
-    "roofing marketing agency",
-    "service area business SEO",
-    "Local Services Ads management",
-    "contractor marketing agency",
+    "HVAC social media marketing",
+    "plumber social media marketing",
+    "electrician social media marketing",
+    "roofing social media marketing",
+    "contractor Reels and TikTok",
+    "Facebook and Instagram ads for contractors",
   ],
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: `${TITLE} | Breek Innovations`,
+    title: `${TITLE} | ${SITE_NAME}`,
     description: DESCRIPTION,
     url: PAGE_URL,
+    siteName: SITE_NAME,
     type: "website",
+    locale: "en_US",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: TITLE }],
   },
 };
 
 export default function Page() {
   return (
     <LeadLanding
-      eyebrow="For independent home services businesses"
-      h1="Home services marketing that"
-      h1Accent="books jobs, not just leads."
-      subhead="HVAC, plumbing, electrical, roofing, remodeling — service-area businesses have different search behavior than storefronts. Emergency vs. planned, same-day vs. quote-later, priced-online vs. estimate-only. We run the full system, tuned for your job economics."
+      eyebrow="For HVAC, plumbing, electrical, roofing and remodeling"
+      h1="Home services social media that makes you"
+      h1Accent="the name they already know."
+      subhead="Nobody scrolls Instagram looking for an emergency plumber. But when the water heater goes, people call the company they have already seen doing good work nearby. We film your jobs and your crew, and keep you in front of homeowners in your area."
       heroSource="home-services"
       sections={[
         {
-          heading: "The five channels every home services business needs.",
+          eyebrow: "Content",
+          heading: "What a home service business should post.",
+          intro:
+            "You finish work worth showing every day. Most of it never gets filmed. This is what we plan and shoot.",
           bullets: [
             {
-              title: "Google Business Profile + Maps",
-              body: "Service-area businesses rank differently than storefronts. We set the service area by ZIP, tune service list to the exact repair/install categories Google weights, and keep the Posts cadence that owner-run shops consistently skip.",
+              title: "Before and after",
+              body: "The old panel and the new one. The bathroom gutted and the bathroom finished. A job done right is the most convincing content you have.",
             },
             {
-              title: "Local Services Ads (Google Guaranteed)",
-              body: "For most trades, LSA is cheaper per booked job than traditional Google Ads. We run both, measure both, and shift budget to whichever is winning that month. On Powerhouse, LSA management is included.",
+              title: "The crew who shows up",
+              body: "People are letting you into their home. A short video of the tech who will knock on the door does more for trust than any slogan.",
             },
             {
-              title: "AI tools (growing fast for \"best X near me\")",
-              body: "ChatGPT and Perplexity are being asked \"best HVAC company near me\" tens of thousands of times a day. Winning requires GBP hygiene, review patterns, and AI-ready site content — not ad spend.",
+              title: "Quick tips that save a call",
+              body: "How to shut off the water. When to change a filter. What that noise from the furnace means. Useful answers get saved and shared, and they make you the expert on the street.",
             },
             {
-              title: "Review flow across Google, Yelp, Nextdoor, Angi",
-              body: "Home services customers check 3+ platforms before calling. We set up the review-ask flow after job completion so new, platform-diverse reviews come in every week.",
-            },
-            {
-              title: "Website content built for \"near me\" and emergency search",
-              body: "Service pages written for both emergency intent (\"24 hour emergency plumber near me\") and planned intent (\"HVAC replacement cost estimate\"). Most home services sites do neither well.",
+              title: "The job, start to finish",
+              body: "An install or a repair cut down to a short video. It shows how you work, and how tidy you leave the place.",
             },
           ],
         },
         {
-          heading: "Trade-specific details we actually get right.",
+          eyebrow: "By trade",
+          heading: "Ideas for your trade.",
           bullets: [
             {
               title: "HVAC",
-              body: "Seasonal search spikes (first heatwave, first freeze) require ad bidding that moves in hours, not weeks. We watch weather forecasts and auto-adjust spend windows accordingly.",
+              body: "The first hot week and the first cold snap are when people think about their system. We plan seasonal tips and tune-up reminders so they go out ahead of both.",
             },
             {
               title: "Plumbing",
-              body: "Emergency jobs are 60% of volume but 30% of search. Winning emergency requires LSA + GBP, not organic. Planned jobs (water heater, repipe) are where organic + AI tools pay off.",
+              body: "A clogged drain cleared or a leak traced makes a video people watch to the end. Add simple how-to tips and they remember you when it is their turn.",
             },
             {
               title: "Electrical",
-              body: "Residential vs commercial have different customer flows and different GBP setups. We handle both in one dashboard with clear per-segment cost per lead.",
+              body: "Panel upgrades, car chargers, new lighting. Clear before and after shots, plus safety tips that homeowners pass on to each other.",
             },
             {
               title: "Roofing",
-              body: "Storm-driven demand spikes require Google Ads automation. Insurance-claim keywords are a separate GBP service list we set up once and lean on for years.",
+              body: "The finished roof from the street, and what storm damage really looks like up close, so homeowners know when it is time to call.",
             },
             {
-              title: "Remodeling / general contracting",
-              body: "Long sales cycle (6–12 weeks). Content marketing and portfolio presentation on-site matter more than ad spend. GEO (AI citation) is disproportionately valuable here.",
+              title: "Remodeling",
+              body: "A kitchen or a bathroom followed from the first day to the reveal. People follow along, and they start to picture their own.",
+            },
+            {
+              title: "Landscaping and outdoor work",
+              body: "A yard, a deck or a patio changes in a way a camera loves. A before and after in one short clip is often all it takes.",
             },
           ],
         },
         {
-          heading: "The dashboard a service-area business actually uses.",
+          eyebrow: "How we work",
+          heading: "Made for a business that works on the road.",
           bullets: [
             {
-              title: "Cost per booked job (not per lead)",
-              body: "A lead that didn't book is a line item, not a win. We integrate with ServiceTitan, Housecall Pro, Jobber or similar so bookings flow back and ad spend maps to revenue.",
+              title: "Filming that fits around the job",
+              body: "Your work happens at other people's houses, so we plan shoot days around real jobs, with the homeowner's permission. Then we edit and caption every clip.",
             },
             {
-              title: "Average job value by channel",
-              body: "LSA leads vs organic vs Meta all have different job sizes. The dashboard shows which channel brings the $8,000 jobs vs the $200 service calls so you can budget by margin.",
+              title: "Ads only where your trucks go",
+              body: "Instagram and Facebook ads can be aimed at the towns and neighborhoods you serve. We build them from your best job videos. You set the budget and pay for it directly.",
             },
             {
-              title: "Technician / crew utilization",
-              body: "If your trucks are at 85% booked, more leads just means more unhappy customers. The dashboard flags utilization before you waste ad spend.",
+              title: "Messages that turn into quotes",
+              body: "A comment asking if you cover their area is a lead. We reply to comments and messages and pass real enquiries on to you, so they turn into calls and booked jobs.",
             },
           ],
         },
       ]}
       midCta={{
-        heading: "See how your service business ranks today.",
-        body: "Free report covering Google, Maps, LSA readiness and AI visibility. Tuned for service-area businesses. 5 minutes.",
+        heading: "See how much of your local audience your business may be missing.",
       }}
+      faqHeading="Questions home service owners ask us."
       faqs={[
         {
-          q: "Do you handle Google Local Services Ads (LSA / Google Guaranteed)?",
-          a: "Yes. On Powerhouse we manage LSA end-to-end. On Growth we set it up and advise, you maintain. On Essentials we skip LSA and focus on organic — happy to recommend an LSA-only partner if that's all you need.",
+          q: "Does social media work for a trade business?",
+          a: "It does a different job from an ad that catches someone in the middle of an emergency. Social media builds the trust that makes people call you first: they have seen your work, your crew and your name in their area. It works best for planned jobs, like installs, replacements and remodels, and for being remembered when something breaks.",
         },
         {
-          q: "I use ServiceTitan / Housecall Pro / Jobber — do you integrate?",
-          a: "Yes on all three. Bookings and job values flow into the dashboard so cost-per-booked-job is based on actual job data, not form submissions.",
+          q: "Our work is in customers' homes. How do you film it?",
+          a: "We plan shoot days around real jobs and only film with the homeowner's permission. No house numbers, and no faces without a yes. Content at your shop, with your trucks and your crew, needs none of that, so there is always something to film.",
         },
         {
-          q: "How fast will I see leads?",
-          a: "LSA produces leads in days once Google Guaranteed background check completes (2–3 weeks). Meta ads produce leads in the first week. Organic + Maps lifts in 30–60 days. GEO lags at 60–90.",
+          q: "Which platforms make sense for us?",
+          a: "Facebook and Instagram first for most home service businesses, because that is where local homeowners tend to be and where the ads run. The same short videos can go out as TikToks and YouTube Shorts so they are seen in more places. Which platforms we run for you depends on your plan.",
         },
         {
-          q: "I'm multi-location / multi-trade — can you handle all of it?",
-          a: "Yes. The dashboard supports per-location and per-trade breakdowns. Pricing is per location after the first. For 10+ locations we'll scope a custom plan.",
+          q: "We are busy in summer and slow in winter. Can the content follow that?",
+          a: "Yes. We plan each month's content calendar with you, so slow-season posts push the work you want more of. Your ad budget is yours to raise or lower, because you pay for it directly.",
         },
         {
-          q: "What about seasonality? My business doubles in summer.",
-          a: "We budget by month and set spend windows that track your actual demand curve, not a flat monthly spend. The dashboard shows when to push and when to pull back.",
+          q: "We cover a wide area and more than one trade. Is that a problem?",
+          a: "No. Tell us on the first call which areas and trades matter most, and we plan the content and aim the ads around those first.",
+        },
+        {
+          q: "Is there a contract?",
+          a: "There is a 3-month minimum on all plans. After that it is month-to-month, and you can cancel with 30 days notice. You own your accounts and your content the whole time.",
+        },
+      ]}
+      relatedHeading="More industries we work with."
+      related={[
+        {
+          href: "/dental-practice-marketing/",
+          label: "Dental practices",
+          note: "Social media that makes a first visit to the dentist feel easy.",
+        },
+        {
+          href: "/medical-spa-marketing/",
+          label: "Med spas",
+          note: "Social media that turns watching a treatment into booking a consult.",
+        },
+        {
+          href: "/social-media-marketing-dmv/",
+          label: "DC, Maryland and Virginia",
+          note: "How we work with local businesses across the DMV.",
         },
       ]}
       pageUrl={PAGE_URL}
-      serviceName="Home services marketing agency"
+      serviceName="Social media marketing for home service businesses"
       serviceDescription={DESCRIPTION}
+      audienceType="Home service businesses: HVAC, plumbing, electrical, roofing and remodeling"
     />
   );
 }

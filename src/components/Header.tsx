@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import { REPORT_CTA_LABEL_LONG } from "@/lib/site";
 import { useReportModal } from "./ReportModal";
 
 const navItems = [
-  { href: "/#services", label: "What you get" },
-  { href: "/#pricing", label: "Pricing" },
+  { href: "/#services", label: "Services" },
   { href: "/#work", label: "Work" },
+  { href: "/#pricing", label: "Plans" },
   { href: "/faq/", label: "FAQ" },
 ];
 
@@ -58,7 +59,7 @@ export function Header() {
             className="pill-dark inline-flex items-center justify-center rounded-full px-4 py-[9px] text-[13.5px] font-semibold md:px-5 md:py-[11px] md:text-[15px]"
           >
             <span className="md:hidden">Free report</span>
-            <span className="hidden md:inline">Get your free report</span>
+            <span className="hidden md:inline">{REPORT_CTA_LABEL_LONG}</span>
           </button>
         </div>
       </div>

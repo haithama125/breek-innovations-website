@@ -1,139 +1,143 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { LeadLanding } from "@/components/LeadLanding";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
-const SITE_URL = "https://breek-innovations.com";
 const PAGE_URL = `${SITE_URL}/local-marketing-bethesda-md/`;
-const TITLE =
-  "Local marketing agency in Bethesda, MD — Google, Maps & AI visibility";
+const TITLE = "Social media marketing for Bethesda, MD businesses";
 const DESCRIPTION =
-  "Bethesda MD local marketing for owner-run businesses — Bethesda Row, Woodmont Triangle, Downtown Bethesda. Google Business Profile, Maps rank, AI search visibility, and an operations dashboard that proves which channels brought customers.";
+  "Social media marketing for owner-run businesses in Bethesda, MD, including Bethesda Row, Woodmont Triangle, Chevy Chase and North Bethesda. Content that earns trust before the first visit, pages that stay active, and Instagram and Facebook ads aimed at nearby customers.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords: [
-    "local marketing agency Bethesda MD",
-    "Bethesda Maryland SEO",
-    "Bethesda Google Business Profile",
-    "Bethesda Row marketing",
-    "Woodmont Triangle marketing",
-    "Montgomery County MD marketing",
-    "Chevy Chase marketing agency",
+    "social media marketing Bethesda MD",
+    "social media agency Bethesda MD",
+    "social media management Bethesda Maryland",
+    "Bethesda Row social media marketing",
+    "Chevy Chase social media marketing",
+    "Instagram marketing Bethesda MD",
+    "social media agency Montgomery County MD",
+    "short-form video Bethesda MD",
   ],
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: `${TITLE} | Breek Innovations`,
+    title: `${TITLE} | ${SITE_NAME}`,
     description: DESCRIPTION,
     url: PAGE_URL,
+    siteName: SITE_NAME,
     type: "website",
+    locale: "en_US",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: TITLE }],
   },
-};
-
-const BETH_SERVICE_JSONLD = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "Breek Innovations — Bethesda MD local marketing",
-  url: PAGE_URL,
-  description: DESCRIPTION,
-  priceRange: "$600–$2,000/mo",
-  provider: { "@id": `${SITE_URL}/#organization` },
-  areaServed: [
-    { "@type": "City", name: "Bethesda, MD" },
-    { "@type": "City", name: "Bethesda Row, MD" },
-    { "@type": "City", name: "Woodmont Triangle, Bethesda MD" },
-    { "@type": "City", name: "Chevy Chase, MD" },
-    { "@type": "City", name: "North Bethesda, MD" },
-    { "@type": "City", name: "Kensington, MD" },
-    { "@type": "AdministrativeArea", name: "Montgomery County, MD" },
-  ],
 };
 
 export default function Page() {
   return (
-    <>
-      <LeadLanding
-        eyebrow="For Bethesda MD owner-run businesses"
-        h1="Bethesda local marketing"
-        h1Accent="built for a high-intent customer base."
-        subhead="Bethesda customers research. They read reviews, compare three options on Google, and ask ChatGPT for a second opinion before they book. The businesses that win here show up credibly on all three surfaces — not just one."
-        heroSource="bethesda-local"
-        sections={[
-          {
-            heading: "Where Bethesda local search is different.",
-            bullets: [
-              {
-                title: "Review quality beats review count",
-                body: "Bethesda customers read the top 3 reviews, not the first 30. A pattern of specific, replied-to, recent reviews outperforms a wall of \"great service!\" from three years ago.",
-              },
-              {
-                title: "Website content is heavily weighted by AI",
-                body: "Bethesda demographics skew toward high ChatGPT/Perplexity usage. Your site content needs to be structured so the AI tools can pull from it confidently — plain text, clear services, cited expertise.",
-              },
-              {
-                title: "Montgomery County-specific listings matter",
-                body: "MoCo has its own local directories, chamber links and school/neighborhood association sites that Google treats as authoritative. Most agencies ignore them.",
-              },
-              {
-                title: "Red Line traffic shapes search times",
-                body: "Bethesda Metro commuter patterns mean lunch and evening search spikes have different shapes than DC proper. Google Posts and ad pacing should match.",
-              },
-            ],
-          },
-          {
-            heading: "What's in the first-month plan for Bethesda owners.",
-            bullets: [
-              {
-                title: "Primary + secondary categories tuned for MoCo",
-                body: "We pick the categories that rank in Montgomery County specifically — they're not always the same as the ones that rank in DC or Virginia.",
-              },
-              {
-                title: "GBP Posts written for high-intent readers",
-                body: "Posts aren't just \"we're open!\" — they're short, credible, service-specific. Bethesda customers skip the noise. Your posts shouldn't be noise.",
-              },
-              {
-                title: "AI citation groundwork",
-                body: "Your site gets an About page, a Services page and (where relevant) a founder/expertise bio rewritten in the format AI tools cite from. This is the single biggest GEO lift for professional services in Bethesda.",
-              },
-              {
-                title: "Review ask automation",
-                body: "Every paid customer gets a single, well-timed review ask — not three. Response rates in Bethesda drop sharply with repeat asks.",
-              },
-            ],
-          },
-        ]}
-        midCta={{
-          heading: "See your Bethesda visibility today.",
-          body: "Enter your business above. In 5 minutes you'll have a one-page report of your Google, Maps and AI visibility — plus the first three fixes we'd make.",
-        }}
-        faqs={[
-          {
-            q: "I have one location in Bethesda and one in DC. Can you handle both?",
-            a: "Yes. Multi-location owners get a single dashboard with per-location breakdowns. The DC playbook and the Bethesda playbook are different, and we run both.",
-          },
-          {
-            q: "I'm in a professional services practice (law, dental, medical). Does the same approach work?",
-            a: "Yes, with industry-specific tuning. Bethesda professional services need credential-forward content and a specific review strategy because the customer base verifies more heavily. We've handled it.",
-          },
-          {
-            q: "Do you work with Chevy Chase and North Bethesda too?",
-            a: "Yes. The service-area setup covers the full Red Line corridor and Chevy Chase on both the MD and DC sides — plus Kensington and the Pike District.",
-          },
-          {
-            q: "What's the fastest signal I'll see this is working?",
-            a: "GBP rank changes in 30–60 days. Review flow starts in week 2. The dashboard is live from day one, so you'll see call volume and map views shift before organic rank catches up.",
-          },
-        ]}
-        pageUrl={PAGE_URL}
-        serviceName="Bethesda MD local marketing agency"
-        serviceDescription={DESCRIPTION}
-      />
-      <Script
-        id="ld-bethesda-service"
-        type="application/ld+json"
-        strategy="beforeInteractive"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(BETH_SERVICE_JSONLD) }}
-      />
-    </>
+    <LeadLanding
+      eyebrow="For owner-run businesses in Bethesda, MD"
+      h1="Bethesda social media that"
+      h1Accent="earns trust before the first visit."
+      subhead="People in Bethesda tend to look closely before they try somewhere new: your page, your posts, how you reply. We keep your social media active, well made and honest, so the first impression matches the business you have built."
+      heroSource="bethesda-local"
+      sections={[
+        {
+          eyebrow: "Bethesda",
+          heading: "What matters on social media in Bethesda.",
+          bullets: [
+            {
+              title: "Your page gets checked first",
+              body: "Before a first visit, many people open your Instagram or Facebook to see if you are still active and what you are like. A page with recent posts and answered comments does that job. A page that stopped last year does the opposite.",
+            },
+            {
+              title: "Well made beats often",
+              body: "A few well made videos a month do more for you than a daily post that looks rushed. We plan the ideas, film at your business, then edit and caption, so what goes up looks like it belongs to you.",
+            },
+            {
+              title: "Facebook still counts here",
+              body: "Parents and long-time residents are often on Facebook more than TikTok. We post where your customers really are, which is why we cover Instagram, Facebook, TikTok and YouTube.",
+            },
+            {
+              title: "Regulars are the business",
+              body: "In a place where people stay for years, a new customer can turn into years of visits. Posting every week keeps you in front of the regulars you have and the neighbors who have not tried you yet.",
+            },
+          ],
+        },
+        {
+          eyebrow: "Getting started",
+          heading: "Three things to get right first.",
+          bullets: [
+            {
+              title: "Put the owner on camera",
+              body: "People here like to know who they are buying from. A short video of you explaining what you do, in your own words, builds more trust than a stock photo ever will.",
+            },
+            {
+              title: "Answer every comment and message",
+              body: "A question left unanswered under a post is a customer who went somewhere else. We reply to comments and messages for you, so nobody is left waiting.",
+            },
+            {
+              title: "Aim ads at your side of the county",
+              body: "Instagram and Facebook ads can be aimed at Bethesda, Chevy Chase, North Bethesda and Kensington, not at the whole region. We build them from posts that already do well. You set the budget and pay for it directly.",
+            },
+          ],
+        },
+      ]}
+      midCta={{
+        heading: "See how much of your local audience in Bethesda you may be missing.",
+      }}
+      faqHeading="Questions Bethesda owners ask us."
+      faqs={[
+        {
+          q: "I have a location in Bethesda and one in DC. Can you handle both?",
+          a: "Yes. We plan content for each location, because what works on Bethesda Row is not always what works in the District. Tell us on the first call and we will talk through how a plan would cover both.",
+        },
+        {
+          q: "I run a professional practice. Does social media make sense for us?",
+          a: "Yes, with a different tone. For a dental, medical or legal practice the content is about who you are and how you help: meeting the team, answering common questions, showing the space. You approve the content calendar before anything goes out.",
+        },
+        {
+          q: "Do you work with businesses in Chevy Chase, North Bethesda and Kensington?",
+          a: "Yes. We plan content around the neighborhood you are in, and ads on Instagram and Facebook can be aimed at the nearby areas your customers come from.",
+        },
+        {
+          q: "How soon will I see results?",
+          a: "It depends on where you are starting and how often we can film, so we will not promise a number or a date. What tends to move first is what you can see yourself: your pages are active and posts go out on schedule. Followers, messages, bookings and calls tend to follow once people nearby have seen you a few times.",
+        },
+        {
+          q: "Is there a contract?",
+          a: "There is a 3-month minimum on all plans. After that it is month-to-month, and you can cancel with 30 days notice. You own your accounts and your content the whole time.",
+        },
+      ]}
+      relatedHeading="More for Maryland and the region."
+      related={[
+        {
+          href: "/social-media-marketing-dmv/",
+          label: "The whole DMV",
+          note: "For businesses whose customers come from DC, Maryland and Virginia.",
+        },
+        {
+          href: "/social-media-marketing-washington-dc/",
+          label: "Washington, DC",
+          note: "Social media for businesses inside the District.",
+        },
+        {
+          href: "/local-marketing-arlington-va/",
+          label: "Arlington, VA",
+          note: "From Clarendon and Ballston to Crystal City and Shirlington.",
+        },
+      ]}
+      pageUrl={PAGE_URL}
+      serviceName="Social media marketing for Bethesda, MD businesses"
+      serviceDescription={DESCRIPTION}
+      areaServed={[
+        { type: "City", name: "Bethesda, MD" },
+        { type: "Place", name: "Bethesda Row, Bethesda, MD" },
+        { type: "Place", name: "Woodmont Triangle, Bethesda, MD" },
+        { type: "City", name: "Chevy Chase, MD" },
+        { type: "City", name: "North Bethesda, MD" },
+        { type: "City", name: "Kensington, MD" },
+        { type: "AdministrativeArea", name: "Montgomery County, MD" },
+      ]}
+    />
   );
 }

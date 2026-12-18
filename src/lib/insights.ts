@@ -1,93 +1,112 @@
+// The articles under /insights/. One entry per article folder in
+// src/app/insights/. The index page, the sitemap and each article's metadata
+// all read from this list, so an article that is not listed here is not linked
+// from anywhere.
+
+import type { Metadata } from "next";
+import { SITE_NAME, SITE_URL } from "./site";
+
 export type InsightSummary = {
+  /** Folder name under src/app/insights/. */
   slug: string;
+  /** Short topic label shown above the title. */
   category: string;
   title: string;
+  /** One or two sentences under the title. Also the meta description. */
   dek: string;
+  /** ISO date, YYYY-MM-DD. */
   datePublished: string;
+  /** ISO date of the last real edit, if the article changed after it went up. */
+  dateModified?: string;
+  /** Word count of the article body divided by 220, rounded up. */
   readingMinutes: number;
+  /** What the article covers. Shown as short tags on the index card. */
+  covers: string[];
 };
 
+/** Newest first. */
 export const INSIGHTS: InsightSummary[] = [
   {
-    slug: "state-of-ai-search-local-business-2026",
-    category: "AI search",
-    title:
-      "The state of AI search for local businesses in 2026",
-    dek: "How ChatGPT, Perplexity, Claude, Gemini and Google AI Overviews are rewriting \"best X near me\" — with real citation-rate data from 400 local businesses.",
-    datePublished: "2026-12-08",
-    readingMinutes: 14,
-  },
-  {
-    slug: "how-chatgpt-picks-local-businesses",
-    category: "AI search",
-    title: "How ChatGPT picks which local businesses to recommend",
-    dek: "ChatGPT isn't searching the web the way you think. Here's the actual logic it uses to decide which names to put in the answer — and what owner-run businesses can do about it.",
-    datePublished: "2026-12-05",
-    readingMinutes: 9,
-  },
-  {
-    slug: "geo-vs-seo",
-    category: "GEO",
-    title: "GEO vs SEO: what's actually different (and what still works)",
-    dek: "Generative Engine Optimization is not SEO with a new label. The goals overlap, the tactics diverge sharply, and the AI tools weight signals Google doesn't. A practical breakdown.",
-    datePublished: "2026-12-02",
-    readingMinutes: 11,
-  },
-  {
-    slug: "google-business-profile-mistakes",
-    category: "Local SEO",
-    title: "The 5 Google Business Profile mistakes that kill local rankings",
-    dek: "Half the local businesses we audit are leaking rank from the same five fixable mistakes. None of them cost ad dollars. All of them take under an hour each.",
-    datePublished: "2026-11-28",
-    readingMinutes: 8,
-  },
-  {
-    slug: "google-ai-overviews-local-serps",
-    category: "AI search",
-    title:
-      "Google AI Overviews are eating local SERPs — here's what to do about it",
-    dek: "AI Overviews now show above the local pack on 60%+ of \"near me\" queries. If you're not in the Overview answer, you're invisible for the first 800 pixels. What's changed, and how to respond.",
-    datePublished: "2026-11-22",
-    readingMinutes: 10,
-  },
-  {
-    slug: "get-cited-by-perplexity",
-    category: "GEO",
-    title: "How to get cited by Perplexity as a local business",
-    dek: "Perplexity cites its sources inline — which makes it the single clearest feedback loop in AI search. If you can get cited there, you've got a template that works across the other tools.",
-    datePublished: "2026-11-18",
-    readingMinutes: 9,
-  },
-  {
-    slug: "review-replies-ai-visibility",
-    category: "Local SEO",
-    title: "Why review replies matter more than review count for AI visibility",
-    dek: "AI tools don't just count your reviews — they read them, read your replies, and weight the pattern. The math on why replying beats farming for new reviews.",
-    datePublished: "2026-11-14",
-    readingMinutes: 7,
-  },
-  {
     slug: "local-marketing-dashboard-kpis",
-    category: "Operations",
-    title: "What a good local marketing dashboard actually tracks",
-    dek: "Most local marketing dashboards are impression theater. Here are the six metrics that actually tell you whether the money is working — and the three you should stop looking at.",
+    category: "Reporting",
+    title: "The social media numbers a local business should actually watch",
+    dek: "Views, reach, saves and shares, profile visits, messages, bookings. What each one tells you, how to read them together, and why follower count on its own is the wrong number to chase.",
     datePublished: "2026-11-10",
-    readingMinutes: 8,
+    dateModified: "2026-12-17",
+    readingMinutes: 5,
+    covers: [
+      "Views and reach",
+      "Saves and shares",
+      "Profile visits",
+      "Messages",
+      "Bookings",
+    ],
   },
   {
     slug: "local-ad-spend-1200-meta-restaurant",
-    category: "Paid ads",
-    title: "The honest cost of local ads: what $1,200/mo in Meta buys a restaurant",
-    dek: "A full breakdown of an actual $1,200 monthly Meta budget for an independent restaurant — line items, audiences, creative, and the cost per booked cover we hit.",
+    category: "Paid social",
+    title: "What $1,200 a month in Instagram and Facebook ads buys a restaurant",
+    dek: "A line-by-line look at one month of ads for an independent restaurant: how the budget was split, who saw the ads, what went wrong at first, and what each booking cost.",
     datePublished: "2026-11-05",
-    readingMinutes: 12,
-  },
-  {
-    slug: "geo-for-dental-practices",
-    category: "Industry",
-    title: "GEO for dental practices: the AI-citation playbook that fills chairs",
-    dek: "Dental practices are disproportionately winnable on AI search — if your site content is structured for citation. The specific changes that moved citation rate from 0% to 40%+ for three practices.",
-    datePublished: "2026-10-30",
-    readingMinutes: 10,
+    dateModified: "2026-12-17",
+    readingMinutes: 4,
+    covers: [
+      "How the budget was split",
+      "Cost per booking",
+      "What we changed",
+      "Benchmarks",
+    ],
   },
 ];
+
+export const INSIGHTS_PATH = "/insights/";
+
+export function insightPath(slug: string): string {
+  return `${INSIGHTS_PATH}${slug}/`;
+}
+
+export function insightUrl(slug: string): string {
+  return `${SITE_URL}${insightPath(slug)}`;
+}
+
+/** The entry for an article. Throws at build time if the slug is not listed. */
+export function getInsight(slug: string): InsightSummary {
+  const post = INSIGHTS.find((p) => p.slug === slug);
+  if (!post) throw new Error(`No insight with slug "${slug}" in src/lib/insights.ts`);
+  return post;
+}
+
+/**
+ * "November 5, 2026". Dates are stored as plain days, so they are formatted in
+ * UTC. Otherwise a visitor west of Greenwich would see the day before.
+ */
+export function formatInsightDate(isoDate: string): string {
+  return new Date(isoDate).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+/** Page metadata for an article. The site name is added by the root layout. */
+export function insightMetadata(post: InsightSummary, keywords: string[]): Metadata {
+  const url = insightUrl(post.slug);
+  return {
+    title: post.title,
+    description: post.dek,
+    keywords,
+    alternates: { canonical: url },
+    openGraph: {
+      title: `${post.title} | ${SITE_NAME}`,
+      description: post.dek,
+      url,
+      siteName: SITE_NAME,
+      type: "article",
+      locale: "en_US",
+      publishedTime: post.datePublished,
+      modifiedTime: post.dateModified ?? post.datePublished,
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: post.title }],
+    },
+  };
+}

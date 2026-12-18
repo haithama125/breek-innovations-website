@@ -1,9 +1,16 @@
 import type { PlaceResult } from "./types";
 
+type GoogleAddressComponent = {
+  longText?: string;
+  shortText?: string;
+  types?: string[];
+};
+
 type GooglePlace = {
   id?: string;
   displayName?: { text?: string };
   formattedAddress?: string;
+  addressComponents?: GoogleAddressComponent[];
   rating?: number;
   userRatingCount?: number;
   websiteUri?: string;
@@ -13,10 +20,14 @@ type GooglePlace = {
   googleMapsUri?: string;
 };
 
+// addressComponents gives us the postal code and country without guessing
+// from the formatted address. It sits in a lower billing tier than the
+// rating and website fields already requested, so it adds no cost.
 const FIELD_MASK = [
   "id",
   "displayName",
   "formattedAddress",
+  "addressComponents",
   "rating",
   "userRatingCount",
   "websiteUri",
@@ -29,7 +40,18 @@ const FIELD_MASK = [
 const TEXT_SEARCH_MASK = FIELD_MASK.map((f) => `places.${f}`).join(",");
 const DETAILS_MASK = FIELD_MASK.join(",");
 
+const LOOKUP_TIMEOUT_MS = 8_000;
+
+function componentOfType(
+  place: GooglePlace,
+  type: string,
+): GoogleAddressComponent | undefined {
+  return place.addressComponents?.find((c) => c.types?.includes(type));
+}
+
 function toPlaceResult(place: GooglePlace, fallbackName: string): PlaceResult {
+  const postal = componentOfType(place, "postal_code");
+  const country = componentOfType(place, "country");
   return {
     id: place.id ?? "",
     name: place.displayName?.text ?? fallbackName,
@@ -41,9 +63,12 @@ function toPlaceResult(place: GooglePlace, fallbackName: string): PlaceResult {
     phone: place.nationalPhoneNumber ?? null,
     primaryType: place.primaryTypeDisplayName?.text ?? place.primaryType ?? null,
     mapsUrl: place.googleMapsUri ?? "",
+    postalCode: postal?.longText ?? postal?.shortText ?? null,
+    countryCode: country?.shortText ?? null,
   };
 }
 
+/** Looks the business up. Returns null on any failure; never throws. */
 export async function fetchPlaceDetails(args: {
   placeId?: string;
   q?: string;
@@ -64,9 +89,13 @@ export async function fetchPlaceDetails(args: {
             "X-Goog-Api-Key": apiKey,
             "X-Goog-FieldMask": DETAILS_MASK,
           },
+          signal: AbortSignal.timeout(LOOKUP_TIMEOUT_MS),
         },
       );
-      if (!res.ok) return null;
+      if (!res.ok) {
+        console.error("[report] place details failed", res.status);
+        return null;
+      }
       const place = (await res.json()) as GooglePlace;
       return toPlaceResult(place, query);
     }
@@ -83,9 +112,13 @@ export async function fetchPlaceDetails(args: {
           "X-Goog-FieldMask": TEXT_SEARCH_MASK,
         },
         body: JSON.stringify({ textQuery: query, pageSize: 1 }),
+        signal: AbortSignal.timeout(LOOKUP_TIMEOUT_MS),
       },
     );
-    if (!res.ok) return null;
+    if (!res.ok) {
+      console.error("[report] place search failed", res.status);
+      return null;
+    }
     const data = (await res.json()) as { places?: GooglePlace[] };
     const place = data.places?.[0];
     return place ? toPlaceResult(place, query) : null;

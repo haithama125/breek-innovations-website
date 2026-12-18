@@ -1,26 +1,28 @@
+import { REPORT_NAME } from "@/lib/site";
+
 const steps = [
   {
-    label: "01 · DAY 1",
-    title: "Free visibility report",
-    body: "Enter your business name. We send a scored report on how you show up across Google, Maps and AI, plus the top 3 fixes.",
+    label: "01 · TODAY",
+    title: "Get your free report",
+    body: `Enter your business name. In about 5 minutes we email your ${REPORT_NAME}: an estimate of how much of your local audience you are missing, your score, and the top 3 fixes.`,
     delay: 0,
   },
   {
-    label: "02 · WEEK 1",
+    label: "02 · FIRST CALL",
     title: "Pick your plan",
-    body: "30-minute call to walk through your report. You pick Essentials, Growth, or Powerhouse. We kick off the $750 setup.",
+    body: "We walk through your report together, agree what to post and where, and you choose the plan that fits. Your accounts and your content stay yours.",
     delay: 100,
   },
   {
-    label: "03 · WEEKS 2–4",
-    title: "We build your system",
-    body: "Google Business Profile, listings cleanup, dashboard setup, AI-readable site, first month of content. You get a live dashboard.",
+    label: "03 · FIRST MONTH",
+    title: "We plan and film",
+    body: "We build your content calendar, come to your business to shoot, then edit and caption your first posts and short-form videos. You approve the calendar before anything goes out.",
     delay: 200,
   },
   {
-    label: "04 · ONGOING",
-    title: "We run it, you see it work",
-    body: "Posts, ads, reports and AI visibility handled every month. You log into the dashboard and see what's bringing in customers.",
+    label: "04 · EVERY MONTH",
+    title: "We post and report",
+    body: "Content goes out every week and we reply to comments and messages. Each month you get a clear report on views, reach, followers and enquiries, and a call to plan what comes next.",
     delay: 300,
   },
 ];

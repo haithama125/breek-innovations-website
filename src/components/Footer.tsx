@@ -6,10 +6,13 @@ export function Footer() {
       <span>© 2026 Breek Innovations LLC · Virginia</span>
       <div className="flex flex-wrap gap-x-5 gap-y-2 md:gap-6">
         <a href="/#services" className="text-[#6B776F] hover:text-[#13201A]">
-          What you get
+          Services
+        </a>
+        <a href="/#work" className="text-[#6B776F] hover:text-[#13201A]">
+          Work
         </a>
         <a href="/#pricing" className="text-[#6B776F] hover:text-[#13201A]">
-          Pricing
+          Plans
         </a>
         <a href="/faq/" className="text-[#6B776F] hover:text-[#13201A]">
           FAQ

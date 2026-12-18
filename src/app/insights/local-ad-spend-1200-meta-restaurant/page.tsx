@@ -1,209 +1,202 @@
 import type { Metadata } from "next";
-import { Article } from "@/components/Article";
-import { INSIGHTS } from "@/lib/insights";
+import {
+  Article,
+  relatedArticle,
+  relatedService,
+  type ArticleRelated,
+} from "@/components/Article";
+import { getInsight, insightMetadata } from "@/lib/insights";
 
-const SITE_URL = "https://breek-innovations.com";
-const SLUG = "local-ad-spend-1200-meta-restaurant";
-const PAGE_URL = `${SITE_URL}/insights/${SLUG}/`;
-const post = INSIGHTS.find((p) => p.slug === SLUG)!;
+const post = getInsight("local-ad-spend-1200-meta-restaurant");
 
-export const metadata: Metadata = {
-  title: `${post.title} | Breek Insights`,
-  description: post.dek,
-  keywords: [
-    "restaurant Meta ads budget",
-    "Instagram ads for restaurants",
-    "restaurant marketing budget",
-    "Facebook ads restaurant",
-    "local restaurant ad spend",
-  ],
-  alternates: { canonical: PAGE_URL },
-  openGraph: {
-    title: `${post.title} | Breek Innovations`,
-    description: post.dek,
-    url: PAGE_URL,
-    type: "article",
-    publishedTime: post.datePublished,
+export const metadata: Metadata = insightMetadata(post, [
+  "Instagram ads for restaurants",
+  "Facebook ads for restaurants",
+  "restaurant ad budget",
+  "restaurant ad spend",
+  "paid social for restaurants",
+]);
+
+const related: ArticleRelated[] = [
+  relatedArticle("local-marketing-dashboard-kpis"),
+  relatedService("paid-social"),
+  {
+    label: "For restaurants",
+    title: "Restaurant social media marketing in Washington, DC",
+    href: "/restaurant-marketing-washington-dc/",
+    blurb:
+      "How we film, post and run ads for independent restaurants in the District.",
   },
-};
-
-const related = INSIGHTS.filter((p) =>
-  [
-    "local-marketing-dashboard-kpis",
-    "google-business-profile-mistakes",
-    "state-of-ai-search-local-business-2026",
-  ].includes(p.slug),
-).map((p) => ({
-  title: p.title,
-  href: `/insights/${p.slug}/`,
-  blurb: p.dek,
-}));
+];
 
 export default function Page() {
   return (
-    <Article
-      slug={SLUG}
-      category={post.category}
-      title={post.title}
-      dek={post.dek}
-      datePublished={post.datePublished}
-      readingMinutes={post.readingMinutes}
-      pageUrl={PAGE_URL}
-      related={related}
-    >
+    <Article post={post} related={related}>
       <p>
-        A $1,200 monthly Meta budget is right in the middle of the
-        range for owner-run restaurants — enough to run two or three
-        serious campaigns, not enough to waste. Here&apos;s what a real
-        $1,200 month looks like for a 90-seat independent restaurant in
-        an urban neighborhood, down to the line item.
+        $1,200 a month in Instagram and Facebook ads is enough to run two or
+        three serious campaigns, and not enough to waste. Here is what a real
+        $1,200 month looked like for a 90-seat independent restaurant in an
+        urban neighborhood, down to the line item.
       </p>
       <p>
-        All numbers below are from a real client (anonymized), December
-        2025. Your mileage will vary with city, cuisine, and time of
-        year, but the shape is representative.
+        All numbers below are from a real client (anonymized), December 2025.
+        Your results will vary with city, cuisine and time of year, but the
+        shape is representative.
       </p>
 
       <h2>The split</h2>
       <p>
-        <strong>$600 — Reservation-driver campaign (weekend dinner)</strong><br />
-        Objective: reservations. Creative: 3 short Reels, each
-        featuring a specific dish with the price visible and the
-        booking link in the first comment and a button-style CTA. Audience:
-        neighborhood radius plus one lookalike seed (past OpenTable
-        guests).
+        <strong>$600: weekend dinner reservations</strong>
+        <br />
+        Goal: reservations. Content: 3 short Reels, each showing one dish
+        with the price visible, a booking button on the ad and the booking
+        link in the first comment. Shown to: people in the neighborhood, plus
+        people who resemble past OpenTable guests (the ad tools call this a
+        lookalike audience).
       </p>
       <p>
-        <strong>$300 — Happy-hour traffic campaign</strong><br />
-        Objective: foot traffic + call clicks. Creative: single
-        carousel showing happy-hour food + drink specials with prices.
-        Audience: 3-mile radius, weekday after-work time window
-        (Monday–Thursday, 3pm–6pm delivery).
+        <strong>$300: happy hour</strong>
+        <br />
+        Goal: walk-ins and calls. Content: one carousel of the happy hour
+        food and drink specials, with prices. Shown to: people within 3
+        miles, in the after-work window (Monday to Thursday, 3pm to 6pm).
       </p>
       <p>
-        <strong>$200 — Retargeting</strong><br />
-        Objective: reservations. Audience: anyone who&apos;d engaged
-        with the restaurant&apos;s organic posts in the last 60 days
-        (likes, shares, comments, Reel plays past 50%) plus website
-        visitors in the last 30. Creative: a &ldquo;come back for
-        dessert&rdquo; angle (menu specials, photo-heavy).
+        <strong>$200: people who already know the place</strong>
+        <br />
+        Goal: reservations. Shown to: anyone who had engaged with the
+        restaurant&apos;s own posts in the last 60 days (likes, shares,
+        comments, Reels watched more than halfway), plus people who had
+        visited its website in the last 30. Content: a &ldquo;come back for
+        dessert&rdquo; angle, with menu specials and plenty of photos.
       </p>
       <p>
-        <strong>$100 — Testing budget</strong><br />
-        One new creative or audience per month, $25/week. If a test
-        beats baseline at the 2-week mark, it gets rolled into the
-        appropriate campaign. If not, it dies.
+        <strong>$100: testing</strong>
+        <br />
+        One new piece of content or one new audience a month, at $25 a week.
+        If a test beats the usual results at the 2-week mark, it moves into
+        the campaign it fits. If not, it stops.
       </p>
 
       <h2>The numbers we hit</h2>
       <ul>
-        <li><strong>Reach:</strong> ~82,000 people in the neighborhood</li>
-        <li><strong>Clicks:</strong> 1,840 to the reservation page</li>
-        <li><strong>Attributed reservations:</strong> 118 covers</li>
-        <li><strong>Attributed phone calls:</strong> 43 (23 booked, 20 were questions)</li>
-        <li><strong>Cost per booked cover:</strong> $8.51</li>
-        <li><strong>Average check (dinner) × covers:</strong> $67 × 118 = $7,906</li>
-        <li><strong>Revenue per ad dollar:</strong> $6.59</li>
+        <li>
+          <strong>Reach:</strong> ~82,000 people in the neighborhood
+        </li>
+        <li>
+          <strong>Clicks:</strong> 1,840 to the reservation page
+        </li>
+        <li>
+          <strong>Attributed reservations:</strong> 118 covers
+        </li>
+        <li>
+          <strong>Attributed phone calls:</strong> 43 (23 booked, 20 were
+          questions)
+        </li>
+        <li>
+          <strong>Cost per booked cover:</strong> $8.51
+        </li>
+        <li>
+          <strong>Average check (dinner) × covers:</strong> $67 × 118 =
+          $7,906
+        </li>
+        <li>
+          <strong>Revenue per ad dollar:</strong> $6.59
+        </li>
       </ul>
 
-      <h2>Where the $1,200 went wrong (and we fixed it)</h2>
+      <h2>Where the $1,200 went wrong, and how we fixed it</h2>
       <p>
-        Month 1 of this campaign structure didn&apos;t hit these numbers.
-        Cost per cover was $17 — close to breakeven on margin. Three
-        changes got it to $8.51:
+        The first month of this setup did not hit these numbers. Cost per
+        cover was $17, close to breakeven on margin. Three changes got it to
+        $8.51:
       </p>
       <ol>
         <li>
-          <strong>We cut the top-of-funnel awareness budget.</strong>
-          Originally $300 was going to brand-awareness Reels aimed at
-          anyone in the city. It generated reach but near-zero
-          bookings. We killed it and moved that $300 to the
-          reservation-driver campaign.
+          <strong>We cut the awareness budget.</strong> At first, $300 went to
+          Reels aimed at anyone in the city, just to get the name out. They
+          got reach and almost no bookings. We stopped them and moved that
+          $300 into the weekend dinner campaign.
         </li>
         <li>
-          <strong>We tightened the audience.</strong> The neighborhood
-          radius was initially 7 miles. We dropped it to 3 miles plus
-          commuter-corridor ZIPs. Lower reach, 2x conversion.
+          <strong>We tightened the audience.</strong> The radius started at 7
+          miles. We dropped it to 3 miles plus the ZIP codes along the main
+          commuter routes. Fewer people saw the ads, but the share of them
+          who booked doubled.
         </li>
         <li>
-          <strong>We started showing prices in the creative.</strong>
-          Dishes with prices visible (&ldquo;$18 duck confit&rdquo;)
-          outperformed dishes without, by a factor of ~1.6x. Nobody
-          wants to click to find out it&apos;s $42.
+          <strong>We started showing prices.</strong> Dishes with the price
+          visible (&ldquo;$18 duck confit&rdquo;) did about 1.6 times better
+          than dishes without. Nobody wants to tap through to find out it is
+          $42.
         </li>
       </ol>
 
-      <h2>What&apos;s not in the $1,200</h2>
-      <p>
-        A $1,200 Meta budget alone doesn&apos;t cover:
-      </p>
+      <h2>What is not in the $1,200</h2>
+      <p>The ad budget on its own does not cover:</p>
       <ul>
-        <li>Agency or in-house management time</li>
-        <li>Content creation (shoots, editing, copywriting)</li>
-        <li>Landing page / reservation platform setup</li>
-        <li>Google / Search / Local Services Ads budget</li>
-        <li>Review management or GBP work</li>
+        <li>The time it takes to run the ads, whether that is you or an agency</li>
+        <li>Making the content: filming, editing and writing the captions</li>
+        <li>Your reservation system and booking link</li>
+        <li>Ads anywhere other than Instagram and Facebook</li>
       </ul>
       <p>
-        For this client, the full monthly marketing cost was $1,200 in
-        Meta spend + $1,200/mo to us (Growth plan). Total $2,400/mo for
-        $7,906 in attributed reservation revenue, plus an unknown but
-        non-trivial amount of organic lift (walk-ins, referrals from
-        the ads audience) and brand compounding.
+        For this client, our monthly fee for making the content and running
+        the ads came on top of the $1,200. Ad spend is always separate from
+        our fee, and the client pays it directly. The $7,906 above is the
+        reservation revenue we could trace back to the ads. It does not count
+        walk-ins or word of mouth that the ads may have prompted, because we
+        could not measure those.
       </p>
 
       <h2>Benchmarks to compare yourself to</h2>
       <p>
-        If you&apos;re running $1,200 on Meta for an independent
-        restaurant, these are rough benchmarks (urban-neighborhood,
-        single-location):
+        If you are spending $1,200 a month on Instagram and Facebook ads for
+        an independent restaurant, these are rough benchmarks for a single
+        location in an urban neighborhood:
       </p>
       <ul>
         <li>
-          <strong>Good:</strong> cost per booked cover under $10,
-          revenue per ad dollar above $5.
+          <strong>Good:</strong> cost per booked cover under $10, revenue per
+          ad dollar above $5.
         </li>
         <li>
-          <strong>Working:</strong> cost per booked cover $10–$20,
-          revenue per ad dollar $3–$5.
+          <strong>Working:</strong> cost per booked cover $10 to $20, revenue
+          per ad dollar $3 to $5.
         </li>
         <li>
-          <strong>Bleeding:</strong> cost per booked cover above $20,
-          revenue per ad dollar under $3. Pause and diagnose before
-          spending another dollar.
+          <strong>Losing money:</strong> cost per booked cover above $20,
+          revenue per ad dollar under $3. Pause and work out why before you
+          spend another dollar.
         </li>
       </ul>
 
-      <h2>If you&apos;ve been running Meta for a while and it doesn&apos;t work</h2>
-      <p>
-        Nine times out of ten, the problem is one of these three:
-      </p>
+      <h2>If your ads have been running for a while and are not working</h2>
+      <p>The problem is usually one of these three:</p>
       <ol>
         <li>
-          <strong>Wrong objective.</strong> If your campaign objective
-          is &ldquo;engagement&rdquo; or &ldquo;reach,&rdquo; Meta will
-          optimize for likes and impressions, not bookings. Switch to a
-          conversion objective and connect your reservation platform as
-          the conversion event.
+          <strong>Wrong goal.</strong> If the campaign is set to
+          &ldquo;engagement&rdquo; or &ldquo;reach&rdquo;, the ads will chase
+          likes and views, not bookings. Pick a goal that counts bookings,
+          and connect your reservation system so the ads can learn from real
+          ones.
         </li>
         <li>
-          <strong>Audience too broad.</strong> If you&apos;re targeting
-          &ldquo;all of DC&rdquo; or &ldquo;all of Northern Virginia,&rdquo;
-          you&apos;re paying to show your ad to people who&apos;ll never
-          visit. Narrow to 3-mile radius plus commuter corridors.
+          <strong>Audience too broad.</strong> If you are targeting
+          &ldquo;all of DC&rdquo; or &ldquo;all of Northern Virginia&rdquo;,
+          you are paying to reach people who will never visit. Narrow it to
+          3 miles plus the routes people commute along.
         </li>
         <li>
-          <strong>Generic creative.</strong> A beautiful plate shot with
-          no price, no time, no neighborhood reference, and no reason to
-          act <em>today</em> converts poorly. Specific creative beats
-          beautiful creative, every time.
+          <strong>Generic content.</strong> A beautiful plate with no price,
+          no time, no neighborhood and no reason to act <em>today</em> does
+          not bring people in. Specific beats beautiful.
         </li>
       </ol>
       <p>
-        $1,200/month is enough for Meta to work hard for a restaurant.
-        It&apos;s not a lot of money to waste, so the campaign structure
-        and the creative have to earn their spend. Done right, it&apos;s
-        one of the best-returning marketing lines on the P&L.
+        $1,200 a month is enough for Instagram and Facebook ads to work hard
+        for a restaurant. It is not a lot of money to waste, so the setup and
+        the content have to earn their spend.
       </p>
     </Article>
   );

@@ -67,7 +67,7 @@ export function Testimonials() {
       <div className="mx-auto max-w-[1240px] px-5 py-16 md:px-7 md:py-24">
         <h2
           data-reveal="0"
-          className="mb-8 font-display font-bold md:mb-11"
+          className="mb-8 text-balance font-display font-bold md:mb-11"
           style={{
             fontSize: "clamp(34px, 4.2vw, 56px)",
             lineHeight: 1.02,

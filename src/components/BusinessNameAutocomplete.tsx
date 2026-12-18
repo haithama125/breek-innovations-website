@@ -31,7 +31,11 @@ type Props = {
   containerClassName?: string;
   required?: boolean;
   autoFocus?: boolean;
-  /** Suffix element rendered inside the input row — e.g. a submit button. */
+  /** Marks the field as failing validation for assistive tech. */
+  invalid?: boolean;
+  /** Id of the element that describes the field, such as its error message. */
+  describedBy?: string;
+  /** Suffix element rendered inside the input row, such as a submit button. */
   suffix?: React.ReactNode;
 };
 
@@ -58,6 +62,8 @@ export const BusinessNameAutocomplete = forwardRef<
     containerClassName,
     required,
     autoFocus,
+    invalid,
+    describedBy,
     suffix,
   },
   ref,
@@ -176,6 +182,9 @@ export const BusinessNameAutocomplete = forwardRef<
       e.preventDefault();
       setActiveIndex((i) => (i <= 0 ? suggestions.length - 1 : i - 1));
     } else if (e.key === "Escape") {
+      // First Escape only closes the suggestions. Without this it would also
+      // reach the report modal's own Escape handler and close the whole thing.
+      e.stopPropagation();
       setIsOpen(false);
     }
   }
@@ -213,6 +222,8 @@ export const BusinessNameAutocomplete = forwardRef<
               : undefined
           }
           aria-label={ariaLabel}
+          aria-invalid={invalid ? true : undefined}
+          aria-describedby={describedBy}
           className={
             inputClassName ??
             "flex-1 bg-transparent px-5 py-3 text-[16px] text-[#13201A] outline-none placeholder:text-[#9FB8A7]"

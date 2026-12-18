@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Bricolage_Grotesque, Geist, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { ReportModalProvider } from "@/components/ReportModal";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -25,18 +26,14 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const SITE_URL = "https://breek-innovations.com";
-const SITE_NAME = "Breek Innovations";
-const TITLE =
-  "Breek Innovations | Build a distribution system that covers Google, Maps and AI";
-const DESCRIPTION =
-  "Get found by local customers on Google, Maps and AI — and see exactly what's driving revenue in one operations dashboard. One plan, three tiers.";
+const TITLE = `${SITE_NAME} | ${SITE_TAGLINE}`;
+const DESCRIPTION = SITE_DESCRIPTION;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: TITLE,
-    template: "%s | Breek Innovations",
+    template: `%s | ${SITE_NAME}`,
   },
   description: DESCRIPTION,
   applicationName: SITE_NAME,
@@ -44,23 +41,20 @@ export const metadata: Metadata = {
   creator: "Breek Innovations LLC",
   publisher: "Breek Innovations LLC",
   keywords: [
-    "local SEO agency",
-    "Google Business Profile management",
-    "Google Business Profile optimization",
-    "generative engine optimization",
-    "GEO agency",
-    "AI search optimization",
-    "ChatGPT SEO",
-    "Perplexity optimization",
-    "Google AI Overviews optimization",
-    "answer engine optimization",
-    "AEO",
-    "AI visibility for small business",
-    "AI visibility report",
-    "local business marketing agency",
-    "small business marketing dashboard",
-    "Google Maps marketing",
-    "small business marketing analytics",
+    "social media marketing agency",
+    "social media marketing for local businesses",
+    "social media agency for small business",
+    "social media management for local business",
+    "short-form video agency",
+    "short-form video for local business",
+    "Instagram Reels for local business",
+    "TikTok marketing for local business",
+    "YouTube Shorts for small business",
+    "paid social ads for local business",
+    "Instagram and Facebook ads for local business",
+    "social media content creation",
+    "social media strategy and reporting",
+    "free social media report",
   ],
   alternates: {
     canonical: SITE_URL,
@@ -84,7 +78,7 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Breek Innovations — websites, apps, and AI automation for small businesses",
+        alt: `${SITE_NAME}: ${SITE_TAGLINE}`,
       },
     ],
   },
@@ -128,12 +122,12 @@ const ORG_JSONLD = {
   description: DESCRIPTION,
   areaServed: "US",
   knowsAbout: [
-    "Local search engine optimization",
-    "Google Business Profile management",
-    "Generative Engine Optimization",
-    "AI search visibility",
-    "Paid social advertising",
-    "Marketing analytics dashboards for small business",
+    "Social media marketing for local businesses",
+    "Short-form video production",
+    "Instagram Reels, TikTok and YouTube Shorts",
+    "Social media management",
+    "Paid social advertising on Instagram and Facebook",
+    "Social media strategy and reporting",
   ],
 };
 

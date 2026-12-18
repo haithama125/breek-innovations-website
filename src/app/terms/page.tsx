@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CONTACT_EMAIL } from "@/lib/config";
+import { REPORT_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms and Conditions | Breek Innovations",
@@ -46,18 +47,24 @@ export default function TermsPage() {
 
           <Section title="Our services">
             <p>
-              Breek builds mobile apps, websites, loyalty programs, and AI
-              automations for restaurants and small businesses. Information on
-              this site, including descriptions, examples, results, and
-              pricing, is provided for general information and may change at
-              any time. It is not an offer or a guarantee of specific results.
+              Breek is a social media marketing agency for local businesses.
+              We provide short-form video, social media management, paid
+              social ads, and strategy and reporting. Information on this
+              site, including descriptions, examples, results, and pricing, is
+              provided for general information and may change at any time. It
+              is not an offer or a guarantee of specific results.
             </p>
           </Section>
 
           <Section title="Free consultations">
             <p>
-              We may offer free consultations, such as a website review or an AI
-              automation consultation. Consultations are offered without
+              We may offer free consultations, such as our free{" "}
+              {REPORT_NAME}. The report includes an estimate of roughly what
+              share of your local audience on social media your business is
+              probably not reaching. That figure is a modeled estimate based
+              on which platforms your business is on, how often you post, and
+              whether you post short-form video. It is not a reading of your
+              private account analytics. Consultations are offered without
               obligation, and any recommendations we make are general
               suggestions based on the information you share with us. You are
               responsible for deciding whether and how to act on them.
@@ -118,10 +125,11 @@ export default function TermsPage() {
           <Section title="Third-party services">
             <p>
               Our site and services may link to or rely on third-party
-              platforms, such as Meta, Google, app stores, payment processors,
-              and point-of-sale systems. We are not responsible for those
-              services, and your use of them is governed by their own terms
-              and policies.
+              platforms, such as Meta (including Facebook and Instagram),
+              TikTok, Google (including YouTube), app stores, payment
+              processors, and point-of-sale systems. We are not responsible
+              for those services, and your use of them is governed by their
+              own terms and policies.
             </p>
           </Section>
 

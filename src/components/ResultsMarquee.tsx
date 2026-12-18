@@ -1,12 +1,17 @@
+import { REPORT_NAME } from "@/lib/site";
+
+// Real proof points only. Do not add a number here that is not already
+// backed by a client result or by how we work.
 const results = [
-  { stat: "5 min", label: "Report delivery", who: "Every free visibility report" },
+  { stat: "8M+", label: "Views on YouTube", who: "Content creation" },
+  { stat: "+312%", label: "Campaign reach", who: "Local ads strategy" },
   { stat: "+250%", label: "Sales in 90 days", who: "Growth campaign" },
   { stat: "3×", label: "Return on spend", who: "Yousef Ahmad · Intake.IQ" },
   { stat: "+175%", label: "Sales growth", who: "Zack Hakim · Bluum Media" },
-  { stat: "+312%", label: "Campaign reach", who: "Local ads strategy" },
+  { stat: "5 min", label: "Report delivery", who: `Every free ${REPORT_NAME}` },
   { stat: "100%", label: "On-time delivery", who: "Every project to date" },
   { stat: "<24h", label: "Response time", who: "Dedicated contact" },
-  { stat: "$0", label: "Hidden fees", who: "Flat monthly pricing" },
+  { stat: "$0", label: "Hidden fees", who: "Flat monthly plans" },
 ];
 
 export function ResultsMarquee() {

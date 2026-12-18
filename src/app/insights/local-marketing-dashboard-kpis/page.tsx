@@ -1,214 +1,234 @@
 import type { Metadata } from "next";
-import { Article } from "@/components/Article";
-import { INSIGHTS } from "@/lib/insights";
+import {
+  Article,
+  relatedArticle,
+  relatedService,
+  type ArticleRelated,
+} from "@/components/Article";
+import { getInsight, insightMetadata } from "@/lib/insights";
+import { REPORT_NAME } from "@/lib/site";
 
-const SITE_URL = "https://breek-innovations.com";
-const SLUG = "local-marketing-dashboard-kpis";
-const PAGE_URL = `${SITE_URL}/insights/${SLUG}/`;
-const post = INSIGHTS.find((p) => p.slug === SLUG)!;
+// The folder name is the article's original address. It is kept so old links
+// still work. The article itself is about social media numbers only.
+const post = getInsight("local-marketing-dashboard-kpis");
 
-export const metadata: Metadata = {
-  title: `${post.title} | Breek Insights`,
-  description: post.dek,
-  keywords: [
-    "local marketing dashboard",
-    "small business marketing KPIs",
-    "marketing dashboard metrics",
-    "local SEO reporting",
-    "marketing ROI tracking small business",
-  ],
-  alternates: { canonical: PAGE_URL },
-  openGraph: {
-    title: `${post.title} | Breek Innovations`,
-    description: post.dek,
-    url: PAGE_URL,
-    type: "article",
-    publishedTime: post.datePublished,
-  },
-};
+export const metadata: Metadata = insightMetadata(post, [
+  "social media numbers to track",
+  "social media metrics for local business",
+  "Instagram insights for small business",
+  "views vs reach",
+  "saves and shares on Instagram",
+  "does follower count matter",
+]);
 
-const related = INSIGHTS.filter((p) =>
-  [
-    "local-ad-spend-1200-meta-restaurant",
-    "google-business-profile-mistakes",
-    "state-of-ai-search-local-business-2026",
-  ].includes(p.slug),
-).map((p) => ({
-  title: p.title,
-  href: `/insights/${p.slug}/`,
-  blurb: p.dek,
-}));
+const related: ArticleRelated[] = [
+  relatedArticle("local-ad-spend-1200-meta-restaurant"),
+  relatedService("strategy-reporting"),
+];
 
 export default function Page() {
   return (
-    <Article
-      slug={SLUG}
-      category={post.category}
-      title={post.title}
-      dek={post.dek}
-      datePublished={post.datePublished}
-      readingMinutes={post.readingMinutes}
-      pageUrl={PAGE_URL}
-      related={related}
-    >
+    <Article post={post} related={related}>
       <p>
-        Most local marketing dashboards are impression theater. Big
-        numbers, pretty charts, zero connection to revenue. They&apos;re
-        useful for agencies defending retainers and useless for owners
-        making decisions.
+        Every platform hands you more numbers than you can use. Most owners
+        end up watching the two that are easiest to see, follower count and
+        likes, and neither one tells you whether social media is bringing
+        people through the door.
       </p>
       <p>
-        Here are the six metrics a real local marketing dashboard tracks
-        — and the three you should stop looking at.
+        Six numbers do. They follow the path a customer takes: someone sees a
+        post, gets curious, gets in touch, and comes in. Read them in that
+        order and you can see where you are losing people.
       </p>
 
-      <h2>The six that matter</h2>
-
-      <h3>1. Phone calls and bookings by source</h3>
+      <h2>Where to find them</h2>
       <p>
-        The single most important question a local business dashboard
-        answers: <em>where did that customer come from?</em> If a new
-        patient called yesterday, you need to know whether it was Google
-        Search, Google Maps, an Instagram ad, a Reel, a review reply, or
-        a referral.
-      </p>
-      <p>
-        This requires call tracking with dynamic number insertion (DNI)
-        for digital channels, plus post-call tagging for phone-first
-        businesses. Most owners skip DNI and then wonder why their
-        &ldquo;attribution&rdquo; is guessing.
+        You do not need paid tools. Instagram, Facebook, TikTok and YouTube
+        each have a free insights or analytics screen for business and
+        creator accounts. Everything below comes from there, except the last
+        number, which comes from your own bookings and sales.
       </p>
 
-      <h3>2. Cost per booked job (or booked table, or booked appointment)</h3>
+      <h2>The six numbers that matter</h2>
+
+      <h3>1. Views</h3>
       <p>
-        Not cost per click. Not cost per lead. <em>Cost per booking.</em>
+        How many times your videos and posts were watched. Views tell you
+        whether your content is getting picked up at all.
       </p>
       <p>
-        A $4 click that never calls is worthless. A $40 click that books
-        a $3,000 job is excellent. The dashboard&apos;s job is to show
-        you cost per booking — ideally weighted by booking value, so a
-        $200 service call doesn&apos;t get credit as if it were a
-        remodel.
+        Look at views post by post, not only the monthly total. One Reel that
+        did far better than the rest is telling you what to make more of. And
+        remember that a view is a start: it means someone watched, not that
+        someone came in.
       </p>
 
-      <h3>3. Google Business Profile insights, filtered</h3>
+      <h3>2. Reach</h3>
       <p>
-        Views, calls, direction requests, website clicks — but filtered
-        two ways: by query (what did people search to find you?) and by
-        action (what did they do after they found you?).
+        How many different people saw your content. One person watching the
+        same video three times is three views and a reach of one.
       </p>
       <p>
-        A profile with 5,000 views and 20 calls is a positioning problem.
-        A profile with 500 views and 50 calls is a profile working hard
-        for its traffic. The dashboard has to show both, or you&apos;ll
-        chase the wrong metric.
-      </p>
-
-      <h3>4. AI visibility score</h3>
-      <p>
-        New in the last 18 months, but no serious dashboard can ignore
-        it. The percentage of &ldquo;best X near me&rdquo; queries across
-        ChatGPT, Perplexity, Claude, Gemini and Google AI Overviews that
-        name your business.
-      </p>
-      <p>
-        This requires systematic polling — asking each model your 20–30
-        most-relevant queries on a regular cadence, parsing the
-        responses, and tracking citation rate over time. Think of it as
-        Google Search Console for LLMs. No native tool exists yet, so
-        either you or your agency has to build or buy the tracking.
+        For a local business, the question is not only how many people, but
+        where they are. Reach in a city you do not serve will not fill a
+        table or a chair. Instagram and Facebook show the top cities your
+        followers are in. Check that your own area is at the top of that
+        list.
       </p>
 
-      <h3>5. Review velocity and sentiment trajectory</h3>
+      <h3>3. Saves and shares</h3>
       <p>
-        Not just &ldquo;how many reviews do we have.&rdquo; How many
-        this month vs last month, average rating of recent reviews vs
-        historical average, and whether sentiment trajectory is heading
-        the right direction.
+        A like takes no effort. A save means someone wants to come back to
+        the post. A share means they sent it to someone, and for a local
+        business that message is usually some version of &ldquo;we should go
+        here&rdquo;.
       </p>
       <p>
-        A business losing 0.1 stars per quarter has a problem that an
-        ad campaign cannot fix. A business adding 15 new reviews per
-        month with a steady 4.8 has compounding momentum that shows up
-        in every other metric.
+        These are the best early sign that a post did its job. If a post gets
+        views and nobody saves or shares it, people watched and moved on.
       </p>
 
-      <h3>6. Repeat vs new customer ratio by channel</h3>
+      <h3>4. Profile visits</h3>
       <p>
-        Instagram-sourced customers often have different repeat rates
-        than Google-sourced customers. Ad-sourced customers often repeat
-        less than referral-sourced ones. Without this view, you&apos;ll
-        under-invest in high-LTV channels and over-invest in
-        high-volume-low-LTV ones.
+        Someone watched, then tapped through to your page to find out who you
+        are. That is the step between &ldquo;saw a video&rdquo; and
+        &ldquo;thinking about coming in&rdquo;.
       </p>
       <p>
-        For restaurants and med spas especially, this metric
-        single-handedly justifies the dashboard. It tells you where to
-        spend the <em>next</em> dollar, not where you spent the last one.
-      </p>
-
-      <h2>The three to stop looking at</h2>
-
-      <h3>Impressions and reach</h3>
-      <p>
-        Impressions measure how many times something was shown. They
-        don&apos;t measure anything you can act on. &ldquo;Our reach grew
-        40%&rdquo; is the marketing version of &ldquo;I walked past a lot of
-        people today.&rdquo;
+        Plenty of views and few profile visits means the content is watchable
+        but does not make people curious about your business. Say who you are
+        and where you are in the video itself. Plenty of profile visits and
+        nothing after that points at the profile: an unclear bio, no address
+        or hours, no obvious way to book.
       </p>
 
-      <h3>Website sessions in isolation</h3>
+      <h3>5. Messages, and comments that ask a question</h3>
       <p>
-        Sessions tell you that people showed up. They don&apos;t tell you
-        whether those people called, booked, or filled out a form. GA4
-        reports ending in &ldquo;sessions were up 25%&rdquo; are the
-        enemy of good decisions.
+        &ldquo;Are you open Sunday?&rdquo; &ldquo;How much is a cut?&rdquo;
+        &ldquo;Do you take walk-ins?&rdquo; These are enquiries, the same as
+        a phone call. Count them every month.
+      </p>
+      <p>
+        Then check how fast they get an answer. A question that sits for two
+        days is a customer who may already have gone somewhere else.
       </p>
 
-      <h3>Follower count</h3>
+      <h3>6. Bookings, calls, orders and walk-ins</h3>
       <p>
-        Instagram follower count is the single most-reported and
-        least-actionable number in local marketing. Followers do not
-        pay rent. Customers do. The only version of &ldquo;followers&rdquo;
-        that matters is &ldquo;new followers who turned into customers,&rdquo;
-        and that&apos;s a cohort metric, not a growth metric.
+        This is the number the other five exist for, and it is the hardest to
+        measure, because no platform can see who walks through your door. A
+        few ways to get close:
+      </p>
+      <ul>
+        <li>
+          Ask every new customer how they heard about you, and write the
+          answer down.
+        </li>
+        <li>
+          Put a booking link in your bio that you use nowhere else, so every
+          booking through it came from social media.
+        </li>
+        <li>
+          Mention an offer only in your posts (&ldquo;say you saw the
+          video&rdquo;) and count how many people bring it up.
+        </li>
+        <li>
+          If you run ads on Instagram and Facebook, the ad reports count taps
+          on the call, message and booking buttons.
+        </li>
+      </ul>
+      <p>
+        None of these is exact. A rough count you keep every month is worth
+        more than a precise one you never collect.
       </p>
 
-      <h2>What a usable dashboard actually looks like</h2>
+      <h2>What about followers?</h2>
       <p>
-        One screen. Top-left: calls and bookings this week, with
-        trendlines against the previous 4 weeks. Top-right: spend this
-        week, broken down by channel. Middle: cost per booking by
-        channel, visible side-by-side. Bottom-left: GBP insights and AI
-        visibility. Bottom-right: reviews and sentiment trajectory.
+        Follower count is the number everyone quotes, and on its own it tells
+        you very little. Followers do not pay the rent. Customers do.
       </p>
       <p>
-        If an owner can&apos;t open their dashboard on a phone and make
-        one correct budget decision in under 60 seconds, the dashboard
-        is failing. Most &ldquo;marketing dashboards&rdquo; from agencies
-        are 15 pages of screenshots from GA4 and Meta Ads Manager, which
-        is not a dashboard. It&apos;s a book.
+        Two things about followers are worth a look each month: whether the
+        number is moving up, and whether the new followers are local. A few
+        hundred followers who live within driving distance are worth more to
+        you than thousands who never will.
       </p>
 
-      <h2>The practical test</h2>
+      <h2>Numbers you can stop worrying about</h2>
+      <ul>
+        <li>
+          <strong>Likes.</strong> Easy to give, and they say little about
+          whether anyone will visit.
+        </li>
+        <li>
+          <strong>Your follower count next to a competitor&apos;s.</strong>{" "}
+          You cannot see where their followers live or whether any of them
+          are customers.
+        </li>
+        <li>
+          <strong>One big spike.</strong> A video that takes off is good
+          news, but judge the month on the pattern across all your posts, not
+          on one of them.
+        </li>
+      </ul>
+
+      <h2>How to read them together</h2>
       <p>
-        Pull up your current marketing dashboard right now. Can you
-        answer these three questions in 30 seconds?
+        Go down the list and find the first place the numbers drop off. That
+        is the thing to fix first.
+      </p>
+      <ul>
+        <li>
+          <strong>Few views.</strong> The content is not getting watched.
+          Work on the ideas and on the first few seconds of each video, and
+          post short-form video more often.
+        </li>
+        <li>
+          <strong>Views, but not from people near you.</strong> Name your
+          neighborhood and your city in the video and the caption. Then
+          consider a small ad budget behind your best posts, aimed at people
+          nearby.
+        </li>
+        <li>
+          <strong>Views, but few saves or shares.</strong> People watch and
+          move on. Make posts worth sending to a friend: the dish, the before
+          and after, the answer to a question you get every day.
+        </li>
+        <li>
+          <strong>Profile visits, but no messages or bookings.</strong> Fix
+          the profile. Make it obvious what you do, where you are and how to
+          book.
+        </li>
+        <li>
+          <strong>Messages, but no bookings.</strong> Look at how the replies
+          read and how long they take. Make the next step easy: a time, a
+          link, a phone number.
+        </li>
+      </ul>
+
+      <h2>A short check, once a month</h2>
+      <p>
+        On the same day each month, write the six numbers down next to last
+        month&apos;s. A notebook or a spreadsheet is fine. Then answer three
+        questions:
       </p>
       <ol>
-        <li>What is my cost per booked customer this month, by channel?</li>
-        <li>
-          What&apos;s my AI visibility score, and is it higher or lower
-          than last month?
-        </li>
-        <li>
-          Which channel brings customers with the highest repeat rate?
-        </li>
+        <li>Which post got the most views and shares, and can we make more like it?</li>
+        <li>Did messages and bookings go up or down?</li>
+        <li>Where is the biggest drop between one step and the next?</li>
       </ol>
       <p>
-        If the answer to any of these is &ldquo;I&apos;d have to pull
-        something,&rdquo; your dashboard is failing. Either rebuild it,
-        or get one that does the job.
+        That is the whole job of a monthly report. Our clients get one each
+        month, covering views, reach, followers and enquiries, with a call to
+        decide what to make more of.
+      </p>
+      <p>
+        If you would rather start with an outside view, our free{" "}
+        {REPORT_NAME} estimates how much of your local audience your social
+        media is probably not reaching. It is an estimate, worked out from
+        which platforms you are on, how often you post and whether you post
+        short-form video. It cannot see the private numbers described in this
+        article. Only you can.
       </p>
     </Article>
   );
