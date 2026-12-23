@@ -6,7 +6,7 @@
      - below 600px   : copy first, then a staggered band of reels under it
      - 600 to 1023px : same idea, wider and flatter band (type and spacing
                        step up at 768px)
-     - 1024px and up : the ring. The stage is a three-column grid
+     - 960px and up  : the ring. The stage is a three-column grid
                        [side zone | copy column | side zone]. Cards are placed
                        inside the side zones only, so they cannot reach the
                        headline or the search bar at any width.
@@ -373,7 +373,7 @@
 }
 
 /* --- Tablets: larger type and more air around the copy ------------------- */
-@media (min-width: 768px) and (max-width: 1023.98px) {
+@media (min-width: 768px) and (max-width: 959.98px) {
   .ha-hero {
     --ha-fs: clamp(54px, 7.6vw, 74px);
   }
@@ -397,7 +397,7 @@
 }
 
 /* --- Large phones and tablets: the same band, wider and flatter ---------- */
-@media (min-width: 600px) and (max-width: 1023.98px) {
+@media (min-width: 600px) and (max-width: 959.98px) {
   /* Capped so the band does not keep growing taller on wide tablets and
      small laptop windows. */
   .ha-field {
@@ -445,7 +445,7 @@
 }
 
 /* --- Desktop: the ring --------------------------------------------------- */
-@media (min-width: 1024px) {
+@media (min-width: 960px) {
   .ha-hero {
     --ha-fs: clamp(46px, 4.9vw, 84px);
     /* Copy column: wide enough for the headline on two lines plus the word,

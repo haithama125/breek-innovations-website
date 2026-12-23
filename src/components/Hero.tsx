@@ -93,8 +93,8 @@ export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
+    // The word changes for everyone. Visitors who ask for reduced motion get
+    // a plain swap: hero.css turns the slide transition off for them.
     const id = window.setInterval(() => {
       setIndex((i) => (i + 1) % ROTATING_WORDS.length);
     }, ROTATE_INTERVAL_MS);
