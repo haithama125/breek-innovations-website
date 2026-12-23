@@ -79,7 +79,10 @@
   clip-path: inset(-0.06em -3em -0.24em);
 }
 
-/* Waiting below the window. */
+/* The words behave like one vertical strip scrolling through the window:
+   the next platform rolls up from below while the current one rolls out of
+   the top, both fully visible the whole way, at the same speed.
+   Waiting below the window, hidden until its turn. */
 .ha-word {
   position: absolute;
   inset: 0;
@@ -88,23 +91,20 @@
   justify-content: center;
   white-space: nowrap;
   opacity: 0;
-  transform: translateY(105%);
+  transform: translateY(130%);
 }
 
 .ha-word[data-state="active"] {
   opacity: 1;
   transform: translateY(0);
-  transition:
-    opacity 0.45s ease,
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.75s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 /* Leaving through the top. */
 .ha-word[data-state="leaving"] {
-  transform: translateY(-105%);
-  transition:
-    opacity 0.35s ease,
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 1;
+  transform: translateY(-130%);
+  transition: transform 0.75s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 .ha-word-sizer {
@@ -645,8 +645,6 @@
     transition: none;
   }
 
-  .ha-word,
-  .ha-word[data-state] {
-    transition: none;
-  }
+  /* The word scroll stays: it is one short line of text moving its own
+     height, and it is the point of the headline. */
 }

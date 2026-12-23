@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import { SOCIAL_PLATFORMS } from "@/lib/report/contract";
 import { SERVICES, type ServiceId } from "@/lib/services";
 
@@ -100,8 +101,20 @@ export function WhatYouGet() {
           <article
             key={service.id}
             data-reveal={String(i * 100)}
-            className="group flex flex-col rounded-2xl border border-[#DCE3DA] bg-white p-6 transition hover:border-[#2E6B47] hover:shadow-[0_18px_40px_rgba(19,32,26,0.08)] md:p-7 xl:p-6"
+            className="group flex flex-col overflow-hidden rounded-2xl border border-[#DCE3DA] bg-white transition hover:border-[#2E6B47] hover:shadow-[0_18px_40px_rgba(19,32,26,0.08)]"
           >
+            {/* Decorative illustration, generated for the brand. The heading
+                below says what the service is, so it carries no alt text. */}
+            <div className="relative aspect-[4/3] overflow-hidden bg-[#DCEBDD] sm:aspect-[16/10] xl:aspect-[4/3]">
+              <Image
+                src={`/services/${service.id}.jpg`}
+                alt=""
+                fill
+                sizes="(min-width: 1280px) 300px, (min-width: 640px) 50vw, 100vw"
+                className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              />
+            </div>
+            <div className="flex flex-1 flex-col p-6 md:p-7 xl:p-6">
             <div className="flex items-center justify-between">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#E3EEE4] text-[#2E6B47]">
                 {ICONS[service.id]}
@@ -125,6 +138,7 @@ export function WhatYouGet() {
             <p className="mt-3 text-[15px] leading-[1.6] text-[#4D5A51]">
               {service.body}
             </p>
+            </div>
           </article>
         ))}
       </div>
