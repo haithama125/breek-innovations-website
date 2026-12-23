@@ -236,7 +236,7 @@ export const BusinessNameAutocomplete = forwardRef<
         <ul
           id={listboxId}
           role="listbox"
-          className="absolute left-0 right-0 top-[calc(100%+8px)] z-30 overflow-hidden rounded-[22px] border border-[#DCE3DA] bg-white shadow-[0_24px_60px_-20px_rgba(18,50,34,0.25)]"
+          className="absolute left-0 right-0 top-[calc(100%+8px)] z-30 overflow-hidden rounded-lg border border-[#DCE3DA] bg-white shadow-[0_24px_60px_-20px_rgba(18,50,34,0.25)]"
         >
           {suggestions.map((s, i) => {
             const active = i === activeIndex;

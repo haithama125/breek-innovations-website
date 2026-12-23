@@ -152,9 +152,6 @@ export default function PricingPage() {
       <Header />
       <main>
         <section className="mx-auto max-w-[920px] px-5 pb-12 pt-14 text-center md:px-7 md:pb-16 md:pt-20">
-          <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#2E6B47]">
-            Pricing
-          </p>
           <h1
             className="m-0 text-balance font-display font-bold"
             style={{
@@ -172,7 +169,7 @@ export default function PricingPage() {
           </p>
         </section>
 
-        <Pricing />
+        <Pricing compare />
 
         <section className="mx-auto max-w-[1240px] px-5 py-16 md:px-7 md:py-24">
           <h2
@@ -191,13 +188,10 @@ export default function PricingPage() {
               <article
                 key={item.title}
                 data-reveal={String(i * 100)}
-                className="rounded-2xl border border-[#DCE3DA] bg-white p-6 md:p-7"
+                className="border-t border-[#13201A] pt-5"
               >
-                <span className="font-mono text-[11px] tracking-[0.14em] text-[#4A8A61]">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
                 <h3
-                  className="mt-3 font-display text-[22px] font-bold leading-[1.15]"
+                  className="font-display text-[22px] font-bold leading-[1.15]"
                   style={{ letterSpacing: "-0.02em" }}
                 >
                   {item.title}

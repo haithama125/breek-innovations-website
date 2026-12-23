@@ -85,9 +85,6 @@ export default function AboutPage() {
       <main>
         <section className="mx-auto grid max-w-[1240px] gap-10 px-5 pb-16 pt-14 md:px-7 md:pb-24 md:pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:items-center lg:gap-16">
           <div>
-            <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#2E6B47]">
-              About Breek
-            </p>
             <h1
               className="m-0 text-balance font-display font-bold"
               style={{
@@ -125,9 +122,6 @@ export default function AboutPage() {
 
         <section className="bg-[#123222] text-[#F0F4EF]">
           <div className="mx-auto max-w-[1240px] px-5 py-16 md:px-7 md:py-24">
-            <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#9FD0AE]">
-              How we work
-            </p>
             <h2
               data-reveal="0"
               className="m-0 mb-9 max-w-[760px] text-balance font-display font-bold md:mb-12"
@@ -144,7 +138,7 @@ export default function AboutPage() {
                 <article
                   key={item.title}
                   data-reveal={String((i % 2) * 100)}
-                  className="rounded-3xl bg-[#1A402C] p-7 md:p-9"
+                  className="border-t border-[#3B6B4E] pt-6"
                 >
                   <h3
                     className="m-0 font-display text-[24px] font-bold leading-[1.15] md:text-[28px]"
@@ -164,9 +158,6 @@ export default function AboutPage() {
         <section className="mx-auto max-w-[1240px] px-5 py-16 md:px-7 md:py-24">
           <div className="lg:grid lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:gap-16">
             <div data-reveal="0">
-              <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#2E6B47]">
-                What we do
-              </p>
               <h2
                 className="m-0 text-balance font-display font-bold"
                 style={{
@@ -183,7 +174,7 @@ export default function AboutPage() {
               </p>
               <a
                 href="/pricing/"
-                className="pill-dark mt-7 inline-flex items-center justify-center rounded-full px-5 py-3 text-[15px] font-semibold"
+                className="pill-dark mt-7 inline-flex items-center justify-center rounded-lg px-5 py-3 text-[15px] font-semibold"
               >
                 See plans and prices
               </a>

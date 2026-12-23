@@ -12,16 +12,13 @@ import {
 } from "@/lib/plans";
 import { REPORT_CTA_LABEL_LONG } from "@/lib/site";
 
-export function Pricing() {
+export function Pricing({ compare = false }: { compare?: boolean }) {
   const report = useReportModal();
 
   return (
     <section id="pricing" className="border-t border-[#E6EBE4] bg-white">
       <div className="mx-auto max-w-[1240px] px-5 py-16 md:px-7 md:py-24">
         <div data-reveal="0" className="mx-auto mb-8 max-w-[760px] text-center md:mb-10">
-          <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#2E6B47]">
-            Plans
-          </p>
           <h2
             className="m-0 text-balance font-display font-bold"
             style={{
@@ -32,13 +29,8 @@ export function Pricing() {
           >
             Pick how much you want off your plate.
           </h2>
-          <p className="mx-auto mt-5 max-w-[620px] text-[16.5px] leading-[1.6] text-[#4D5A51]">
-            Each plan is a different mix of the same work: short-form video, posting on
-            your pages, ads on Instagram and Facebook, and a clear report on
-            what it brought in.
-          </p>
           {PLANS_ARE_PLACEHOLDER && (
-            <p className="mt-6 inline-flex flex-col items-center gap-y-0.5 rounded-2xl border border-[#DCE3DA] bg-[#F1F5EF] px-4 py-1.5 font-mono text-[11px] uppercase leading-[1.6] tracking-[0.14em] text-[#2E6B47] sm:flex-row sm:gap-x-2 sm:rounded-full">
+            <p className="mt-6 inline-flex flex-col items-center gap-y-0.5 rounded-md border border-[#DCE3DA] bg-[#F1F5EF] px-4 py-1.5 font-mono text-[11px] uppercase leading-[1.6] tracking-[0.14em] text-[#2E6B47] sm:flex-row sm:gap-x-2 sm:rounded-lg">
               {/* Two parts: stacked on phones so it never breaks mid-phrase, one pill from sm up. */}
               <span className="inline-flex items-center gap-2 whitespace-nowrap">
                 <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#4C8A62]" />
@@ -52,7 +44,7 @@ export function Pricing() {
         {SETUP_FEE !== null && (
           <div
             data-reveal="100"
-            className="mx-auto mb-10 flex max-w-[680px] flex-col items-center justify-center gap-1 rounded-2xl border border-[#DCE3DA] bg-[#F1F5EF] px-6 py-4 text-center"
+            className="mx-auto mb-10 flex max-w-[680px] flex-col items-center justify-center gap-1 rounded-md border border-[#DCE3DA] bg-[#F1F5EF] px-6 py-4 text-center"
           >
             <p className="text-[15.5px] font-semibold text-[#13201A]">
               One-time setup: ${SETUP_FEE}
@@ -62,15 +54,13 @@ export function Pricing() {
         )}
 
         {/* 1 column on phones, 2 on tablets (the odd last card spans both), 3 side by side on desktop. */}
-        <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 items-stretch border border-[#13201A] lg:grid-cols-3">
           {PLANS.map((plan, i) => (
             <PlanCard
               key={plan.id}
               plan={plan}
               revealDelay={i * 100}
-              className={
-                i === PLANS.length - 1 && PLANS.length % 2 === 1 ? "md:col-span-2 lg:col-span-1" : ""
-              }
+              className={i > 0 ? "border-t border-[#13201A] lg:border-l lg:border-t-0" : ""}
               onClick={() => report.open({ source: `pricing-${plan.id}` })}
             />
           ))}
@@ -83,6 +73,7 @@ export function Pricing() {
           {PLAN_TERMS}
         </p>
 
+        {compare && (
         <div data-reveal="300" className="mt-16 md:mt-24">
           <h3
             className="mb-6 text-center font-display font-bold md:mb-8"
@@ -95,6 +86,7 @@ export function Pricing() {
           </h3>
           <ComparisonTable />
         </div>
+        )}
       </div>
     </section>
   );
@@ -112,33 +104,23 @@ function PlanCard({
   onClick: () => void;
 }) {
   const isGreen = plan.tone === "green";
-  const isDark = plan.tone === "dark";
-  const bg = isGreen ? "bg-[#1A402C]" : isDark ? "bg-[#0A1610]" : "border border-[#DCE3DA] bg-white";
-  const textMain = isGreen || isDark ? "text-[#F0F4EF]" : "text-[#13201A]";
-  const textMuted = isGreen ? "text-[#C9D6CD]" : isDark ? "text-[#9FB8A7]" : "text-[#4D5A51]";
-  const bulletColor = isGreen ? "text-[#9FD0AE]" : isDark ? "text-[#9FD0AE]" : "text-[#2E6B47]";
-  const badgeBg = isGreen
-    ? "bg-[#9FD0AE] text-[#123222]"
-    : isDark
-      ? "bg-[#F0F4EF] text-[#0A1610]"
-      : "bg-[#E3EEE4] text-[#123222]";
+  const bg = isGreen ? "bg-[#1A402C]" : "bg-white";
+  const textMain = isGreen ? "text-[#F0F4EF]" : "text-[#13201A]";
+  const textMuted = isGreen ? "text-[#C9D6CD]" : "text-[#4D5A51]";
+  const bulletColor = isGreen ? "text-[#9FD0AE]" : "text-[#2E6B47]";
   const ctaClass = isGreen
     ? "bg-[#F0F4EF] text-[#123222] hover:bg-white"
-    : isDark
-      ? "bg-[#F0F4EF] text-[#0A1610] hover:bg-white"
-      : "bg-[#F1F5EF] text-[#13201A] hover:bg-[#E3EEE4]";
+    : "bg-[#123222] text-[#F0F4EF] hover:bg-[#2E6B47]";
 
   return (
     <article
       data-reveal={String(revealDelay)}
-      className={`flex min-w-0 flex-col rounded-3xl px-6 py-7 md:px-7 md:py-8 ${bg} ${textMain} ${className}`}
+      className={`flex min-w-0 flex-col px-6 py-7 md:px-8 md:py-9 ${bg} ${textMain} ${className}`}
     >
       <div className="flex items-center justify-between gap-3">
         <h3 className="font-display text-[26px] font-bold tracking-[-0.025em]">{plan.name}</h3>
         {plan.badge && (
-          <span
-            className={`whitespace-nowrap rounded-full px-2.5 py-[3px] text-[11px] font-bold uppercase tracking-wider ${badgeBg}`}
-          >
+          <span className={`whitespace-nowrap text-[13px] font-semibold ${bulletColor}`}>
             {plan.badge}
           </span>
         )}
@@ -181,7 +163,7 @@ function PlanCard({
       <button
         type="button"
         onClick={onClick}
-        className={`mt-8 inline-flex items-center justify-center rounded-full px-5 py-3.5 text-[15px] font-bold transition-colors ${ctaClass}`}
+        className={`mt-8 inline-flex items-center justify-center rounded-[6px] px-5 py-3.5 text-[15px] font-bold transition-colors ${ctaClass}`}
       >
         {REPORT_CTA_LABEL_LONG}
       </button>
@@ -201,7 +183,7 @@ function ComparisonTable() {
   return (
     <>
       {/* Phones: one block per row, plans stacked, so nothing scrolls sideways. */}
-      <div className="overflow-hidden rounded-3xl border border-[#DCE3DA] bg-white md:hidden">
+      <div className="border-y border-[#13201A] bg-white md:hidden">
         <div
           className="grid gap-x-3 border-b border-[#DCE3DA] bg-[#F5F6F0] px-5 py-4"
           style={{ gridTemplateColumns: `repeat(${PLANS.length}, minmax(0, 1fr))` }}
@@ -224,7 +206,7 @@ function ComparisonTable() {
             key={row.label}
             className={`px-5 py-5 ${i < COMPARE_ROWS.length - 1 ? "border-b border-[#EDF1EC]" : ""}`}
           >
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#2E6B47]">
+            <p className="text-[14.5px] font-semibold text-[#13201A]">
               {row.label}
             </p>
             <dl className="mt-3 space-y-2.5">
@@ -243,7 +225,7 @@ function ComparisonTable() {
       </div>
 
       {/* Tablets and up: the full table. */}
-      <div className="hidden overflow-x-auto rounded-3xl border border-[#DCE3DA] bg-white md:block">
+      <div className="hidden overflow-x-auto border-y border-[#13201A] bg-white md:block">
         <table className="w-full min-w-[680px] table-fixed border-collapse text-[14.5px]">
           <colgroup>
             <col />

@@ -79,9 +79,6 @@ export default function Page() {
       <Header />
       <main>
         <section className="mx-auto max-w-[1240px] px-5 pb-9 pt-12 md:px-7 md:pb-14 md:pt-24">
-          <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#2E6B47] md:mb-5">
-            Insights
-          </p>
           <h1
             className="m-0 max-w-[900px] text-balance font-display font-bold"
             style={{
@@ -113,7 +110,7 @@ export default function Page() {
               >
                 <a
                   href={insightPath(post.slug)}
-                  className="group flex w-full flex-col rounded-3xl border border-[#DCE3DA] bg-white p-6 text-[#13201A] transition hover:border-[#2E6B47] hover:text-[#13201A] hover:shadow-[0_18px_40px_rgba(19,32,26,0.08)] motion-reduce:transition-none md:p-10"
+                  className="group flex w-full flex-col rounded-lg border border-[#DCE3DA] bg-white p-6 text-[#13201A] transition hover:border-[#2E6B47] hover:text-[#13201A] hover:shadow-[0_18px_40px_rgba(19,32,26,0.08)] motion-reduce:transition-none md:p-10"
                 >
                   <div className="flex items-center justify-between gap-4">
                     <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#2E6B47]">
@@ -148,7 +145,7 @@ export default function Page() {
                     {post.covers.map((topic) => (
                       <li
                         key={topic}
-                        className="rounded-full border border-[#DCE3DA] bg-[#F1F5EF] px-3 py-1.5 text-[13px] font-medium text-[#13201A]"
+                        className="text-[13.5px] text-[#4D5A51] [&:not(:last-child)]:after:ml-2 [&:not(:last-child)]:after:text-[#B5C2B8] [&:not(:last-child)]:after:content-['/']"
                       >
                         {topic}
                       </li>

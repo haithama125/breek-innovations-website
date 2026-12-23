@@ -80,7 +80,7 @@ export function InsightsReportCta({
   return (
     <div
       data-reveal="0"
-      className={`rounded-3xl px-6 py-10 text-[#F0F4EF] md:px-10 md:py-12 ${
+      className={`rounded-lg px-6 py-10 text-[#F0F4EF] md:px-10 md:py-12 ${
         centered ? "text-center md:px-8 md:py-20" : ""
       }`}
       style={{
@@ -277,7 +277,7 @@ export function Article({ post, children, related }: ArticleProps) {
                 <li key={`${r.href}-${r.title}`} data-reveal={String(i * 100)} className="flex">
                   <a
                     href={r.href}
-                    className="group flex w-full flex-col rounded-2xl border border-[#DCE3DA] bg-white p-6 text-[#13201A] transition-colors hover:border-[#2E6B47] hover:text-[#13201A] motion-reduce:transition-none"
+                    className="group flex w-full flex-col rounded-md border border-[#DCE3DA] bg-white p-6 text-[#13201A] transition-colors hover:border-[#2E6B47] hover:text-[#13201A] motion-reduce:transition-none"
                   >
                     <span className="flex items-center justify-between gap-4">
                       <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#2E6B47]">

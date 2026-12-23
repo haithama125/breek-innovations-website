@@ -2,25 +2,25 @@ import { REPORT_NAME } from "@/lib/site";
 
 const steps = [
   {
-    label: "01 · TODAY",
+    label: "1",
     title: "Get your free report",
     body: `Enter your business name. In about 5 minutes we email your ${REPORT_NAME}: an estimate of how much of your local audience you are missing, your score, and the top 3 fixes.`,
     delay: 0,
   },
   {
-    label: "02 · FIRST CALL",
+    label: "2",
     title: "Pick your plan",
     body: "We walk through your report together, agree what to post and where, and you choose the plan that fits. Your accounts and your content stay yours.",
     delay: 100,
   },
   {
-    label: "03 · FIRST MONTH",
+    label: "3",
     title: "We plan and film",
     body: "We build your content calendar, come to your business to shoot, then edit and caption your first posts and short-form videos. You approve the calendar before anything goes out.",
     delay: 200,
   },
   {
-    label: "04 · EVERY MONTH",
+    label: "4",
     title: "We post and report",
     body: "Content goes out every week and we reply to comments and messages. Each month you get a clear report on views, reach, followers and enquiries, and a call to plan what comes next.",
     delay: 300,
@@ -51,9 +51,9 @@ export function HowItWorks() {
           <div
             key={s.title}
             data-reveal={String(s.delay)}
-            className="border-t-[3px] border-[#2E6B47] pt-6"
+            className="border-t border-[#13201A] pt-5"
           >
-            <div className="mb-3.5 font-mono text-xs text-[#2E6B47]">
+            <div className="mb-3 font-display text-[15px] font-bold text-[#2E6B47]">
               {s.label}
             </div>
             <div

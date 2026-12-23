@@ -5,14 +5,12 @@ import { ReportSearchBar } from "./ReportSearchBar";
 
 export function FinalCTA() {
   return (
-    <section id="contact" className="px-5 pb-6 pt-4 md:px-7 md:pb-7 md:pt-6">
+    <section id="contact" className="pt-4 md:pt-6">
       <div
         data-reveal="0"
-        className="relative mx-auto max-w-[1240px] overflow-hidden px-6 py-16 text-center text-[#F0F4EF] md:px-8 md:py-[110px]"
+        className="relative overflow-hidden px-6 py-16 text-center text-[#F0F4EF] md:px-8 md:py-[110px]"
         style={{
-          borderRadius: "28px",
-          background:
-            "radial-gradient(90% 120% at 50% 100%, #4A8A61 0%, #245638 45%, #123222 100%)",
+          background: "#123222",
         }}
       >
         <h2
@@ -31,11 +29,6 @@ export function FinalCTA() {
         <div className="mx-auto max-w-[560px]">
           <ReportSearchBar source="final-cta" />
         </div>
-        <p className="mx-auto mb-0 mt-5 max-w-[470px] text-pretty text-[13px] leading-[1.55] text-[#9FB8A7] md:mt-6">
-          It is an estimate, worked out from which platforms you are on, how
-          often you post and whether you post short-form video. No logins
-          needed.
-        </p>
       </div>
     </section>
   );

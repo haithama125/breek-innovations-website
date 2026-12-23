@@ -60,9 +60,6 @@ export default function FAQPage() {
       <Header />
       <main>
         <section className="mx-auto max-w-[920px] px-5 pt-14 md:px-7 md:pt-20">
-          <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#2E6B47]">
-            FAQ
-          </p>
           <h1
             className="m-0 font-display font-bold text-[#13201A]"
             style={{

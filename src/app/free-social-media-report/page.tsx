@@ -246,12 +246,12 @@ function SampleEyebrow({ children }: { children: React.ReactNode }) {
 function SampleReport() {
   return (
     <figure className="m-0">
-      <div className="overflow-hidden rounded-3xl border border-[#DCE3DA] bg-white shadow-[0_30px_70px_-40px_rgba(18,50,34,0.5)]">
+      <div className="overflow-hidden rounded-lg border border-[#DCE3DA] bg-white shadow-[0_30px_70px_-40px_rgba(18,50,34,0.5)]">
         <div className="flex items-center justify-between gap-3 border-b border-[#E6EBE4] px-5 py-3.5 md:px-7">
           <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#6B776F]">
             {REPORT_NAME}
           </span>
-          <span className="rounded-full bg-[#E3EEE4] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#2E6B47]">
+          <span className="text-[12px] text-[#6B776F]">
             Sample
           </span>
         </div>
@@ -313,7 +313,7 @@ function SampleReport() {
         <div className="px-5 py-6 md:px-7 md:py-7">
           <div className="flex items-center gap-4">
             <div
-              className="flex h-[60px] w-[60px] flex-none items-center justify-center rounded-2xl bg-[#E3EEE4] font-display text-[26px] font-bold text-[#123222]"
+              className="flex h-[60px] w-[60px] flex-none items-center justify-center rounded-md bg-[#E3EEE4] font-display text-[26px] font-bold text-[#123222]"
               style={{ letterSpacing: "-0.03em" }}
             >
               {SAMPLE.grade}
@@ -456,9 +456,6 @@ export default function Page() {
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] lg:gap-16">
             <div className="lg:sticky lg:top-28 lg:self-start">
               <div data-reveal="0">
-                <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#2E6B47]">
-                  What is in your report
-                </p>
                 {/* One sentence per line. The size steps down at lg, where
                     this column is half the page, so neither sentence wraps. */}
                 <h2
@@ -510,9 +507,6 @@ export default function Page() {
         <section className="border-y border-[#E6EBE4] bg-white py-16 md:py-24">
           <div className="mx-auto max-w-[1240px] px-5 md:px-7">
             <div data-reveal="0" className="max-w-[720px]">
-              <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#2E6B47]">
-                How we work out the number
-              </p>
               <h2
                 className="m-0 text-balance font-display font-bold"
                 style={{
@@ -534,7 +528,7 @@ export default function Page() {
                 <article
                   key={item.title}
                   data-reveal={String(i * 100)}
-                  className="rounded-2xl border border-[#E6EBE4] bg-[#F9FAF7] p-6 md:p-7"
+                  className="rounded-md border border-[#E6EBE4] bg-[#F9FAF7] p-6 md:p-7"
                 >
                   <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#4C8A62]">
                     {String(i + 1).padStart(2, "0")}
@@ -560,9 +554,6 @@ export default function Page() {
 
         <section className="mx-auto max-w-[1240px] px-5 py-16 md:px-7 md:py-24">
           <div data-reveal="0" className="mb-10 max-w-[760px] md:mb-12">
-            <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#2E6B47]">
-              How it works
-            </p>
             <h2
               className="m-0 text-balance font-display font-bold"
               style={{

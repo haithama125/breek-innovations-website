@@ -90,9 +90,6 @@ export default function ContactPage() {
       <main>
         <section className="mx-auto max-w-[1240px] px-5 pb-16 pt-14 md:px-7 md:pb-24 md:pt-20">
           <div className="max-w-[820px]">
-            <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#2E6B47]">
-              Contact
-            </p>
             <h1
               className="m-0 text-balance font-display font-bold"
               style={{
@@ -111,19 +108,15 @@ export default function ContactPage() {
 
           <div className="mt-10 grid gap-4 md:mt-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
             <article
-              className="flex flex-col justify-between gap-10 rounded-3xl p-7 text-[#F0F4EF] md:p-10"
+              className="flex flex-col justify-between gap-10 rounded-lg p-7 text-[#F0F4EF] md:p-10"
               style={{
-                background:
-                  "radial-gradient(120% 140% at 0% 100%, #4A8A61 0%, #245638 42%, #123222 100%)",
+                background: "#123222",
               }}
             >
               <div>
-                <p className="m-0 font-mono text-[11px] uppercase tracking-[0.18em] text-[#9FD0AE]">
-                  Email us
-                </p>
                 <a
                   href={mailto("Social media for my business", PLAN_EMAIL_BODY)}
-                  className="mt-4 block font-display font-bold text-[#F0F4EF] underline-offset-4 [overflow-wrap:anywhere] hover:underline"
+                  className="block font-display font-bold text-[#F0F4EF] underline-offset-4 [overflow-wrap:anywhere] hover:underline"
                   style={{
                     fontSize: "clamp(24px, 3.4vw, 40px)",
                     lineHeight: 1.1,
@@ -138,7 +131,7 @@ export default function ContactPage() {
                 </p>
               </div>
               <div>
-                <p className="m-0 mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[#9FB8A7]">
+                <p className="m-0 mb-3 text-[14px] text-[#C9D6CD]">
                   Already know your plan?
                 </p>
                 <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
@@ -146,7 +139,7 @@ export default function ContactPage() {
                     <li key={plan.id}>
                       <a
                         href={mailto(`${plan.name} plan`, PLAN_EMAIL_BODY)}
-                        className="inline-flex items-center rounded-full bg-[#F0F4EF] px-4 py-2.5 text-[14px] font-semibold text-[#123222] transition-colors hover:bg-white"
+                        className="inline-flex items-center rounded-lg bg-[#F0F4EF] px-4 py-2.5 text-[14px] font-semibold text-[#123222] transition-colors hover:bg-white"
                       >
                         Ask about {plan.name}
                       </a>
@@ -156,13 +149,10 @@ export default function ContactPage() {
               </div>
             </article>
 
-            <article className="flex flex-col justify-between gap-8 rounded-3xl border border-[#DCE3DA] bg-white p-7 md:p-10">
+            <article className="flex flex-col justify-between gap-8 rounded-lg border border-[#DCE3DA] bg-white p-7 md:p-10">
               <div>
-                <p className="m-0 font-mono text-[11px] uppercase tracking-[0.18em] text-[#2E6B47]">
-                  Not ready to talk?
-                </p>
                 <h2
-                  className="m-0 mt-4 font-display text-[28px] font-bold leading-[1.1] md:text-[34px]"
+                  className="m-0 font-display text-[28px] font-bold leading-[1.1] md:text-[34px]"
                   style={{ letterSpacing: "-0.03em" }}
                 >
                   Start with the free {REPORT_NAME}.
@@ -176,13 +166,13 @@ export default function ContactPage() {
               <div className="flex flex-wrap gap-2.5">
                 <a
                   href="/free-social-media-report/"
-                  className="pill-primary inline-flex items-center justify-center rounded-full px-5 py-3 text-[15px] font-semibold"
+                  className="pill-primary inline-flex items-center justify-center rounded-lg px-5 py-3 text-[15px] font-semibold"
                 >
                   Get my free report
                 </a>
                 <a
                   href="/pricing/"
-                  className="pill-outline inline-flex items-center justify-center rounded-full px-5 py-3 text-[15px] font-semibold"
+                  className="pill-outline inline-flex items-center justify-center rounded-lg px-5 py-3 text-[15px] font-semibold"
                 >
                   See pricing
                 </a>
@@ -211,7 +201,6 @@ export default function ContactPage() {
                   data-reveal={String(i * 100)}
                   className="border-t-[3px] border-[#2E6B47] pt-6"
                 >
-                  <div className="mb-3.5 font-mono text-xs text-[#2E6B47]">{step.label}</div>
                   <h3
                     className="m-0 mb-2.5 font-display text-2xl font-bold"
                     style={{ letterSpacing: "-0.02em" }}

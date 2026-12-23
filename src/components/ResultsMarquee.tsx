@@ -6,8 +6,6 @@ const results = [
   { stat: "8M+", label: "Views on YouTube", who: "Content creation" },
   { stat: "+312%", label: "Campaign reach", who: "Local ads strategy" },
   { stat: "+250%", label: "Sales in 90 days", who: "Growth campaign" },
-  { stat: "3×", label: "Return on spend", who: "Yousef Ahmad · Intake.IQ" },
-  { stat: "+175%", label: "Sales growth", who: "Zack Hakim · Bluum Media" },
   { stat: "5 min", label: "Report delivery", who: `Every free ${REPORT_NAME}` },
   { stat: "100%", label: "On-time delivery", who: "Every project to date" },
   { stat: "<24h", label: "Response time", who: "Dedicated contact" },
@@ -37,11 +35,11 @@ export function ResultsMarquee() {
             "linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)",
         }}
       >
-        <div className="marquee-track flex w-max gap-4">
+        <div className="marquee-track flex w-max gap-6">
           {doubled.map((r, i) => (
             <article
               key={i}
-              className="w-[270px] flex-none rounded-[20px] border border-[#DCE3DA] bg-white p-[26px]"
+              className="w-[230px] flex-none border-l border-[#CBD5CB] py-1 pl-6"
             >
               <div
                 className="font-display text-[44px] font-bold leading-none text-[#2E6B47]"
@@ -50,7 +48,7 @@ export function ResultsMarquee() {
                 {r.stat}
               </div>
               <div className="mt-2.5 text-[15px] font-medium">{r.label}</div>
-              <div className="mt-[22px] border-t border-[#EDF1EC] pt-4 text-[13px] text-[#6B776F]">
+              <div className="mt-1 text-[13px] text-[#6B776F]">
                 {r.who}
               </div>
             </article>

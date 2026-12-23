@@ -153,9 +153,6 @@ export function LandingRelated({
 
   return (
     <section className="mx-auto max-w-[1240px] px-5 pb-14 md:px-7 md:pb-20">
-      <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[#2E6B47]">
-        Related pages
-      </p>
       <h2
         className="m-0 max-w-[720px] text-balance font-display font-bold"
         style={{
@@ -171,7 +168,7 @@ export function LandingRelated({
           <li key={link.href} className="flex">
             <a
               href={link.href}
-              className="group flex w-full items-start justify-between gap-4 rounded-2xl border border-[#DCE3DA] bg-white p-5 text-[#13201A] transition-colors hover:border-[#2E6B47] motion-reduce:transition-none"
+              className="group flex w-full items-start justify-between gap-4 rounded-md border border-[#DCE3DA] bg-white p-5 text-[#13201A] transition-colors hover:border-[#2E6B47] motion-reduce:transition-none"
             >
               <span>
                 <span
@@ -382,7 +379,7 @@ export function AudienceLanding({
               <article
                 key={b.title}
                 data-reveal={String(i * 100)}
-                className="rounded-2xl border border-[#DCE3DA] bg-white p-6 md:p-7"
+                className="rounded-md border border-[#DCE3DA] bg-white p-6 md:p-7"
               >
                 <h3
                   className="m-0 text-balance font-display text-[22px] font-bold leading-[1.15] text-[#13201A]"

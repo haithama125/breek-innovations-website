@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { REELS } from "@/lib/reels";
 import { ReelCard } from "./ReelCard";
 
@@ -14,9 +13,6 @@ export function Work() {
         className="mb-8 md:mb-11 lg:flex lg:items-end lg:justify-between lg:gap-12"
       >
         <div className="max-w-[720px]">
-          <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#2E6B47]">
-            Our work
-          </p>
           <h2
             className="m-0 text-balance font-display font-bold"
             style={{
@@ -63,35 +59,6 @@ export function Work() {
           Sample clips for now. Client videos are on the way.
         </p>
       )}
-
-      <article
-        data-reveal="0"
-        className="work-card mt-8 overflow-hidden rounded-3xl border border-[#DCE3DA] bg-white md:mt-12 md:flex md:items-stretch"
-      >
-        <div className="flex h-[150px] items-center justify-center bg-[#EDF3EC] md:h-auto md:w-[300px] md:flex-none">
-          <Image
-            src="/youtube-logo.png"
-            alt="YouTube"
-            width={300}
-            height={220}
-            className="block h-auto w-[130px] md:w-[150px]"
-          />
-        </div>
-        <div className="flex flex-1 flex-col justify-center p-5 md:px-10 md:py-9">
-          <div className="mb-2.5 font-mono text-xs text-[#2E6B47]">
-            CONTENT CREATION
-          </div>
-          <h3
-            className="m-0 mb-2 text-balance font-display text-2xl font-bold md:text-[34px] md:leading-[1.08]"
-            style={{ letterSpacing: "-0.025em" }}
-          >
-            Over 8 Million Views On YouTube
-          </h3>
-          <p className="m-0 max-w-[520px] text-[15px] leading-[1.55] text-[#4D5A51] md:text-base">
-            Content with brand promotions that goes viral and makes sales.
-          </p>
-        </div>
-      </article>
     </section>
   );
 }

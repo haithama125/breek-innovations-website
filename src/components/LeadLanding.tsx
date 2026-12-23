@@ -172,7 +172,7 @@ export function LeadLanding({
                     <article
                       key={b.title}
                       data-reveal={String(i * 100)}
-                      className={`rounded-2xl border border-[#DCE3DA] bg-white p-6 md:p-7 ${
+                      className={`rounded-md border border-[#DCE3DA] bg-white p-6 md:p-7 ${
                         oddCount && i === section.bullets.length - 1
                           ? "md:max-lg:col-span-2"
                           : ""
@@ -197,7 +197,7 @@ export function LeadLanding({
         <section className="px-5 py-10 md:px-7 md:py-16">
           <div
             data-reveal="0"
-            className="relative mx-auto max-w-[1240px] overflow-hidden rounded-3xl px-6 py-10 text-[#F0F4EF] md:px-12 md:py-14"
+            className="relative mx-auto max-w-[1240px] overflow-hidden rounded-lg px-6 py-10 text-[#F0F4EF] md:px-12 md:py-14"
             style={{
               background:
                 "radial-gradient(120% 140% at 10% 0%, #4A8A61 0%, #245638 55%, #123222 100%)",
@@ -225,7 +225,7 @@ export function LeadLanding({
                   <button
                     type="button"
                     onClick={() => report.open({ source: `${heroSource}-mid` })}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#F0F4EF] px-6 py-3.5 text-[15px] font-bold text-[#123222] transition-colors hover:bg-white motion-reduce:transition-none"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#F0F4EF] px-6 py-3.5 text-[15px] font-bold text-[#123222] transition-colors hover:bg-white motion-reduce:transition-none"
                   >
                     {REPORT_CTA_LABEL_LONG}
                     <Arrow />
@@ -239,7 +239,7 @@ export function LeadLanding({
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#F0F4EF]/15 bg-[#123222]/45 p-6 md:p-7">
+              <div className="rounded-md border border-[#F0F4EF]/15 bg-[#123222]/45 p-6 md:p-7">
                 <p className="m-0 font-mono text-[11px] uppercase tracking-[0.16em] text-[#9FD0AE]">
                   In your inbox in 5 minutes
                 </p>
@@ -256,7 +256,7 @@ export function LeadLanding({
                         {REPORT_SUB_SCORES.map((score) => (
                           <span
                             key={score}
-                            className="rounded-full border border-[#F0F4EF]/20 px-2.5 py-1 text-[12.5px] leading-none text-[#C9D6CD]"
+                            className="text-[13px] leading-none text-[#C9D6CD] [&:not(:last-child)]:after:ml-1.5 [&:not(:last-child)]:after:content-[',']"
                           >
                             {score}
                           </span>
@@ -286,7 +286,7 @@ export function LeadLanding({
         <section className="px-5 pb-10 pt-4 md:px-7 md:pb-14 md:pt-6">
           <div
             data-reveal="0"
-            className="relative mx-auto max-w-[1240px] overflow-hidden rounded-[28px] px-6 py-16 text-center text-[#F0F4EF] md:px-8 md:py-[110px]"
+            className="relative mx-auto max-w-[1240px] overflow-hidden rounded-lg px-6 py-16 text-center text-[#F0F4EF] md:px-8 md:py-[110px]"
             style={{
               background:
                 "radial-gradient(90% 120% at 50% 100%, #4A8A61 0%, #245638 45%, #123222 100%)",

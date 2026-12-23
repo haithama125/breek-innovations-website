@@ -70,7 +70,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => report.open({ source: "header" })}
-            className="pill-dark inline-flex items-center justify-center rounded-full px-4 py-[9px] text-[13.5px] font-semibold md:px-5 md:py-[11px] md:text-[15px]"
+            className="pill-dark inline-flex items-center justify-center rounded-lg px-4 py-[9px] text-[13.5px] font-semibold md:px-5 md:py-[11px] md:text-[15px]"
           >
             <span className="md:hidden">Free report</span>
             <span className="hidden md:inline">{REPORT_CTA_LABEL_LONG}</span>
