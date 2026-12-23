@@ -58,7 +58,7 @@ export const metadata: Metadata = {
 };
 
 // The report itself is free, which is the only price on this page. Plan
-// pricing is not final (see src/lib/plans.ts) and must not be added here.
+// prices live in src/lib/plans.ts and are shown on the pricing page.
 const SERVICE_JSONLD = {
   "@context": "https://schema.org",
   "@type": "Service",

@@ -1,14 +1,13 @@
 // Content shown in the hero and the Work section.
 //
-// PLACEHOLDER DATA. Every entry below is a stand-in until the real clips
-// arrive. To swap one in:
+// Every clip here is real work: short cuts from finished ads we produced for
+// Breek & Co. Fine Jewelry. To add one:
 //   1. Drop the video in /public/reels/ (9:16, H.264 .mp4, muted is fine,
 //      ideally under ~3 MB) and a poster frame beside it (.jpg).
-//   2. Point `src` and `poster` at the new files.
-//   3. Set `client`, `category` and the real `views` figure, or remove
-//      `views` to hide the count on that card.
-//   4. Set `placeholder: false`.
-// Do not publish view counts that are not the clip's real numbers.
+//   2. Add an entry below with `client`, `category` and, only if you have the
+//      clip's real number, `views`.
+// Do not publish view counts that are not the clip's real numbers. None of
+// the clips below carries one, because we do not have their figures yet.
 
 export type ReelPlatform = "instagram" | "tiktok" | "youtube";
 
@@ -25,71 +24,69 @@ export type Reel = {
   views?: string;
   /** Who the content was made for. */
   client: string;
-  /** Short label for the kind of business. */
+  /** Short label for the kind of piece. */
   category: string;
   platform: ReelPlatform;
   /** True while this entry is stand-in data. */
   placeholder: boolean;
 };
 
+const BREEK_CO = "Breek & Co. Fine Jewelry";
+
 export const REELS: Reel[] = [
   {
-    id: "reel-01",
-    src: "/reels/placeholder-01.mp4",
-    poster: "/reels/placeholder-01.jpg",
-    views: "1.2M",
-    client: "Local restaurant",
-    category: "Restaurant",
+    id: "breekco-jewelry-01",
+    src: "/reels/breekco-jewelry-01.mp4",
+    poster: "/reels/breekco-jewelry-01.jpg",
+    client: BREEK_CO,
+    category: "Brand ad",
     platform: "instagram",
-    placeholder: true,
+    placeholder: false,
   },
   {
-    id: "reel-02",
-    src: "/reels/placeholder-02.mp4",
-    poster: "/reels/placeholder-02.jpg",
-    views: "847K",
-    client: "Coffee shop",
-    category: "Cafe",
+    id: "breekco-cat-01",
+    src: "/reels/breekco-cat-01.mp4",
+    poster: "/reels/breekco-cat-01.jpg",
+    client: BREEK_CO,
+    category: "Sale ad",
+    platform: "instagram",
+    placeholder: false,
+  },
+  {
+    id: "breekco-jewelry-02",
+    src: "/reels/breekco-jewelry-02.mp4",
+    poster: "/reels/breekco-jewelry-02.jpg",
+    client: BREEK_CO,
+    category: "Product film",
     platform: "tiktok",
-    placeholder: true,
+    placeholder: false,
   },
   {
-    id: "reel-03",
-    src: "/reels/placeholder-03.mp4",
-    poster: "/reels/placeholder-03.jpg",
-    client: "Med spa",
-    category: "Med spa",
+    id: "breekco-jewelry-03",
+    src: "/reels/breekco-jewelry-03.mp4",
+    poster: "/reels/breekco-jewelry-03.jpg",
+    client: BREEK_CO,
+    category: "3D product",
     platform: "instagram",
-    placeholder: true,
+    placeholder: false,
   },
   {
-    id: "reel-04",
-    src: "/reels/placeholder-04.mp4",
-    poster: "/reels/placeholder-04.jpg",
-    views: "412K",
-    client: "Barbershop",
-    category: "Barbershop",
+    id: "breekco-cat-02",
+    src: "/reels/breekco-cat-02.mp4",
+    poster: "/reels/breekco-cat-02.jpg",
+    client: BREEK_CO,
+    category: "Paid social",
     platform: "instagram",
-    placeholder: true,
+    placeholder: false,
   },
   {
-    id: "reel-05",
-    src: "/reels/placeholder-05.mp4",
-    poster: "/reels/placeholder-05.jpg",
-    client: "Fitness studio",
-    category: "Fitness",
-    platform: "tiktok",
-    placeholder: true,
-  },
-  {
-    id: "reel-06",
-    src: "/reels/placeholder-06.mp4",
-    poster: "/reels/placeholder-06.jpg",
-    views: "268K",
-    client: "Food truck",
-    category: "Food truck",
+    id: "breekco-jewelry-04",
+    src: "/reels/breekco-jewelry-04.mp4",
+    poster: "/reels/breekco-jewelry-04.jpg",
+    client: BREEK_CO,
+    category: "Jewelry",
     platform: "youtube",
-    placeholder: true,
+    placeholder: false,
   },
 ];
 

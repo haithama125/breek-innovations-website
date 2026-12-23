@@ -62,6 +62,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const supportPages: MetadataRoute.Sitemap = [
     {
+      url: `${SITE_URL}/pricing/`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/about/`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${SITE_URL}/contact/`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: `${SITE_URL}/faq/`,
       lastModified,
       changeFrequency: "monthly",

@@ -226,8 +226,8 @@ function toJsonLd(data: unknown): string {
 /**
  * Structured data for a landing page: the service, its FAQs and a breadcrumb.
  *
- * No prices in here. Plan pricing is not final (see src/lib/plans.ts), so
- * nothing may carry a price, a price range or a setup fee.
+ * No prices in here: the plans and their prices are in the home page and
+ * pricing page structured data, read from src/lib/plans.ts.
  *
  * These are plain script tags so the data is in the HTML the server sends.
  */

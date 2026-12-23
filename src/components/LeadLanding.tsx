@@ -311,7 +311,7 @@ export function LeadLanding({
             <p className="mx-auto mb-0 mt-6 max-w-[470px] text-pretty text-[13px] leading-[1.55] text-[#9FB8A7]">
               No logins needed. Or{" "}
               <a
-                href="/#pricing"
+                href="/pricing/"
                 className="font-semibold text-[#F0F4EF] underline-offset-2 hover:underline"
               >
                 see the plans

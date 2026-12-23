@@ -11,8 +11,17 @@ export function Footer() {
         <a href="/#work" className="text-[#6B776F] hover:text-[#13201A]">
           Work
         </a>
-        <a href="/#pricing" className="text-[#6B776F] hover:text-[#13201A]">
-          Plans
+        <a href="/pricing/" className="text-[#6B776F] hover:text-[#13201A]">
+          Pricing
+        </a>
+        <a href="/about/" className="text-[#6B776F] hover:text-[#13201A]">
+          About
+        </a>
+        <a href="/contact/" className="text-[#6B776F] hover:text-[#13201A]">
+          Contact
+        </a>
+        <a href="/insights/" className="text-[#6B776F] hover:text-[#13201A]">
+          Insights
         </a>
         <a href="/faq/" className="text-[#6B776F] hover:text-[#13201A]">
           FAQ
