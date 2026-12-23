@@ -4,7 +4,7 @@ import { Footer } from "@/components/Footer";
 import { FinalCTA } from "@/components/FinalCTA";
 import { ReelCard } from "@/components/ReelCard";
 import { RevealObserver } from "@/components/RevealObserver";
-import { REELS } from "@/lib/reels";
+import { REELS, VIEWS_ARE_SAMPLE } from "@/lib/reels";
 import { SERVICES } from "@/lib/services";
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
@@ -114,7 +114,7 @@ export default function AboutPage() {
           >
             {clips.map((reel, i) => (
               <li key={reel.id} className={i === 1 ? "mt-8" : ""}>
-                <ReelCard reel={reel} />
+                <ReelCard reel={reel} hideViews={VIEWS_ARE_SAMPLE} />
               </li>
             ))}
           </ul>

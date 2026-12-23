@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ReelCard } from "@/components/ReelCard";
 import { ReportSearchBar } from "@/components/ReportSearchBar";
-import { REELS, type Reel } from "@/lib/reels";
+import { REELS, type Reel, VIEWS_ARE_SAMPLE } from "@/lib/reels";
 import { REPORT_PROMISE } from "@/lib/site";
 import "./hero.css";
 
@@ -80,7 +80,7 @@ function FloatingReel({ seat }: { seat: Seat }) {
           <ReelCard
             reel={seat.reel}
             decorative
-            hideViews={seat.depth === "far"}
+            hideViews={VIEWS_ARE_SAMPLE || seat.depth === "far"}
           />
         </div>
       </div>

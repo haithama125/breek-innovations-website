@@ -1,4 +1,4 @@
-import { REELS } from "@/lib/reels";
+import { REELS, VIEWS_ARE_SAMPLE } from "@/lib/reels";
 import { ReelCard } from "./ReelCard";
 
 export function Work() {
@@ -53,6 +53,12 @@ export function Work() {
           ))}
         </ul>
       </div>
+
+      {VIEWS_ARE_SAMPLE && (
+        <p className="relative m-0 mt-4 text-[13px] text-[#6B776F]">
+          View counts are sample figures, not real results.
+        </p>
+      )}
 
       {hasPlaceholders && (
         <p className="relative m-0 font-mono text-[11px] uppercase leading-[1.6] tracking-[0.14em] text-[#6B776F] lg:mt-5">

@@ -6,8 +6,13 @@
 //      ideally under ~3 MB) and a poster frame beside it (.jpg).
 //   2. Add an entry below with `client`, `category` and, only if you have the
 //      clip's real number, `views`.
-// Do not publish view counts that are not the clip's real numbers. None of
-// the clips below carries one, because we do not have their figures yet.
+// Do not publish view counts that are not the clip's real numbers. The counts
+// below are PLACEHOLDERS, not real figures: VIEWS_ARE_SAMPLE keeps a "sample
+// figures" note on the page. Replace every `views` with the clip's real
+// number (or delete it), then set VIEWS_ARE_SAMPLE to false, before go-live.
+
+/** True while the `views` values below are made-up placeholders. */
+export const VIEWS_ARE_SAMPLE = true;
 
 export type ReelPlatform = "instagram" | "tiktok" | "youtube";
 
@@ -36,6 +41,7 @@ const BREEK_CO = "Breek & Co. Fine Jewelry";
 export const REELS: Reel[] = [
   {
     id: "breekco-jewelry-01",
+    views: "1.8M",
     src: "/reels/breekco-jewelry-01.mp4",
     poster: "/reels/breekco-jewelry-01.jpg",
     client: BREEK_CO,
@@ -45,6 +51,7 @@ export const REELS: Reel[] = [
   },
   {
     id: "breekco-cat-01",
+    views: "1.2M",
     src: "/reels/breekco-cat-01.mp4",
     poster: "/reels/breekco-cat-01.jpg",
     client: BREEK_CO,
@@ -54,6 +61,7 @@ export const REELS: Reel[] = [
   },
   {
     id: "breekco-jewelry-02",
+    views: "847K",
     src: "/reels/breekco-jewelry-02.mp4",
     poster: "/reels/breekco-jewelry-02.jpg",
     client: BREEK_CO,
@@ -63,6 +71,7 @@ export const REELS: Reel[] = [
   },
   {
     id: "breekco-jewelry-03",
+    views: "512K",
     src: "/reels/breekco-jewelry-03.mp4",
     poster: "/reels/breekco-jewelry-03.jpg",
     client: BREEK_CO,
@@ -72,6 +81,7 @@ export const REELS: Reel[] = [
   },
   {
     id: "breekco-cat-02",
+    views: "263K",
     src: "/reels/breekco-cat-02.mp4",
     poster: "/reels/breekco-cat-02.jpg",
     client: BREEK_CO,
@@ -81,6 +91,7 @@ export const REELS: Reel[] = [
   },
   {
     id: "breekco-jewelry-04",
+    views: "124K",
     src: "/reels/breekco-jewelry-04.mp4",
     poster: "/reels/breekco-jewelry-04.jpg",
     client: BREEK_CO,
