@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { REPORT_CTA_LABEL_LONG } from "@/lib/site";
 import { useReportModal } from "./ReportModal";
@@ -7,12 +8,25 @@ import { useReportModal } from "./ReportModal";
 const navItems = [
   { href: "/#services", label: "Services" },
   { href: "/#work", label: "Work" },
-  { href: "/#pricing", label: "Plans" },
+  { href: "/pricing/", label: "Pricing" },
+  { href: "/about/", label: "About" },
   { href: "/faq/", label: "FAQ" },
+  { href: "/contact/", label: "Contact" },
 ];
 
 export function Header() {
   const report = useReportModal();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  // Escape closes the phone menu.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
 
   return (
     <header
@@ -61,8 +75,46 @@ export function Header() {
             <span className="md:hidden">Free report</span>
             <span className="hidden md:inline">{REPORT_CTA_LABEL_LONG}</span>
           </button>
+          <button
+            type="button"
+            aria-expanded={menuOpen}
+            aria-controls="site-menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMenuOpen((open) => !open)}
+            className="inline-flex h-[38px] w-[38px] items-center justify-center rounded-full border border-[#DCE3DA] bg-white text-[#13201A] md:hidden"
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path
+                d={menuOpen ? "M4 4l10 10M14 4L4 14" : "M3 5.5h12M3 9h12M3 12.5h12"}
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+              />
+            </svg>
+          </button>
         </div>
       </div>
+      {menuOpen && (
+        <nav
+          id="site-menu"
+          aria-label="Site"
+          className="border-t border-[#E6EBE4] bg-[#F5F6F0] px-5 pb-4 pt-2 md:hidden"
+        >
+          <ul className="m-0 list-none divide-y divide-[#E6EBE4] p-0">
+            {navItems.map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="block py-3.5 font-display text-[20px] font-bold tracking-[-0.02em] text-[#13201A]"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }

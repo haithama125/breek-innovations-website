@@ -29,8 +29,8 @@ export function Work() {
           </h2>
         </div>
         <p className="mb-0 mt-5 max-w-[600px] text-[17px] leading-[1.55] text-[#4D5A51] lg:mb-1.5 lg:mt-0 lg:max-w-[400px]">
-          Reels, TikToks and Shorts made for local businesses, the kind people
-          watch to the end and send to a friend.
+          Cuts from ads we wrote, produced and edited for Breek &amp; Co. Fine
+          Jewelry. The same team plans, films and edits yours.
         </p>
       </div>
 

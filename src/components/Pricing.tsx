@@ -5,6 +5,7 @@ import {
   COMPARE_ROWS,
   PLANS,
   PLANS_ARE_PLACEHOLDER,
+  PLAN_TERMS,
   SETUP_FEE,
   SETUP_FEE_NOTE,
   type Plan,
@@ -32,8 +33,8 @@ export function Pricing() {
             Pick how much you want off your plate.
           </h2>
           <p className="mx-auto mt-5 max-w-[620px] text-[16.5px] leading-[1.6] text-[#4D5A51]">
-            Each plan is a different mix of the same work: short-form video, posting and
-            replying on your pages, ads on Instagram and Facebook, and a clear report on
+            Each plan is a different mix of the same work: short-form video, posting on
+            your pages, ads on Instagram and Facebook, and a clear report on
             what it brought in.
           </p>
           {PLANS_ARE_PLACEHOLDER && (
@@ -79,8 +80,7 @@ export function Pricing() {
           data-reveal="200"
           className="mx-auto mt-7 max-w-[720px] text-center text-[13.5px] leading-[1.6] text-[#6B776F]"
         >
-          3-month minimum on all plans, then month-to-month with 30 days notice. You own
-          your accounts and your content. Ad spend is separate and paid by you directly.
+          {PLAN_TERMS}
         </p>
 
         <div data-reveal="300" className="mt-16 md:mt-24">

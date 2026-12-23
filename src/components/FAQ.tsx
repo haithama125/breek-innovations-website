@@ -11,8 +11,10 @@ const PLAN_NAMES_TEXT =
     ? `${PLAN_NAMES.slice(0, -1).join(", ")} and ${PLAN_NAMES[PLAN_NAMES.length - 1]}`
     : PLAN_NAMES.join("");
 
-// No prices in here. Plans and any setup fee are shown in the Pricing
-// section, which renders them from src/lib/plans.ts.
+// Prices are read from src/lib/plans.ts, never typed in here.
+const PLAN_PRICES_TEXT = PLANS.map(
+  (plan) => `${plan.name} is $${plan.price} a month for ${plan.videos} short-form videos`,
+).join(", ");
 const FAQS: QA[] = [
   {
     q: `What is in the free ${REPORT_NAME}?`,
@@ -28,15 +30,15 @@ const FAQS: QA[] = [
   },
   {
     q: "Which platforms do you cover?",
-    a: "Instagram, Facebook, TikTok and YouTube. Short-form video goes out as Reels, TikToks and YouTube Shorts. Ads run on Instagram and Facebook. Which platforms we run for you depends on your plan and on where your local customers spend their time.",
+    a: "Instagram, Facebook, TikTok and YouTube. Short-form video goes out as Reels, TikToks and YouTube Shorts. Ads run on Instagram and Facebook. Essentials posts on Instagram and Facebook. Growth and Powerhouse post on all four.",
   },
   {
     q: "Who makes the content, and do I get to approve it?",
-    a: "We make it. We plan the ideas, film at your business, edit, write the captions and post. Each month you get a content calendar to approve before posts go out, which takes a few minutes. We also reply to comments and messages so your pages do not go quiet. How often we film on site depends on your plan.",
+    a: "We make it. We plan the ideas, film at your business, edit, write the captions and post. Each month you get a content calendar to approve before posts go out, which takes a few minutes. We also reply to comments and messages so your pages do not go quiet. How much we film depends on how many videos are in your plan.",
   },
   {
     q: "How do paid social ads work? Is ad spend included?",
-    a: "We build Instagram and Facebook ads from your posts that already do well and aim them at people near you. Ad spend is not part of your plan. It is separate: you set the budget and pay for it directly. Your report shows what the ads brought in. How much ad work is included depends on your plan.",
+    a: "We build Instagram and Facebook ads from your posts that already do well and aim them at people near you. Ad spend is not part of your plan. It is separate: you set the budget and pay for it directly. Your report shows what the ads brought in. Ads management is part of the Growth and Powerhouse plans.",
   },
   {
     q: "How long until I see results?",
@@ -52,9 +54,9 @@ const FAQS: QA[] = [
   },
   {
     q: "How does pricing work?",
-    a: `Our monthly plans are ${PLAN_NAMES_TEXT}. They differ in how much content we make and how much of the work we take on. The plans are listed on the home page, with a table that compares them side by side.${
+    a: `Our monthly plans are ${PLAN_NAMES_TEXT}. ${PLAN_PRICES_TEXT}. They differ in how much content we make and how much of the work we take on: ads management starts with Growth. The pricing page compares them side by side.${
       SETUP_FEE !== null ? " There is also a one-time setup fee, shown with the plans." : ""
-    } Ad spend is always separate and paid by you directly.`,
+    } Ad spend is always separate and paid by you directly. There is a 3-month minimum, then it is month-to-month.`,
   },
 ];
 
@@ -123,7 +125,7 @@ export function FAQ() {
         <p className="mt-10 text-[14px] text-[#6B776F]">
           Didn&apos;t see your question?{" "}
           <a
-            href="mailto:hello@breek-innovations.com"
+            href="/contact/"
             className="text-[#2E6B47] underline-offset-2 hover:underline"
           >
             Email us
